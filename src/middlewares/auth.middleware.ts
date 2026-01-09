@@ -1,87 +1,70 @@
 import type { Request, Response, NextFunction } from "express";
-import jwt, { type JwtPayload } from "jsonwebtoken";
+import jwt from "jsonwebtoken";
 import { env } from "@/environments/env";
+import { authService } from "@/modules/auth/services/auth.service";
+import { tokenService } from "@/modules/auth/services/token.service";
+import { TokenType } from "@/generated/prisma/enums";
+import { AuthRequest } from "@/modules/auth/dtos/auth.dto";
+import ApiError from "@/utils/apiError";
 
-export interface AuthRequest extends Request {
-    user?: JwtPayload | string;
-}
+type PermissionMode = "ALL" | "ANY";
 
-// declare global {
-//     namespace Express {
-//         interface Request {
-//             user?: {
-//                 id: number;
-//                 permissions?: string[]; // Adjust based on your User model (e.g., role: string if using roles)
-//             };
-//         }
-//     }
-// }
-
-export const authenticate = (req: AuthRequest, res: Response, next: NextFunction) => {
+export const authenticate = async (req: AuthRequest, res: Response, next: NextFunction) => {
     try {
         const authHeader = req.headers.authorization;
-        if (!authHeader || !authHeader.startsWith("Bearer ")) {
-            return res.status(401).json({ success: false, message: "Unauthorized: No token provided" });
+
+        if (!authHeader?.startsWith("Bearer ")) {
+            return res.status(401).json({
+                success: false,
+                message: "Unauthorized: No token provided",
+            });
         }
 
         const token = authHeader.split(" ")[1];
-        if (!token) {
-            return res.status(401).json({ success: false, message: "Unauthorized: No token provided" });
-        }
-        const decoded = jwt.verify(token, env.jwt.accessSecret);
 
-        req.user = decoded;
+        const payload = await tokenService.verifyToken(
+            token,
+            TokenType.ACCESS_TOKEN
+        );
+
+        req.user = {
+            id: payload.id,
+        };
+
+        req.permissions = payload.permissions;
+        req.token = token;
+
         next();
-    } catch (err: any) {
-        return res.status(401).json({ success: false, message: "Unauthorized: Invalid token" });
+    } catch (error: any) {
+        return res.status(401).json({
+            success: false,
+            message: error.message || "Unauthorized: Invalid token",
+        });
     }
 };
 
 
 
-/**
- * Permission checker middleware factory
- * Usage: requirePermissions('create_post', 'edit_post') → must have ALL
- */
-// export const requirePermissions = (...requiredPermissions: string[]) => {
-//     return (req: Request, res: Response, next: NextFunction) => {
-//         if (!req.user) {
-//             return res.status(401).json({ message: "Unauthorized" });
-//         }
+export const requirePermissions = (permissions: string[], mode: PermissionMode = "ALL") =>
+    (req: AuthRequest, _: Response, next: NextFunction) => {
+        if (!req.user) {
+            throw new ApiError(401, "Unauthorized");
+        }
+        if (!req.permissions || req.permissions.length === 0) {
+            throw new ApiError(403, "No permissions assigned");
+        }
 
-//         if (!req.user.permissions) {
-//             return res.status(403).json({ message: "Forbidden: No permissions assigned" });
-//         }
+        const hasPermission =
+            mode === "ALL"
+                ? permissions.every(p => req.permissions?.includes(p))
+                : permissions.some(p => req.permissions?.includes(p));
 
-//         const hasAllPermissions = requiredPermissions.every((perm) =>
-//             req.user!.permissions!.includes(perm)
-//         );
+        if (!hasPermission) {
+            throw new ApiError(403, `Forbidden: Requires ${mode} of [${permissions.join(", ")}]`
+            );
+        }
 
-//         if (!hasAllPermissions) {
-//             return res.status(403).json({ message: "Insufficient permissions" });
-//         }
+        next();
+    };
 
-//         next();
-//     };
-// };
 
-// /**
-//  * Alternative: Require ANY of the permissions
-//  */
-// export const requireAnyPermission = (...allowedPermissions: string[]) => {
-//     return (req: Request, res: Response, next: NextFunction) => {
-//         if (!req.user || !req.user.permissions) {
-//             return res.status(403).json({ message: "Forbidden" });
-//         }
-
-//         const hasPermission = allowedPermissions.some((perm) =>
-//             req.user!.permissions!.includes(perm)
-//         );
-
-//         if (!hasPermission) {
-//             return res.status(403).json({ message: "Insufficient permissions" });
-//         }
-
-//         next();
-//     };
-// };

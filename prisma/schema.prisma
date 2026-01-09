@@ -14,13 +14,14 @@ datasource db {
 }
 
 model User {
-  id           Int        @id @default(autoincrement())
-  email        String     @unique
-  full_name    String
-  phone_number BigInt     @unique
-  password     String
-  roles        RoleUser[]
-  tokens       Token[]
+  id             Int             @id @default(autoincrement())
+  email          String          @unique
+  full_name      String
+  phone_number   BigInt          @unique
+  password       String
+  roles          RoleUser[]
+  tokens         Token[]
+  passwordResets PasswordReset[]
 }
 
 model Role {
@@ -33,7 +34,7 @@ model Role {
 
 model Permission {
   id          Int              @id @default(autoincrement())
-  name        String
+  name        String           @unique
   description String?
   roles       RolePermission[]
 }
@@ -73,6 +74,18 @@ model Token {
 
   @@index([userId])
   @@index([tokenType])
+}
+
+model PasswordReset {
+  id        Int       @id @default(autoincrement())
+  userId    Int
+  user      User      @relation(fields: [userId], references: [id])
+  otpHash   String
+  expiresAt DateTime
+  usedAt    DateTime?
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime  @default(now())
 }
 
 enum TokenType {

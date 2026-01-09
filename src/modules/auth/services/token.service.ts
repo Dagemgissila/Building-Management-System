@@ -4,13 +4,8 @@ import { env } from "@/environments/env";
 import { TokenType } from "@/generated/prisma/enums";
 import { prisma } from "@/config/database/db";
 import ApiError from "@/utils/apiError";
-
-interface TokenPayload {
-    id: number;
-    iat: number;
-    exp: number;
-    tokenType: TokenType;
-}
+import { TokenPayload } from "../dtos/auth.dto";
+import { userService } from "../user/services/user.service";
 
 const getJwtSecret = (tokenType: TokenType): string => {
     return tokenType === TokenType.ACCESS_TOKEN
@@ -18,12 +13,15 @@ const getJwtSecret = (tokenType: TokenType): string => {
         : env.jwt.refreshSecret;
 };
 
-export const generateToken = (userId: number, expires: dayjs.Dayjs, tokenType: TokenType): string => {
+
+
+export const generateToken = (userId: number, expires: dayjs.Dayjs, tokenType: TokenType, permissions?: string[]): string => {
     const payload: TokenPayload = {
         id: userId,
         iat: dayjs().unix(),
         exp: expires.unix(),
         tokenType,
+        permissions
     };
 
     return jwt.sign(payload, getJwtSecret(tokenType));
@@ -33,8 +31,8 @@ export const generateToken = (userId: number, expires: dayjs.Dayjs, tokenType: T
 export const generateTokens = async (user: { id: number }) => {
     const accessExpires = dayjs().add(env.jwt.accessExpirationMinutes, "minutes");
     const refreshExpires = dayjs().add(env.jwt.refreshExpirationDays, "days");
-
-    const accessToken = generateToken(user.id, accessExpires, TokenType.ACCESS_TOKEN);
+    const permissions = await userService.getUserPermissions(user.id);
+    const accessToken = generateToken(user.id, accessExpires, TokenType.ACCESS_TOKEN, permissions);
     const refreshToken = generateToken(user.id, refreshExpires, TokenType.REFRESH_TOKEN);
 
     // Save tokens in DB
@@ -60,6 +58,7 @@ export const generateTokens = async (user: { id: number }) => {
     return {
         access: { token: accessToken, expires: accessExpires.toDate() },
         refresh: { token: refreshToken, expires: refreshExpires.toDate() },
+        permissions
     };
 };
 
@@ -75,12 +74,11 @@ const verifyToken = async (token: string, tokenType: TokenType) => {
         throw new ApiError(401, "Invalid or expired token");
     }
 
-    // 🔒 Important: token type mismatch protection
     if (payload.tokenType !== tokenType) {
         throw new ApiError(401, "Invalid token type");
     }
 
-    const tokenInDb = await prisma.token.findFirst({
+    const tokenRecord = await prisma.token.findFirst({
         where: {
             token,
             userId: payload.id,
@@ -89,11 +87,12 @@ const verifyToken = async (token: string, tokenType: TokenType) => {
         },
     });
 
-    if (!tokenInDb) {
-        throw new ApiError(404, "Invalid token");
+    if (!tokenRecord) {
+        throw new ApiError(401, "Invalid token");
     }
 
-    return { userId: tokenInDb.userId, payload };
+    return payload; // 👈 return ONLY payload
+
 };
 
 
