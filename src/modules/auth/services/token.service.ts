@@ -5,7 +5,7 @@ import { TokenType } from "@/generated/prisma/enums";
 import { prisma } from "@/config/database/db";
 import ApiError from "@/utils/apiError";
 import { TokenPayload } from "../dtos/auth.dto";
-import { userService } from "../user/services/user.service";
+import { userService } from "../../user/services/user.service";
 
 const getJwtSecret = (tokenType: TokenType): string => {
     return tokenType === TokenType.ACCESS_TOKEN

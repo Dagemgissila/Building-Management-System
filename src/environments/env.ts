@@ -36,4 +36,10 @@ export const env = {
         apiKey: parsed.CLOUDINARY_API_KEY,
         apiSecret: parsed.CLOUDINARY_API_SECRET,
     },
+    email: {
+        host: parsed.MAIL_HOST,
+        port: parsed.MAIL_PORT,
+        user: parsed.MAIL_USER,
+        password: parsed.MAIL_PASSWORD
+    }
 };

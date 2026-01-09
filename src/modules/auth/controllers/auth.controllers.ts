@@ -1,9 +1,10 @@
 import catchAsync from "@/utils/catchAsync";
 import { Request, Response } from "express";
-import { AuthRequest, LoginDto, refreshDto } from "../dtos/auth.dto";
+import { AuthRequest, forgetPasswordDto, LoginDto, refreshDto, resetPasswordDto } from "../dtos/auth.dto";
 import { authService } from "../services/auth.service";
 import { tokenService } from "../services/token.service";
 import { prisma } from "@/config/database/db";
+
 
 const login = catchAsync(async (req: Request<{}, {}, LoginDto>, res: Response) => {
     const { email, password } = req.body;
@@ -13,6 +14,29 @@ const login = catchAsync(async (req: Request<{}, {}, LoginDto>, res: Response) =
     const { access, refresh, permissions } = await tokenService.generateTokens(user);
     res.status(200).json({ user: userWithoutPassword, tokens: { access, refresh }, permissions });
 });
+
+// Request<
+//   { id: string },        // req.params
+//   ApiResponse,           // res.json()
+//   CreateUserDto,         // req.body
+//   { page: string }       // req.query
+// >
+
+
+const forgetPassword = async (req: Request<{}, {}, forgetPasswordDto>, res: Response) => {
+    const { email } = req.body;
+    await authService.forgetPassword({ email }, req);
+    res.status(200).json({
+        message: " an OTP has been sent",
+    });
+
+}
+
+const resetPassword = async (req: Request<{}, {}, resetPasswordDto>, res: Response) => {
+    const { email, otp, password } = req.body;
+    await authService.resetPassword(email, otp, password);
+    res.status(201).json({ message: "Password reset successful" })
+}
 
 const refreshToken = catchAsync(async (req: Request<{}, {}, refreshDto>, res: Response) => {
     const { refreshToken } = req.body;
@@ -40,5 +64,7 @@ const logout = catchAsync(async (req: AuthRequest, res: Response) => {
 export const authController = {
     login,
     refreshToken,
-    logout
+    logout,
+    forgetPassword,
+    resetPassword
 };

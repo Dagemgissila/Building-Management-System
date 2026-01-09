@@ -1,11 +1,15 @@
 import ApiError from "@/utils/apiError";
-import { LoginDto } from "../dtos/auth.dto";
+import { LoginDto, forgetPasswordDto, resetPasswordDto } from "../dtos/auth.dto";
 import { prisma } from "@/config/database/db";
 import bcrypt from "bcryptjs"; // assuming passwords are hashed
 import { refreshDto } from "../dtos/auth.dto";
 import { tokenService } from "./token.service";
 import { TokenType } from "@/generated/prisma/enums";
-import { userService } from "../user/services/user.service";
+import { userService } from "../../user/services/user.service";
+import { PASSWORD_RESET_OTP_EXPIRES_IN_MS } from "@/constants/auth.constants";
+import crypto from "crypto";
+import { Request, Response } from "express";
+import { sendEmail } from "@/utils/mailer";
 
 const login = async ({ email, password }: LoginDto) => {
     const user = await userService.getUserByEmail(email);
@@ -18,6 +22,87 @@ const login = async ({ email, password }: LoginDto) => {
     }
     return user;
 };
+
+const forgetPassword = async ({ email }: forgetPasswordDto, req: Request) => {
+    const user = await userService.getUserByEmail(email);
+    if (!user) {
+        throw new ApiError(401, "Invalid email address");
+    }
+    // Generate 6-digit OTP
+    const otp = crypto.randomInt(100000, 999999).toString();
+    // Hash OTP before saving
+    const otpHash = await bcrypt.hash(otp, 10);
+    const expiresAt = new Date(Date.now() + PASSWORD_RESET_OTP_EXPIRES_IN_MS);
+    await prisma.passwordReset.deleteMany({
+        where: {
+            userId: user.id,
+            usedAt: null
+        }
+    });
+
+    await prisma.passwordReset.create({
+        data: {
+            userId: user.id,
+            otpHash,
+            expiresAt,
+            ipAddress: req.ip,
+            userAgent: req.headers["user-agent"],
+        },
+    });
+    await sendEmail({
+        to: user.email,
+        subject: "Your Password Reset OTP",
+        html: `
+          <p>Your password reset OTP is:</p>
+          <h2>${otp}</h2>
+          <p>This OTP expires in ${PASSWORD_RESET_OTP_EXPIRES_IN_MS / 60000} minutes</p>
+        `,
+    });
+};
+
+const resetPassword = async (email: string, otp: string, password: string) => {
+    const user = await userService.getUserByEmail(email);
+    if (!user) {
+        throw new ApiError(401, "Invalid email address");
+    }
+    const resetRecord = await prisma.passwordReset.findFirst({
+        where: {
+            userId: user.id,
+            usedAt: null,
+            expiresAt: { gt: new Date() }
+        },
+        orderBy: { createdAt: 'desc' }
+    })
+    if (!resetRecord) {
+        throw new ApiError(400, "OTP expired or invalid");
+    }
+    const isValidOtp = await bcrypt.compare(otp, resetRecord.otpHash);
+
+    if (!isValidOtp) {
+        throw new ApiError(400, "Invalid OTP");
+    }
+    const hashedPassword = await bcrypt.hash(password, 12);
+    await prisma.$transaction([
+        prisma.user.update({
+            where: { id: user.id },
+            data: { password: hashedPassword }
+        }),
+        prisma.passwordReset.update({
+            where: { id: resetRecord.id },
+            data: { usedAt: new Date() }
+        })
+    ])
+    await sendEmail({
+        to: user.email,
+        subject: "Your Password Has Been Reset",
+        html: `
+      <p>Hello ${user.full_name},</p>
+      <p>Your password has been successfully updated.</p>
+      <p>If you did not perform this action, please contact support immediately.</p>
+    `,
+    });
+
+}
 
 
 const refreshAuthToken = async ({ refreshToken }: refreshDto) => {
@@ -52,5 +137,7 @@ const refreshAuthToken = async ({ refreshToken }: refreshDto) => {
 
 export const authService = {
     login,
-    refreshAuthToken
+    refreshAuthToken,
+    forgetPassword,
+    resetPassword
 };

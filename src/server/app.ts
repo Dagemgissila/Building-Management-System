@@ -6,6 +6,7 @@ import cookieParser from "cookie-parser";
 import errorHandler from "@/middlewares/error.middleware";
 import ApiError from "@/utils/apiError";
 import { MainRoutes } from "@/routes/main.routes";
+import { transporter } from "@/utils/mailer";
 const app = express();
 
 
@@ -26,6 +27,15 @@ app.use(cookieParser());
 app.get("/", (req, res) => {
     res.json({ status: "API is running" });
 });
+app.get("/test-email", async (req, res) => {
+    await transporter.sendMail({
+        from: process.env.MAIL_USER,
+        to: "dagemgisila@gmail.com",
+        subject: "Test Email",
+        text: "Gmail SMTP works 🎉",
+    });
+
+})
 
 /**
  * 5️⃣ Routes go here
