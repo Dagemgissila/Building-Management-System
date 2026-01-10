@@ -23,20 +23,20 @@ const login = catchAsync(async (req: Request<{}, {}, LoginDto>, res: Response) =
 // >
 
 
-const forgetPassword = async (req: Request<{}, {}, forgetPasswordDto>, res: Response) => {
+const forgetPassword = catchAsync(async (req: Request<{}, {}, forgetPasswordDto>, res: Response) => {
     const { email } = req.body;
     await authService.forgetPassword({ email }, req);
     res.status(200).json({
         message: " an OTP has been sent",
     });
 
-}
+});
 
-const resetPassword = async (req: Request<{}, {}, resetPasswordDto>, res: Response) => {
+const resetPassword = catchAsync(async (req: Request<{}, {}, resetPasswordDto>, res: Response) => {
     const { email, otp, password } = req.body;
     await authService.resetPassword(email, otp, password);
     res.status(201).json({ message: "Password reset successful" })
-}
+});
 
 const refreshToken = catchAsync(async (req: Request<{}, {}, refreshDto>, res: Response) => {
     const { refreshToken } = req.body;

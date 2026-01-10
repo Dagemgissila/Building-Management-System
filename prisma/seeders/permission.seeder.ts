@@ -2,8 +2,9 @@ import { prisma } from "@/config/database/db";
 
 export async function seedPermissions() {
     const permissions = [
-        { name: "view_dashboard" },
-        { name: "create_user" },
+        { name: "VIEW_DASHBOARD" },
+        { name: "MANAGE_ROLES" },
+        { name: "VIEW_ROLES" },
     ];
 
     for (const permission of permissions) {
