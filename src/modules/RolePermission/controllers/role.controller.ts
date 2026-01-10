@@ -11,7 +11,7 @@ const createRole = catchAsync(
     }
 );
 
-const getRoles = catchAsync(async (req: Request, res: Response) => {
+const getRoles = catchAsync(async (_: Request, res: Response) => {
     const roles = await roleService.findAll();
     res.status(200).json(roles);
 });

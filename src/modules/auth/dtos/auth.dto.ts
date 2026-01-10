@@ -11,6 +11,18 @@ export const forgetPasswordSchema = z.object({
     email: z.email({ message: "Invalid email address" }).max(25),
 });
 
+export const changePasswordSchema = z
+    .object({
+        current_password: z.string("current password field required").nonempty("Current password field is required"),
+        new_password: z.string("new password field is required").min(8, { message: "New password must be at least 8 characters" }),
+        confirm_password: z.string().min(8, { message: "Confirm password must be at least 8 characters" }),
+    })
+    .refine((data) => data.new_password === data.confirm_password, {
+        message: "Passwords do not match",
+        path: ["confirm_password"],
+    });
+
+
 export const tokenSchema = z.object({
     refreshToken: z.string("refresh token is required")
 });
@@ -47,3 +59,5 @@ export type LoginDto = z.infer<typeof loginSchema>;
 export type refreshDto = z.infer<typeof tokenSchema>;
 export type forgetPasswordDto = z.infer<typeof forgetPasswordSchema>;
 export type resetPasswordDto = z.infer<typeof resetPasswordSchema>;
+export type ChangePasswordDto = z.infer<typeof changePasswordSchema>;
+

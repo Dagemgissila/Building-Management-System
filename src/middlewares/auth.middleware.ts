@@ -1,7 +1,4 @@
 import type { Request, Response, NextFunction } from "express";
-import jwt from "jsonwebtoken";
-import { env } from "@/environments/env";
-import { authService } from "@/modules/auth/services/auth.service";
 import { tokenService } from "@/modules/auth/services/token.service";
 import { TokenType } from "@/generated/prisma/enums";
 import { AuthRequest } from "@/modules/auth/dtos/auth.dto";

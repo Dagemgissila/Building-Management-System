@@ -1,17 +1,17 @@
 import ApiError from "@/utils/apiError";
-import { LoginDto, forgetPasswordDto, resetPasswordDto } from "../dtos/auth.dto";
+import { LoginDto, forgetPasswordDto } from "../dtos/auth.dto";
 import { prisma } from "@/config/database/db";
-import bcrypt from "bcryptjs"; // assuming passwords are hashed
+import bcrypt from "bcryptjs";
 import { refreshDto } from "../dtos/auth.dto";
 import { tokenService } from "./token.service";
 import { TokenType } from "@/generated/prisma/enums";
 import { userService } from "../../user/services/user.service";
 import { PASSWORD_RESET_OTP_EXPIRES_IN_MS } from "@/constants/auth.constants";
 import crypto from "crypto";
-import { Request, Response } from "express";
+import { Request } from "express";
 import { sendEmail } from "@/utils/mailer";
 
-const login = async ({ email, password }: LoginDto) => {
+const login = async ({ email, password }: LoginDto, req: Request<{}, {}, LoginDto>) => {
     const user = await userService.getUserByEmail(email);
     if (!user) {
         throw new ApiError(401, "Invalid email or password");
@@ -20,6 +20,7 @@ const login = async ({ email, password }: LoginDto) => {
     if (!isPasswordValid) {
         throw new ApiError(401, "Invalid email or password");
     }
+
     return user;
 };
 
@@ -59,6 +60,24 @@ const forgetPassword = async ({ email }: forgetPasswordDto, req: Request) => {
         `,
     });
 };
+
+const changePassword = async (current_password: string, new_password: string, id: number) => {
+    const user = await userService.getUserById(id);
+    if (!user) {
+        throw new ApiError(401, "user not found");
+    }
+    const isMatch = await bcrypt.compare(current_password, user.password);
+    if (!isMatch) {
+        throw new ApiError(400, "Current password is incorrect");
+    }
+    const hashedPassword = await bcrypt.hash(new_password, 12);
+    await prisma.user.update({
+        where: { id: user.id },
+        data: {
+            password: hashedPassword
+        }
+    });
+}
 
 const resetPassword = async (email: string, otp: string, password: string) => {
     const user = await userService.getUserByEmail(email);
@@ -139,5 +158,6 @@ export const authService = {
     login,
     refreshAuthToken,
     forgetPassword,
-    resetPassword
+    resetPassword,
+    changePassword
 };

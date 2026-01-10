@@ -81,10 +81,6 @@ export const roleService = {
         if (!role) {
             throw new ApiError(404, "Role not found");
         }
-        role.permissions.map((rp) => ({
-
-        }))
-
         return {
             id: role.id,
             name: role.name,

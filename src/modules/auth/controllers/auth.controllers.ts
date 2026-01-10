@@ -1,27 +1,20 @@
 import catchAsync from "@/utils/catchAsync";
 import { Request, Response } from "express";
-import { AuthRequest, forgetPasswordDto, LoginDto, refreshDto, resetPasswordDto } from "../dtos/auth.dto";
+import { AuthRequest, ChangePasswordDto, forgetPasswordDto, LoginDto, refreshDto, resetPasswordDto } from "../dtos/auth.dto";
 import { authService } from "../services/auth.service";
 import { tokenService } from "../services/token.service";
 import { prisma } from "@/config/database/db";
+import { userService } from "@/modules/user/services/user.service";
 
 
 const login = catchAsync(async (req: Request<{}, {}, LoginDto>, res: Response) => {
     const { email, password } = req.body;
-    const user = await authService.login({ email, password });
+    const user = await authService.login({ email, password }, req);
     const { password: _, ...rest } = user;
     const userWithoutPassword = { ...rest, phone_number: user.phone_number.toString() };
     const { access, refresh, permissions } = await tokenService.generateTokens(user);
     res.status(200).json({ user: userWithoutPassword, tokens: { access, refresh }, permissions });
 });
-
-// Request<
-//   { id: string },        // req.params
-//   ApiResponse,           // res.json()
-//   CreateUserDto,         // req.body
-//   { page: string }       // req.query
-// >
-
 
 const forgetPassword = catchAsync(async (req: Request<{}, {}, forgetPasswordDto>, res: Response) => {
     const { email } = req.body;
@@ -30,6 +23,16 @@ const forgetPassword = catchAsync(async (req: Request<{}, {}, forgetPasswordDto>
         message: " an OTP has been sent",
     });
 
+});
+
+
+const changePassword = catchAsync(async (req: AuthRequest, res: Response) => {
+    const { current_password, new_password } = req.body;
+    if (!req.user?.id) {
+        throw new Error("User not authenticated****");
+    }
+    await authService.changePassword(current_password, new_password, req.user.id,);
+    res.status(200).json({ message: "Password changed successfully" })
 });
 
 const resetPassword = catchAsync(async (req: Request<{}, {}, resetPasswordDto>, res: Response) => {
@@ -61,10 +64,12 @@ const logout = catchAsync(async (req: AuthRequest, res: Response) => {
 });
 
 
+
 export const authController = {
     login,
     refreshToken,
     logout,
     forgetPassword,
-    resetPassword
+    resetPassword,
+    changePassword
 };
