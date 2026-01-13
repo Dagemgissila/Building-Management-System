@@ -10,6 +10,7 @@ import { PASSWORD_RESET_OTP_EXPIRES_IN_MS } from "@/constants/auth.constants";
 import crypto from "crypto";
 import { Request } from "express";
 import { sendEmail } from "@/utils/mailer";
+import { userQueue } from "@/queues/user.queue";
 
 const login = async ({ email, password }: LoginDto, req: Request<{}, {}, LoginDto>) => {
     const user = await userService.getUserByEmail(email);
@@ -20,6 +21,11 @@ const login = async ({ email, password }: LoginDto, req: Request<{}, {}, LoginDt
     if (!isPasswordValid) {
         throw new ApiError(401, "Invalid email or password");
     }
+
+    await userQueue.add('after-login', {
+        attempts: 3,
+        email: user.email
+    })
 
     return user;
 };

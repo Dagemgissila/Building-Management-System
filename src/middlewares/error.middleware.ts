@@ -10,6 +10,7 @@ const errorHandler = (err: Error, req: Request, res: Response, next: NextFunctio
         statusCode = err.statusCode;
         message = err.message;
     }
+    res.locals.errorMessage = message;
 
     const response = {
         success: false,

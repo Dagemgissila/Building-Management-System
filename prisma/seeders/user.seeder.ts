@@ -1,8 +1,9 @@
 import bcrypt from "bcryptjs";
 import { prisma } from "@/config/database/db";
+import logger from "@/config/logger/logger";
 
 export async function seedAdminUser() {
-    console.log("🌱 Seeding admin user...");
+    logger.info("🌱 Seeding admin user...");
 
     const adminEmail = process.env.SUPER_ADMIN_EMAIL ?? "superadmin@example.com";
     const adminPassword = process.env.SUPER_ADMIN_PASSWORD ?? "Super@123";
@@ -33,9 +34,9 @@ export async function seedAdminUser() {
             },
         });
 
-        console.log("✅ SUPER_ADMIN user created");
+        logger.info("✅ SUPER_ADMIN user created");
     } else {
-        console.log("ℹ️ SUPER_ADMIN user already exists");
+        logger.info("ℹ️ SUPER_ADMIN user already exists");
     }
 
     // Attach SUPER_ADMIN role to admin user
@@ -66,10 +67,10 @@ export async function seedAdminUser() {
             skipDuplicates: true, // Avoid duplicates
         });
 
-        console.log(`✅ ${allPermissions.length} permissions attached to SUPER_ADMIN role`);
+        logger.info(`✅ ${allPermissions.length} permissions attached to SUPER_ADMIN role`);
     } else {
-        console.log("ℹ️ No permissions found to attach to SUPER_ADMIN role");
+        logger.info("ℹ️ No permissions found to attach to SUPER_ADMIN role");
     }
 
-    console.log("✅ SUPER_ADMIN role assigned to admin user with all permissions");
+    logger.info("✅ SUPER_ADMIN role assigned to admin user with all permissions");
 }

@@ -1,4 +1,5 @@
 import { prisma } from "@/config/database/db";
+import logger from "@/config/logger/logger";
 
 export async function seedPermissions() {
     const permissions = [
@@ -13,7 +14,7 @@ export async function seedPermissions() {
             update: {},
             create: permission
         })
-        console.log(`✅ Permission "${permission.name}" ensured`);
+        logger.info(`✅ Permission "${permission.name}" ensured`);
     }
 
 }

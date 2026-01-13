@@ -1,7 +1,8 @@
 import { prisma } from "@/config/database/db";
+import logger from "@/config/logger/logger";
 
 export async function seedRoles() {
-    console.log("🌱 Seeding roles...");
+    logger.info("🌱 Seeding roles...");
 
     const roles = [
         { name: "SUPER_ADMIN", description: "Super system administrator" },
@@ -16,6 +17,6 @@ export async function seedRoles() {
             create: role,
         });
 
-        console.log(`✅ Role "${role.name}" ensured`);
+        logger.info(`✅ Role "${role.name}" ensured`);
     }
 }

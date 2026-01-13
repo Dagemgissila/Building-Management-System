@@ -1,20 +1,21 @@
 import { prisma } from "@/config/database/db";
 import { seedRoles, seedAdminUser, seedPermissions } from "./seeders";
+import logger from "@/config/logger/logger";
 
 
 async function main() {
-    console.log("🌱 Starting database seeding...");
+    logger.info("🌱 Starting database seeding...");
 
     await seedRoles();
     await seedPermissions();
     await seedAdminUser();
 
-    console.log("✅ Seeding completed");
+    logger.info("✅ Seeding completed");
 }
 
 main()
     .catch((error) => {
-        console.error("❌ Seeding failed:", error);
+        logger.error("❌ Seeding failed:", error);
         process.exit(1);
     })
     .finally(async () => {

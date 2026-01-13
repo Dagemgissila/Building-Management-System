@@ -1,13 +1,13 @@
 import { env } from "@/environments/env"
 import app from "./app";
 import http, { Server } from "http";
-
+import logger from "@/config/logger/logger";
 const httpServer: Server = http.createServer(app);
 
 const startServer = async () => {
     try {
         const server: Server = httpServer.listen(env.port, () => {
-            console.log(`🚀 App running at http://localhost:${env.port}`);
+            logger.info(`🚀 App running at http://localhost:${env.port}`);
         });
 
         const exitHandler = () => {
@@ -21,7 +21,7 @@ const startServer = async () => {
         };
 
         const unExpectedErrorHandler = (error: unknown) => {
-            console.error("Unexpected error:", error);
+            logger.error("Unexpected error:", error);
             exitHandler();
         };
 
@@ -30,13 +30,13 @@ const startServer = async () => {
         process.on("SIGTERM", () => {
             if (server) {
                 server.close(() => {
-                    console.log("SIGTERM received, server closed");
+                    logger.info("SIGTERM received, server closed");
                 });
             }
         });
 
     } catch (error: any) {
-        console.error("❌ Failed to start the server:", error.message);
+        logger.error("❌ Failed to start the server:", error.message);
         process.exit(1);
     }
 };

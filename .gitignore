@@ -1,5 +1,21 @@
+# Node modules
 node_modules
-# Keep environment variables out of version control
+
+# Environment variables
 .env
 
-/src/generated/prisma
+# Logs
+logs/
+
+# Compiled JS
+dist/
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Prisma (keep source, ignore only build/cache if needed)
+# /src/generated/prisma/.tsbuildinfo
+
+# Debug logs
+npm-debug.log*
+yarn-error.log*

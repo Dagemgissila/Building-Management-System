@@ -1,3 +1,4 @@
+import logger from '@/config/logger/logger';
 import type { Request, Response, NextFunction } from 'express';
 import { z, ZodError } from 'zod';
 
@@ -13,7 +14,7 @@ export const validate = (schema: z.ZodSchema) => {
                     message: err.message
                 }));
 
-                console.log(`Validation failed: ${JSON.stringify(errors)}`);
+                logger.error(`Validation failed: ${JSON.stringify(errors)}`);
 
                 return res.status(400).json({
                     success: false,
