@@ -4,13 +4,13 @@ import { prisma } from "@/config/database/db";
 import bcrypt from "bcryptjs";
 import { refreshDto } from "../dtos/auth.dto";
 import { tokenService } from "./token.service";
-import { TokenType } from "@/generated/prisma/enums";
 import { userService } from "../../user/services/user.service";
 import { PASSWORD_RESET_OTP_EXPIRES_IN_MS } from "@/constants/auth.constants";
 import crypto from "crypto";
 import { Request } from "express";
 import { sendEmail } from "@/utils/mailer";
 import { userQueue } from "@/queues/user.queue";
+import { TokenType } from "@/src/generated/prisma/enums";
 
 const login = async ({ email, password }: LoginDto, req: Request<{}, {}, LoginDto>) => {
     const user = await userService.getUserByEmail(email);

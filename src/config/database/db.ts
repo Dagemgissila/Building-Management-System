@@ -1,7 +1,7 @@
 import { PrismaPg } from '@prisma/adapter-pg'
 import { env } from '@/environments/env'
-import { PrismaClient } from '@/generated/prisma/client'
 import logger from '../logger/logger'
+import { PrismaClient } from '@/src/generated/prisma/client'
 const connectionString = env.database.url
 
 const adapter = new PrismaPg({ connectionString })

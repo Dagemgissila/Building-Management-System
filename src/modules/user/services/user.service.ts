@@ -1,5 +1,4 @@
 import { prisma } from "@/config/database/db"
-import ApiError from "@/utils/apiError";
 
 const getUserById = async (id: number) => {
     return prisma.user.findUnique({
@@ -18,7 +17,7 @@ const getUserPermissions = async (userId: number): Promise<string[]> => {
         include: {
             role: {
                 include: {
-                    permissions: {
+                    rolePermissions: {
                         include: {
                             permission: true
                         }
@@ -30,7 +29,7 @@ const getUserPermissions = async (userId: number): Promise<string[]> => {
     });
 
     const permissions = roles.flatMap(r =>
-        r.role.permissions.map(p => p.permission.name)
+        r.role.rolePermissions.map(p => p.permission.name)
     );
 
     return [...new Set(permissions)];

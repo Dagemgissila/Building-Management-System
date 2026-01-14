@@ -20,7 +20,7 @@ export const roleService = {
             data: {
                 name,
                 description,
-                permissions: uniquePermissionIds.length > 0
+                rolePermissions: uniquePermissionIds.length > 0
                     ? {
                         create: uniquePermissionIds.map((permissionId) => ({
                             permission: {
@@ -31,7 +31,7 @@ export const roleService = {
                     : undefined,
             },
             include: {
-                permissions: {
+                rolePermissions: {
                     include: {
                         permission: true,
                     },
@@ -46,7 +46,7 @@ export const roleService = {
     async findAll() {
         const roles = await prisma.role.findMany({
             include: {
-                permissions: {
+                rolePermissions: {
                     include: {
                         permission: true
                     }
@@ -59,7 +59,7 @@ export const roleService = {
             id: role.id,
             name: role.name,
             description: role.description,
-            permissions: role.permissions.map(rp => ({
+            permissions: role.rolePermissions.map(rp => ({
                 id: rp.permission.id,
                 name: rp.permission.name,
                 description: rp.permission.description
@@ -72,7 +72,7 @@ export const roleService = {
         const role = await prisma.role.findUnique({
             where: { id },
             include: {
-                permissions: {
+                rolePermissions: {
                     include: { permission: true },
                 },
             },
@@ -85,7 +85,7 @@ export const roleService = {
             id: role.id,
             name: role.name,
             description: role.description,
-            permissions: role.permissions.map((rp) => ({
+            permissions: role.rolePermissions.map((rp) => ({
                 id: rp.permission.id,
                 name: rp.permission.name,
                 description: rp.permission.description
@@ -123,7 +123,7 @@ export const roleService = {
                     description,
                 },
                 include: {
-                    permissions: {
+                    rolePermissions: {
                         include: { permission: true },
                     },
                 },

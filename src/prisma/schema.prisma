@@ -5,8 +5,8 @@
 // Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
 
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
 }
 
 datasource db {
@@ -19,24 +19,24 @@ model User {
   full_name      String
   phone_number   BigInt          @unique
   password       String
-  roles          RoleUser[]
   tokens         Token[]
   passwordResets PasswordReset[]
+  roleUsers      RoleUser[]
 }
 
 model Role {
-  id          Int              @id @default(autoincrement())
-  name        String           @unique
-  description String?
-  users       RoleUser[]
-  permissions RolePermission[]
+  id              Int              @id @default(autoincrement())
+  name            String           @unique
+  description     String?
+  rolePermissions RolePermission[]
+  roleUsers       RoleUser[]
 }
 
 model Permission {
-  id          Int              @id @default(autoincrement())
-  name        String           @unique
-  description String?
-  roles       RolePermission[]
+  id              Int              @id @default(autoincrement())
+  name            String           @unique
+  description     String?
+  rolePermissions RolePermission[]
 }
 
 model RoleUser {
