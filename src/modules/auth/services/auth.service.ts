@@ -22,10 +22,6 @@ const login = async ({ email, password }: LoginDto, req: Request<{}, {}, LoginDt
         throw new ApiError(401, "Invalid email or password");
     }
 
-    await userQueue.add('after-login', {
-        attempts: 3,
-        email: user.email
-    })
 
     return user;
 };

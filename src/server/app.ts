@@ -25,7 +25,7 @@ app.use(successHandler);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
-startEMailCron();
+// startEMailCron();
 app.get("/", (req, res) => {
     res.json({ status: "API is running" });
 });
