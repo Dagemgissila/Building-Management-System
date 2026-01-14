@@ -3,10 +3,10 @@
 import { defineConfig } from "prisma/config";
 import { env } from "./src/environments/env"
 export default defineConfig({
-  schema: "prisma/schema.prisma",
+  schema: "src/prisma/schema.prisma",
   migrations: {
-    path: "prisma/migrations",
-    seed: "node -r ts-node/register -r tsconfig-paths/register prisma/seed.ts"
+    path: "src/prisma/migrations",
+    seed: "node -r ts-node/register -r tsconfig-paths/register src/prisma/seed.ts"
   },
   datasource: {
     url: env.database.url
