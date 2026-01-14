@@ -9,6 +9,6 @@ export default defineConfig({
     seed: "node -r ts-node/register -r tsconfig-paths/register src/prisma/seed.ts"
   },
   datasource: {
-    url: env.database.url
+    url: env.database.url,
   },
 });

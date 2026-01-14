@@ -2,6 +2,7 @@ import { env } from "@/environments/env"
 import app from "./app";
 import http, { Server } from "http";
 import logger from "@/config/logger/logger";
+import { prisma } from "@/config/database/db";
 const httpServer: Server = http.createServer(app);
 
 const startServer = async () => {
@@ -27,7 +28,8 @@ const startServer = async () => {
 
         process.on("uncaughtException", unExpectedErrorHandler);
         process.on("unhandledRejection", unExpectedErrorHandler);
-        process.on("SIGTERM", () => {
+        process.on("SIGTERM", async () => {
+            await prisma.$disconnect();
             if (server) {
                 server.close(() => {
                     logger.info("SIGTERM received, server closed");
