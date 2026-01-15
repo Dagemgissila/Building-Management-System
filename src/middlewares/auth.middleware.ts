@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction } from "express";
 import { tokenService } from "@/modules/auth/services/token.service";
-import { TokenType } from "@/generated/prisma/enums";
+import { TokenType } from "@/src/generated/prisma/enums";
 import { AuthRequest } from "@/modules/auth/dtos/auth.dto";
 import ApiError from "@/utils/apiError";
 

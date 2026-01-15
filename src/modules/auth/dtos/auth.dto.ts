@@ -1,5 +1,5 @@
-import { TokenType } from "@/generated/prisma/enums";
 import { Request } from "express";
+import { TokenType } from "@/src/generated/prisma/enums";
 import z from "zod";
 
 export const loginSchema = z.object({
