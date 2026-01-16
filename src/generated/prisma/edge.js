@@ -144,6 +144,56 @@ exports.Prisma.PasswordResetScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.IndustryScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.TenantScalarFieldEnum = {
+  id: 'id',
+  legalName: 'legalName',
+  tradeName: 'tradeName',
+  registrationNo: 'registrationNo',
+  taxId: 'taxId',
+  phone: 'phone',
+  email: 'email',
+  address: 'address',
+  industryId: 'industryId',
+  tenantType: 'tenantType',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.TenantContactScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  name: 'name',
+  role: 'role',
+  phone: 'phone',
+  email: 'email',
+  isPrimary: 'isPrimary'
+};
+
+exports.Prisma.FloorScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  level: 'level',
+  totalSpace: 'totalSpace',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.SpaceScalarFieldEnum = {
+  id: 'id',
+  floorId: 'floorId',
+  spaceNumber: 'spaceNumber',
+  areaSqm: 'areaSqm',
+  baseRent: 'baseRent',
+  status: 'status'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -163,6 +213,38 @@ exports.TokenType = exports.$Enums.TokenType = {
   REFRESH_TOKEN: 'REFRESH_TOKEN'
 };
 
+exports.TenantStatus = exports.$Enums.TenantStatus = {
+  PROSPECTIVE: 'PROSPECTIVE',
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE',
+  SUSPENDED: 'SUSPENDED',
+  BLACKLISTED: 'BLACKLISTED',
+  EVICTED: 'EVICTED',
+  BANKRUPT: 'BANKRUPT'
+};
+
+exports.TenantRole = exports.$Enums.TenantRole = {
+  OWNER: 'OWNER',
+  CEO: 'CEO',
+  MANAGER: 'MANAGER',
+  ACCOUNTANT: 'ACCOUNTANT',
+  LEGAL: 'LEGAL'
+};
+
+exports.TenantType = exports.$Enums.TenantType = {
+  COMPANY: 'COMPANY',
+  INDIVIDUAL: 'INDIVIDUAL',
+  GOVERNMENT: 'GOVERNMENT',
+  NGO: 'NGO'
+};
+
+exports.SpaceStatus = exports.$Enums.SpaceStatus = {
+  AVAILABLE: 'AVAILABLE',
+  OCCUPIED: 'OCCUPIED',
+  RESERVED: 'RESERVED',
+  MAINTENANCE: 'MAINTENANCE'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   Role: 'Role',
@@ -170,7 +252,12 @@ exports.Prisma.ModelName = {
   RoleUser: 'RoleUser',
   RolePermission: 'RolePermission',
   Token: 'Token',
-  PasswordReset: 'PasswordReset'
+  PasswordReset: 'PasswordReset',
+  Industry: 'Industry',
+  Tenant: 'Tenant',
+  TenantContact: 'TenantContact',
+  Floor: 'Floor',
+  Space: 'Space'
 };
 /**
  * Create the Client
@@ -180,10 +267,10 @@ const config = {
   "clientVersion": "7.2.0",
   "engineVersion": "0c8ef2ce45c83248ab3df073180d5eda9e8be7a3",
   "activeProvider": "postgresql",
-  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\n// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?\n// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init\n\ngenerator client {\n  provider = \"prisma-client-js\"\n  output   = \"../generated/prisma\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n\nmodel User {\n  id             Int             @id @default(autoincrement())\n  email          String          @unique\n  full_name      String\n  phone_number   BigInt          @unique\n  password       String\n  tokens         Token[]\n  passwordResets PasswordReset[]\n  roleUsers      RoleUser[]\n}\n\nmodel Role {\n  id              Int              @id @default(autoincrement())\n  name            String           @unique\n  description     String?\n  rolePermissions RolePermission[]\n  roleUsers       RoleUser[]\n}\n\nmodel Permission {\n  id              Int              @id @default(autoincrement())\n  name            String           @unique\n  description     String?\n  rolePermissions RolePermission[]\n}\n\nmodel RoleUser {\n  id     Int  @id @default(autoincrement())\n  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)\n  userId Int\n  role   Role @relation(fields: [roleId], references: [id], onDelete: Cascade)\n  roleId Int\n\n  @@unique([userId, roleId])\n  @@index([userId])\n  @@index([roleId])\n}\n\nmodel RolePermission {\n  id           Int        @id @default(autoincrement())\n  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)\n  roleId       Int\n  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)\n  permissionId Int\n\n  @@unique([roleId, permissionId])\n  @@index([roleId])\n  @@index([permissionId])\n}\n\nmodel Token {\n  id          Int       @id @default(autoincrement())\n  token       String    @unique\n  user        User      @relation(fields: [userId], references: [id])\n  userId      Int\n  tokenType   TokenType @default(ACCESS_TOKEN)\n  expires     DateTime\n  blacklisted Boolean   @default(false)\n\n  @@index([userId])\n  @@index([tokenType])\n}\n\nmodel PasswordReset {\n  id        Int       @id @default(autoincrement())\n  userId    Int\n  user      User      @relation(fields: [userId], references: [id])\n  otpHash   String\n  expiresAt DateTime\n  usedAt    DateTime?\n  ipAddress String?\n  userAgent String?\n  createdAt DateTime  @default(now())\n}\n\nenum TokenType {\n  ACCESS_TOKEN\n  REFRESH_TOKEN\n}\n"
+  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\n// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?\n// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init\n\ngenerator client {\n  provider = \"prisma-client-js\"\n  output   = \"../generated/prisma\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n\nmodel User {\n  id             Int             @id @default(autoincrement())\n  email          String          @unique\n  full_name      String\n  phone_number   BigInt          @unique\n  password       String\n  tokens         Token[]\n  passwordResets PasswordReset[]\n  roleUsers      RoleUser[]\n}\n\nmodel Role {\n  id              Int              @id @default(autoincrement())\n  name            String           @unique\n  description     String?\n  rolePermissions RolePermission[]\n  roleUsers       RoleUser[]\n}\n\nmodel Permission {\n  id              Int              @id @default(autoincrement())\n  name            String           @unique\n  description     String?\n  rolePermissions RolePermission[]\n}\n\nmodel RoleUser {\n  id     Int  @id @default(autoincrement())\n  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)\n  userId Int\n  role   Role @relation(fields: [roleId], references: [id], onDelete: Cascade)\n  roleId Int\n\n  @@unique([userId, roleId])\n  @@index([userId])\n  @@index([roleId])\n}\n\nmodel RolePermission {\n  id           Int        @id @default(autoincrement())\n  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)\n  roleId       Int\n  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)\n  permissionId Int\n\n  @@unique([roleId, permissionId])\n  @@index([roleId])\n  @@index([permissionId])\n}\n\nmodel Token {\n  id          Int       @id @default(autoincrement())\n  token       String    @unique\n  user        User      @relation(fields: [userId], references: [id])\n  userId      Int\n  tokenType   TokenType @default(ACCESS_TOKEN)\n  expires     DateTime\n  blacklisted Boolean   @default(false)\n\n  @@index([userId])\n  @@index([tokenType])\n}\n\nmodel PasswordReset {\n  id        Int       @id @default(autoincrement())\n  userId    Int\n  user      User      @relation(fields: [userId], references: [id])\n  otpHash   String\n  expiresAt DateTime\n  usedAt    DateTime?\n  ipAddress String?\n  userAgent String?\n  createdAt DateTime  @default(now())\n}\n\nenum TokenType {\n  ACCESS_TOKEN\n  REFRESH_TOKEN\n}\n\n// enum TenantStatus {\n//   'prospective',     -- In discussions, not yet signed\n//   'active',          -- Currently renting\n//   'inactive',        -- No longer renting but record kept\n//   'suspended',       -- Temporarily suspended\n//   'blacklisted',     -- Banned from renting\n//   'evicted',         -- Evicted due to violations\n//   'bankrupt'         -- Business went bankrupt\n// }\n\nenum TenantStatus {\n  PROSPECTIVE\n  ACTIVE\n  INACTIVE\n  SUSPENDED\n  BLACKLISTED\n  EVICTED\n  BANKRUPT\n}\n\nenum TenantRole {\n  OWNER\n  CEO\n  MANAGER\n  ACCOUNTANT\n  LEGAL\n}\n\nenum TenantType {\n  COMPANY\n  INDIVIDUAL\n  GOVERNMENT\n  NGO\n}\n\nmodel Industry {\n  id        Int      @id @default(autoincrement())\n  name      String   @unique\n  createdAt DateTime @default(now())\n  tenants   Tenant[]\n}\n\nmodel Tenant {\n  id Int @id @default(autoincrement())\n\n  legalName String // Commercial Bank of Ethiopia , Tesfaye Alemu\n  tradeName String? // CBE , Tesfaye Alemu FASHION\n\n  registrationNo String? // business license / national ID\n  taxId          String? // VAT / TIN\n\n  phone   String\n  email   String?\n  address String?\n\n  industryId Int\n  industry   Industry @relation(fields: [industryId], references: [id])\n\n  tenantType TenantType\n  status     TenantStatus @default(PROSPECTIVE)\n\n  createdAt DateTime @default(now())\n  updatedAt DateTime @updatedAt\n\n  tenantContacts TenantContact[]\n}\n\nmodel TenantContact {\n  id Int @id @default(autoincrement())\n\n  tenantId Int\n  tenant   Tenant @relation(fields: [tenantId], references: [id])\n\n  name      String\n  role      TenantRole @default(MANAGER)\n  phone     String\n  email     String?\n  isPrimary Boolean    @default(false)\n}\n\nmodel Floor {\n  id         Int      @id @default(autoincrement())\n  name       String   @unique // e.g. \"Ground Floor\", \"1st Floor\"\n  level      Int // 0, 1, 2, -1 (basement)\n  totalSpace Int\n  createdAt  DateTime @default(now())\n  updatedAt  DateTime @updatedAt\n  spaces     Space[]\n}\n\nenum SpaceStatus {\n  AVAILABLE\n  OCCUPIED\n  RESERVED\n  MAINTENANCE\n}\n\nmodel Space {\n  id          Int      @id @default(autoincrement())\n  floor       Floor    @relation(fields: [floorId], references: [id])\n  floorId     Int\n  spaceNumber String   @unique\n  areaSqm     Decimal? @db.Decimal(10, 2)\n\n  baseRent Decimal?    @db.Decimal(12, 2)\n  status   SpaceStatus @default(AVAILABLE)\n\n  @@unique([floorId, spaceNumber])\n}\n"
 }
 
-config.runtimeDataModel = JSON.parse("{\"models\":{\"User\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"full_name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"phone_number\",\"kind\":\"scalar\",\"type\":\"BigInt\"},{\"name\":\"password\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"tokens\",\"kind\":\"object\",\"type\":\"Token\",\"relationName\":\"TokenToUser\"},{\"name\":\"passwordResets\",\"kind\":\"object\",\"type\":\"PasswordReset\",\"relationName\":\"PasswordResetToUser\"},{\"name\":\"roleUsers\",\"kind\":\"object\",\"type\":\"RoleUser\",\"relationName\":\"RoleUserToUser\"}],\"dbName\":null},\"Role\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"description\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"rolePermissions\",\"kind\":\"object\",\"type\":\"RolePermission\",\"relationName\":\"RoleToRolePermission\"},{\"name\":\"roleUsers\",\"kind\":\"object\",\"type\":\"RoleUser\",\"relationName\":\"RoleToRoleUser\"}],\"dbName\":null},\"Permission\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"description\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"rolePermissions\",\"kind\":\"object\",\"type\":\"RolePermission\",\"relationName\":\"PermissionToRolePermission\"}],\"dbName\":null},\"RoleUser\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"RoleUserToUser\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"role\",\"kind\":\"object\",\"type\":\"Role\",\"relationName\":\"RoleToRoleUser\"},{\"name\":\"roleId\",\"kind\":\"scalar\",\"type\":\"Int\"}],\"dbName\":null},\"RolePermission\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"role\",\"kind\":\"object\",\"type\":\"Role\",\"relationName\":\"RoleToRolePermission\"},{\"name\":\"roleId\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"permission\",\"kind\":\"object\",\"type\":\"Permission\",\"relationName\":\"PermissionToRolePermission\"},{\"name\":\"permissionId\",\"kind\":\"scalar\",\"type\":\"Int\"}],\"dbName\":null},\"Token\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"token\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"TokenToUser\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"tokenType\",\"kind\":\"enum\",\"type\":\"TokenType\"},{\"name\":\"expires\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"blacklisted\",\"kind\":\"scalar\",\"type\":\"Boolean\"}],\"dbName\":null},\"PasswordReset\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"PasswordResetToUser\"},{\"name\":\"otpHash\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"expiresAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"usedAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"ipAddress\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"userAgent\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":null}},\"enums\":{},\"types\":{}}")
+config.runtimeDataModel = JSON.parse("{\"models\":{\"User\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"full_name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"phone_number\",\"kind\":\"scalar\",\"type\":\"BigInt\"},{\"name\":\"password\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"tokens\",\"kind\":\"object\",\"type\":\"Token\",\"relationName\":\"TokenToUser\"},{\"name\":\"passwordResets\",\"kind\":\"object\",\"type\":\"PasswordReset\",\"relationName\":\"PasswordResetToUser\"},{\"name\":\"roleUsers\",\"kind\":\"object\",\"type\":\"RoleUser\",\"relationName\":\"RoleUserToUser\"}],\"dbName\":null},\"Role\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"description\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"rolePermissions\",\"kind\":\"object\",\"type\":\"RolePermission\",\"relationName\":\"RoleToRolePermission\"},{\"name\":\"roleUsers\",\"kind\":\"object\",\"type\":\"RoleUser\",\"relationName\":\"RoleToRoleUser\"}],\"dbName\":null},\"Permission\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"description\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"rolePermissions\",\"kind\":\"object\",\"type\":\"RolePermission\",\"relationName\":\"PermissionToRolePermission\"}],\"dbName\":null},\"RoleUser\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"RoleUserToUser\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"role\",\"kind\":\"object\",\"type\":\"Role\",\"relationName\":\"RoleToRoleUser\"},{\"name\":\"roleId\",\"kind\":\"scalar\",\"type\":\"Int\"}],\"dbName\":null},\"RolePermission\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"role\",\"kind\":\"object\",\"type\":\"Role\",\"relationName\":\"RoleToRolePermission\"},{\"name\":\"roleId\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"permission\",\"kind\":\"object\",\"type\":\"Permission\",\"relationName\":\"PermissionToRolePermission\"},{\"name\":\"permissionId\",\"kind\":\"scalar\",\"type\":\"Int\"}],\"dbName\":null},\"Token\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"token\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"TokenToUser\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"tokenType\",\"kind\":\"enum\",\"type\":\"TokenType\"},{\"name\":\"expires\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"blacklisted\",\"kind\":\"scalar\",\"type\":\"Boolean\"}],\"dbName\":null},\"PasswordReset\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"PasswordResetToUser\"},{\"name\":\"otpHash\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"expiresAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"usedAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"ipAddress\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"userAgent\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":null},\"Industry\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"tenants\",\"kind\":\"object\",\"type\":\"Tenant\",\"relationName\":\"IndustryToTenant\"}],\"dbName\":null},\"Tenant\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"legalName\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"tradeName\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"registrationNo\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"taxId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"phone\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"address\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"industryId\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"industry\",\"kind\":\"object\",\"type\":\"Industry\",\"relationName\":\"IndustryToTenant\"},{\"name\":\"tenantType\",\"kind\":\"enum\",\"type\":\"TenantType\"},{\"name\":\"status\",\"kind\":\"enum\",\"type\":\"TenantStatus\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"updatedAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"tenantContacts\",\"kind\":\"object\",\"type\":\"TenantContact\",\"relationName\":\"TenantToTenantContact\"}],\"dbName\":null},\"TenantContact\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"tenantId\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"tenant\",\"kind\":\"object\",\"type\":\"Tenant\",\"relationName\":\"TenantToTenantContact\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"role\",\"kind\":\"enum\",\"type\":\"TenantRole\"},{\"name\":\"phone\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"isPrimary\",\"kind\":\"scalar\",\"type\":\"Boolean\"}],\"dbName\":null},\"Floor\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"level\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"totalSpace\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"updatedAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"spaces\",\"kind\":\"object\",\"type\":\"Space\",\"relationName\":\"FloorToSpace\"}],\"dbName\":null},\"Space\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"floor\",\"kind\":\"object\",\"type\":\"Floor\",\"relationName\":\"FloorToSpace\"},{\"name\":\"floorId\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"spaceNumber\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"areaSqm\",\"kind\":\"scalar\",\"type\":\"Decimal\"},{\"name\":\"baseRent\",\"kind\":\"scalar\",\"type\":\"Decimal\"},{\"name\":\"status\",\"kind\":\"enum\",\"type\":\"SpaceStatus\"}],\"dbName\":null}},\"enums\":{},\"types\":{}}")
 defineDmmfProperty(exports.Prisma, config.runtimeDataModel)
 config.compilerWasm = {
   getRuntime: async () => require('./query_compiler_bg.js'),

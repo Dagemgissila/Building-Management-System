@@ -48,6 +48,31 @@ export type Token = $Result.DefaultSelection<Prisma.$TokenPayload>
  * 
  */
 export type PasswordReset = $Result.DefaultSelection<Prisma.$PasswordResetPayload>
+/**
+ * Model Industry
+ * 
+ */
+export type Industry = $Result.DefaultSelection<Prisma.$IndustryPayload>
+/**
+ * Model Tenant
+ * 
+ */
+export type Tenant = $Result.DefaultSelection<Prisma.$TenantPayload>
+/**
+ * Model TenantContact
+ * 
+ */
+export type TenantContact = $Result.DefaultSelection<Prisma.$TenantContactPayload>
+/**
+ * Model Floor
+ * 
+ */
+export type Floor = $Result.DefaultSelection<Prisma.$FloorPayload>
+/**
+ * Model Space
+ * 
+ */
+export type Space = $Result.DefaultSelection<Prisma.$SpacePayload>
 
 /**
  * Enums
@@ -60,11 +85,71 @@ export namespace $Enums {
 
 export type TokenType = (typeof TokenType)[keyof typeof TokenType]
 
+
+export const TenantStatus: {
+  PROSPECTIVE: 'PROSPECTIVE',
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE',
+  SUSPENDED: 'SUSPENDED',
+  BLACKLISTED: 'BLACKLISTED',
+  EVICTED: 'EVICTED',
+  BANKRUPT: 'BANKRUPT'
+};
+
+export type TenantStatus = (typeof TenantStatus)[keyof typeof TenantStatus]
+
+
+export const TenantRole: {
+  OWNER: 'OWNER',
+  CEO: 'CEO',
+  MANAGER: 'MANAGER',
+  ACCOUNTANT: 'ACCOUNTANT',
+  LEGAL: 'LEGAL'
+};
+
+export type TenantRole = (typeof TenantRole)[keyof typeof TenantRole]
+
+
+export const TenantType: {
+  COMPANY: 'COMPANY',
+  INDIVIDUAL: 'INDIVIDUAL',
+  GOVERNMENT: 'GOVERNMENT',
+  NGO: 'NGO'
+};
+
+export type TenantType = (typeof TenantType)[keyof typeof TenantType]
+
+
+export const SpaceStatus: {
+  AVAILABLE: 'AVAILABLE',
+  OCCUPIED: 'OCCUPIED',
+  RESERVED: 'RESERVED',
+  MAINTENANCE: 'MAINTENANCE'
+};
+
+export type SpaceStatus = (typeof SpaceStatus)[keyof typeof SpaceStatus]
+
 }
 
 export type TokenType = $Enums.TokenType
 
 export const TokenType: typeof $Enums.TokenType
+
+export type TenantStatus = $Enums.TenantStatus
+
+export const TenantStatus: typeof $Enums.TenantStatus
+
+export type TenantRole = $Enums.TenantRole
+
+export const TenantRole: typeof $Enums.TenantRole
+
+export type TenantType = $Enums.TenantType
+
+export const TenantType: typeof $Enums.TenantType
+
+export type SpaceStatus = $Enums.SpaceStatus
+
+export const SpaceStatus: typeof $Enums.SpaceStatus
 
 /**
  * ##  Prisma Client ʲˢ
@@ -252,6 +337,56 @@ export class PrismaClient<
     * ```
     */
   get passwordReset(): Prisma.PasswordResetDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.industry`: Exposes CRUD operations for the **Industry** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Industries
+    * const industries = await prisma.industry.findMany()
+    * ```
+    */
+  get industry(): Prisma.IndustryDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.tenant`: Exposes CRUD operations for the **Tenant** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Tenants
+    * const tenants = await prisma.tenant.findMany()
+    * ```
+    */
+  get tenant(): Prisma.TenantDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.tenantContact`: Exposes CRUD operations for the **TenantContact** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more TenantContacts
+    * const tenantContacts = await prisma.tenantContact.findMany()
+    * ```
+    */
+  get tenantContact(): Prisma.TenantContactDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.floor`: Exposes CRUD operations for the **Floor** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Floors
+    * const floors = await prisma.floor.findMany()
+    * ```
+    */
+  get floor(): Prisma.FloorDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.space`: Exposes CRUD operations for the **Space** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Spaces
+    * const spaces = await prisma.space.findMany()
+    * ```
+    */
+  get space(): Prisma.SpaceDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -692,7 +827,12 @@ export namespace Prisma {
     RoleUser: 'RoleUser',
     RolePermission: 'RolePermission',
     Token: 'Token',
-    PasswordReset: 'PasswordReset'
+    PasswordReset: 'PasswordReset',
+    Industry: 'Industry',
+    Tenant: 'Tenant',
+    TenantContact: 'TenantContact',
+    Floor: 'Floor',
+    Space: 'Space'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -708,7 +848,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "role" | "permission" | "roleUser" | "rolePermission" | "token" | "passwordReset"
+      modelProps: "user" | "role" | "permission" | "roleUser" | "rolePermission" | "token" | "passwordReset" | "industry" | "tenant" | "tenantContact" | "floor" | "space"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1230,6 +1370,376 @@ export namespace Prisma {
           }
         }
       }
+      Industry: {
+        payload: Prisma.$IndustryPayload<ExtArgs>
+        fields: Prisma.IndustryFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.IndustryFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IndustryPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.IndustryFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IndustryPayload>
+          }
+          findFirst: {
+            args: Prisma.IndustryFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IndustryPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.IndustryFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IndustryPayload>
+          }
+          findMany: {
+            args: Prisma.IndustryFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IndustryPayload>[]
+          }
+          create: {
+            args: Prisma.IndustryCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IndustryPayload>
+          }
+          createMany: {
+            args: Prisma.IndustryCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.IndustryCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IndustryPayload>[]
+          }
+          delete: {
+            args: Prisma.IndustryDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IndustryPayload>
+          }
+          update: {
+            args: Prisma.IndustryUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IndustryPayload>
+          }
+          deleteMany: {
+            args: Prisma.IndustryDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.IndustryUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.IndustryUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IndustryPayload>[]
+          }
+          upsert: {
+            args: Prisma.IndustryUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IndustryPayload>
+          }
+          aggregate: {
+            args: Prisma.IndustryAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateIndustry>
+          }
+          groupBy: {
+            args: Prisma.IndustryGroupByArgs<ExtArgs>
+            result: $Utils.Optional<IndustryGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.IndustryCountArgs<ExtArgs>
+            result: $Utils.Optional<IndustryCountAggregateOutputType> | number
+          }
+        }
+      }
+      Tenant: {
+        payload: Prisma.$TenantPayload<ExtArgs>
+        fields: Prisma.TenantFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TenantFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TenantFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantPayload>
+          }
+          findFirst: {
+            args: Prisma.TenantFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TenantFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantPayload>
+          }
+          findMany: {
+            args: Prisma.TenantFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantPayload>[]
+          }
+          create: {
+            args: Prisma.TenantCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantPayload>
+          }
+          createMany: {
+            args: Prisma.TenantCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TenantCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantPayload>[]
+          }
+          delete: {
+            args: Prisma.TenantDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantPayload>
+          }
+          update: {
+            args: Prisma.TenantUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantPayload>
+          }
+          deleteMany: {
+            args: Prisma.TenantDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TenantUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.TenantUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantPayload>[]
+          }
+          upsert: {
+            args: Prisma.TenantUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantPayload>
+          }
+          aggregate: {
+            args: Prisma.TenantAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTenant>
+          }
+          groupBy: {
+            args: Prisma.TenantGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TenantGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TenantCountArgs<ExtArgs>
+            result: $Utils.Optional<TenantCountAggregateOutputType> | number
+          }
+        }
+      }
+      TenantContact: {
+        payload: Prisma.$TenantContactPayload<ExtArgs>
+        fields: Prisma.TenantContactFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TenantContactFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantContactPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TenantContactFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantContactPayload>
+          }
+          findFirst: {
+            args: Prisma.TenantContactFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantContactPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TenantContactFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantContactPayload>
+          }
+          findMany: {
+            args: Prisma.TenantContactFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantContactPayload>[]
+          }
+          create: {
+            args: Prisma.TenantContactCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantContactPayload>
+          }
+          createMany: {
+            args: Prisma.TenantContactCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TenantContactCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantContactPayload>[]
+          }
+          delete: {
+            args: Prisma.TenantContactDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantContactPayload>
+          }
+          update: {
+            args: Prisma.TenantContactUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantContactPayload>
+          }
+          deleteMany: {
+            args: Prisma.TenantContactDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TenantContactUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.TenantContactUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantContactPayload>[]
+          }
+          upsert: {
+            args: Prisma.TenantContactUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantContactPayload>
+          }
+          aggregate: {
+            args: Prisma.TenantContactAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTenantContact>
+          }
+          groupBy: {
+            args: Prisma.TenantContactGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TenantContactGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TenantContactCountArgs<ExtArgs>
+            result: $Utils.Optional<TenantContactCountAggregateOutputType> | number
+          }
+        }
+      }
+      Floor: {
+        payload: Prisma.$FloorPayload<ExtArgs>
+        fields: Prisma.FloorFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.FloorFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FloorPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.FloorFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FloorPayload>
+          }
+          findFirst: {
+            args: Prisma.FloorFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FloorPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.FloorFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FloorPayload>
+          }
+          findMany: {
+            args: Prisma.FloorFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FloorPayload>[]
+          }
+          create: {
+            args: Prisma.FloorCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FloorPayload>
+          }
+          createMany: {
+            args: Prisma.FloorCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.FloorCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FloorPayload>[]
+          }
+          delete: {
+            args: Prisma.FloorDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FloorPayload>
+          }
+          update: {
+            args: Prisma.FloorUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FloorPayload>
+          }
+          deleteMany: {
+            args: Prisma.FloorDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.FloorUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.FloorUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FloorPayload>[]
+          }
+          upsert: {
+            args: Prisma.FloorUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FloorPayload>
+          }
+          aggregate: {
+            args: Prisma.FloorAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateFloor>
+          }
+          groupBy: {
+            args: Prisma.FloorGroupByArgs<ExtArgs>
+            result: $Utils.Optional<FloorGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.FloorCountArgs<ExtArgs>
+            result: $Utils.Optional<FloorCountAggregateOutputType> | number
+          }
+        }
+      }
+      Space: {
+        payload: Prisma.$SpacePayload<ExtArgs>
+        fields: Prisma.SpaceFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SpaceFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SpacePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SpaceFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SpacePayload>
+          }
+          findFirst: {
+            args: Prisma.SpaceFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SpacePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SpaceFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SpacePayload>
+          }
+          findMany: {
+            args: Prisma.SpaceFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SpacePayload>[]
+          }
+          create: {
+            args: Prisma.SpaceCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SpacePayload>
+          }
+          createMany: {
+            args: Prisma.SpaceCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SpaceCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SpacePayload>[]
+          }
+          delete: {
+            args: Prisma.SpaceDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SpacePayload>
+          }
+          update: {
+            args: Prisma.SpaceUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SpacePayload>
+          }
+          deleteMany: {
+            args: Prisma.SpaceDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SpaceUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SpaceUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SpacePayload>[]
+          }
+          upsert: {
+            args: Prisma.SpaceUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SpacePayload>
+          }
+          aggregate: {
+            args: Prisma.SpaceAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSpace>
+          }
+          groupBy: {
+            args: Prisma.SpaceGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SpaceGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SpaceCountArgs<ExtArgs>
+            result: $Utils.Optional<SpaceCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1345,6 +1855,11 @@ export namespace Prisma {
     rolePermission?: RolePermissionOmit
     token?: TokenOmit
     passwordReset?: PasswordResetOmit
+    industry?: IndustryOmit
+    tenant?: TenantOmit
+    tenantContact?: TenantContactOmit
+    floor?: FloorOmit
+    space?: SpaceOmit
   }
 
   /* Types for Logging */
@@ -1537,6 +2052,99 @@ export namespace Prisma {
    */
   export type PermissionCountOutputTypeCountRolePermissionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: RolePermissionWhereInput
+  }
+
+
+  /**
+   * Count Type IndustryCountOutputType
+   */
+
+  export type IndustryCountOutputType = {
+    tenants: number
+  }
+
+  export type IndustryCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenants?: boolean | IndustryCountOutputTypeCountTenantsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * IndustryCountOutputType without action
+   */
+  export type IndustryCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IndustryCountOutputType
+     */
+    select?: IndustryCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * IndustryCountOutputType without action
+   */
+  export type IndustryCountOutputTypeCountTenantsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TenantWhereInput
+  }
+
+
+  /**
+   * Count Type TenantCountOutputType
+   */
+
+  export type TenantCountOutputType = {
+    tenantContacts: number
+  }
+
+  export type TenantCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenantContacts?: boolean | TenantCountOutputTypeCountTenantContactsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * TenantCountOutputType without action
+   */
+  export type TenantCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantCountOutputType
+     */
+    select?: TenantCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * TenantCountOutputType without action
+   */
+  export type TenantCountOutputTypeCountTenantContactsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TenantContactWhereInput
+  }
+
+
+  /**
+   * Count Type FloorCountOutputType
+   */
+
+  export type FloorCountOutputType = {
+    spaces: number
+  }
+
+  export type FloorCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    spaces?: boolean | FloorCountOutputTypeCountSpacesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * FloorCountOutputType without action
+   */
+  export type FloorCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FloorCountOutputType
+     */
+    select?: FloorCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * FloorCountOutputType without action
+   */
+  export type FloorCountOutputTypeCountSpacesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SpaceWhereInput
   }
 
 
@@ -9301,6 +9909,5678 @@ export namespace Prisma {
 
 
   /**
+   * Model Industry
+   */
+
+  export type AggregateIndustry = {
+    _count: IndustryCountAggregateOutputType | null
+    _avg: IndustryAvgAggregateOutputType | null
+    _sum: IndustrySumAggregateOutputType | null
+    _min: IndustryMinAggregateOutputType | null
+    _max: IndustryMaxAggregateOutputType | null
+  }
+
+  export type IndustryAvgAggregateOutputType = {
+    id: number | null
+  }
+
+  export type IndustrySumAggregateOutputType = {
+    id: number | null
+  }
+
+  export type IndustryMinAggregateOutputType = {
+    id: number | null
+    name: string | null
+    createdAt: Date | null
+  }
+
+  export type IndustryMaxAggregateOutputType = {
+    id: number | null
+    name: string | null
+    createdAt: Date | null
+  }
+
+  export type IndustryCountAggregateOutputType = {
+    id: number
+    name: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type IndustryAvgAggregateInputType = {
+    id?: true
+  }
+
+  export type IndustrySumAggregateInputType = {
+    id?: true
+  }
+
+  export type IndustryMinAggregateInputType = {
+    id?: true
+    name?: true
+    createdAt?: true
+  }
+
+  export type IndustryMaxAggregateInputType = {
+    id?: true
+    name?: true
+    createdAt?: true
+  }
+
+  export type IndustryCountAggregateInputType = {
+    id?: true
+    name?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type IndustryAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Industry to aggregate.
+     */
+    where?: IndustryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Industries to fetch.
+     */
+    orderBy?: IndustryOrderByWithRelationInput | IndustryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: IndustryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Industries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Industries.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Industries
+    **/
+    _count?: true | IndustryCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: IndustryAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: IndustrySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: IndustryMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: IndustryMaxAggregateInputType
+  }
+
+  export type GetIndustryAggregateType<T extends IndustryAggregateArgs> = {
+        [P in keyof T & keyof AggregateIndustry]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateIndustry[P]>
+      : GetScalarType<T[P], AggregateIndustry[P]>
+  }
+
+
+
+
+  export type IndustryGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: IndustryWhereInput
+    orderBy?: IndustryOrderByWithAggregationInput | IndustryOrderByWithAggregationInput[]
+    by: IndustryScalarFieldEnum[] | IndustryScalarFieldEnum
+    having?: IndustryScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: IndustryCountAggregateInputType | true
+    _avg?: IndustryAvgAggregateInputType
+    _sum?: IndustrySumAggregateInputType
+    _min?: IndustryMinAggregateInputType
+    _max?: IndustryMaxAggregateInputType
+  }
+
+  export type IndustryGroupByOutputType = {
+    id: number
+    name: string
+    createdAt: Date
+    _count: IndustryCountAggregateOutputType | null
+    _avg: IndustryAvgAggregateOutputType | null
+    _sum: IndustrySumAggregateOutputType | null
+    _min: IndustryMinAggregateOutputType | null
+    _max: IndustryMaxAggregateOutputType | null
+  }
+
+  type GetIndustryGroupByPayload<T extends IndustryGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<IndustryGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof IndustryGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], IndustryGroupByOutputType[P]>
+            : GetScalarType<T[P], IndustryGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type IndustrySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    createdAt?: boolean
+    tenants?: boolean | Industry$tenantsArgs<ExtArgs>
+    _count?: boolean | IndustryCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["industry"]>
+
+  export type IndustrySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["industry"]>
+
+  export type IndustrySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["industry"]>
+
+  export type IndustrySelectScalar = {
+    id?: boolean
+    name?: boolean
+    createdAt?: boolean
+  }
+
+  export type IndustryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "createdAt", ExtArgs["result"]["industry"]>
+  export type IndustryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenants?: boolean | Industry$tenantsArgs<ExtArgs>
+    _count?: boolean | IndustryCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type IndustryIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type IndustryIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $IndustryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Industry"
+    objects: {
+      tenants: Prisma.$TenantPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      name: string
+      createdAt: Date
+    }, ExtArgs["result"]["industry"]>
+    composites: {}
+  }
+
+  type IndustryGetPayload<S extends boolean | null | undefined | IndustryDefaultArgs> = $Result.GetResult<Prisma.$IndustryPayload, S>
+
+  type IndustryCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<IndustryFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: IndustryCountAggregateInputType | true
+    }
+
+  export interface IndustryDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Industry'], meta: { name: 'Industry' } }
+    /**
+     * Find zero or one Industry that matches the filter.
+     * @param {IndustryFindUniqueArgs} args - Arguments to find a Industry
+     * @example
+     * // Get one Industry
+     * const industry = await prisma.industry.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends IndustryFindUniqueArgs>(args: SelectSubset<T, IndustryFindUniqueArgs<ExtArgs>>): Prisma__IndustryClient<$Result.GetResult<Prisma.$IndustryPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Industry that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {IndustryFindUniqueOrThrowArgs} args - Arguments to find a Industry
+     * @example
+     * // Get one Industry
+     * const industry = await prisma.industry.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends IndustryFindUniqueOrThrowArgs>(args: SelectSubset<T, IndustryFindUniqueOrThrowArgs<ExtArgs>>): Prisma__IndustryClient<$Result.GetResult<Prisma.$IndustryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Industry that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IndustryFindFirstArgs} args - Arguments to find a Industry
+     * @example
+     * // Get one Industry
+     * const industry = await prisma.industry.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends IndustryFindFirstArgs>(args?: SelectSubset<T, IndustryFindFirstArgs<ExtArgs>>): Prisma__IndustryClient<$Result.GetResult<Prisma.$IndustryPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Industry that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IndustryFindFirstOrThrowArgs} args - Arguments to find a Industry
+     * @example
+     * // Get one Industry
+     * const industry = await prisma.industry.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends IndustryFindFirstOrThrowArgs>(args?: SelectSubset<T, IndustryFindFirstOrThrowArgs<ExtArgs>>): Prisma__IndustryClient<$Result.GetResult<Prisma.$IndustryPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Industries that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IndustryFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Industries
+     * const industries = await prisma.industry.findMany()
+     * 
+     * // Get first 10 Industries
+     * const industries = await prisma.industry.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const industryWithIdOnly = await prisma.industry.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends IndustryFindManyArgs>(args?: SelectSubset<T, IndustryFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IndustryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Industry.
+     * @param {IndustryCreateArgs} args - Arguments to create a Industry.
+     * @example
+     * // Create one Industry
+     * const Industry = await prisma.industry.create({
+     *   data: {
+     *     // ... data to create a Industry
+     *   }
+     * })
+     * 
+     */
+    create<T extends IndustryCreateArgs>(args: SelectSubset<T, IndustryCreateArgs<ExtArgs>>): Prisma__IndustryClient<$Result.GetResult<Prisma.$IndustryPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Industries.
+     * @param {IndustryCreateManyArgs} args - Arguments to create many Industries.
+     * @example
+     * // Create many Industries
+     * const industry = await prisma.industry.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends IndustryCreateManyArgs>(args?: SelectSubset<T, IndustryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Industries and returns the data saved in the database.
+     * @param {IndustryCreateManyAndReturnArgs} args - Arguments to create many Industries.
+     * @example
+     * // Create many Industries
+     * const industry = await prisma.industry.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Industries and only return the `id`
+     * const industryWithIdOnly = await prisma.industry.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends IndustryCreateManyAndReturnArgs>(args?: SelectSubset<T, IndustryCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IndustryPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Industry.
+     * @param {IndustryDeleteArgs} args - Arguments to delete one Industry.
+     * @example
+     * // Delete one Industry
+     * const Industry = await prisma.industry.delete({
+     *   where: {
+     *     // ... filter to delete one Industry
+     *   }
+     * })
+     * 
+     */
+    delete<T extends IndustryDeleteArgs>(args: SelectSubset<T, IndustryDeleteArgs<ExtArgs>>): Prisma__IndustryClient<$Result.GetResult<Prisma.$IndustryPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Industry.
+     * @param {IndustryUpdateArgs} args - Arguments to update one Industry.
+     * @example
+     * // Update one Industry
+     * const industry = await prisma.industry.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends IndustryUpdateArgs>(args: SelectSubset<T, IndustryUpdateArgs<ExtArgs>>): Prisma__IndustryClient<$Result.GetResult<Prisma.$IndustryPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Industries.
+     * @param {IndustryDeleteManyArgs} args - Arguments to filter Industries to delete.
+     * @example
+     * // Delete a few Industries
+     * const { count } = await prisma.industry.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends IndustryDeleteManyArgs>(args?: SelectSubset<T, IndustryDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Industries.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IndustryUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Industries
+     * const industry = await prisma.industry.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends IndustryUpdateManyArgs>(args: SelectSubset<T, IndustryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Industries and returns the data updated in the database.
+     * @param {IndustryUpdateManyAndReturnArgs} args - Arguments to update many Industries.
+     * @example
+     * // Update many Industries
+     * const industry = await prisma.industry.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Industries and only return the `id`
+     * const industryWithIdOnly = await prisma.industry.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends IndustryUpdateManyAndReturnArgs>(args: SelectSubset<T, IndustryUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IndustryPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Industry.
+     * @param {IndustryUpsertArgs} args - Arguments to update or create a Industry.
+     * @example
+     * // Update or create a Industry
+     * const industry = await prisma.industry.upsert({
+     *   create: {
+     *     // ... data to create a Industry
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Industry we want to update
+     *   }
+     * })
+     */
+    upsert<T extends IndustryUpsertArgs>(args: SelectSubset<T, IndustryUpsertArgs<ExtArgs>>): Prisma__IndustryClient<$Result.GetResult<Prisma.$IndustryPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Industries.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IndustryCountArgs} args - Arguments to filter Industries to count.
+     * @example
+     * // Count the number of Industries
+     * const count = await prisma.industry.count({
+     *   where: {
+     *     // ... the filter for the Industries we want to count
+     *   }
+     * })
+    **/
+    count<T extends IndustryCountArgs>(
+      args?: Subset<T, IndustryCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], IndustryCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Industry.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IndustryAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends IndustryAggregateArgs>(args: Subset<T, IndustryAggregateArgs>): Prisma.PrismaPromise<GetIndustryAggregateType<T>>
+
+    /**
+     * Group by Industry.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IndustryGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends IndustryGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: IndustryGroupByArgs['orderBy'] }
+        : { orderBy?: IndustryGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, IndustryGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetIndustryGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Industry model
+   */
+  readonly fields: IndustryFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Industry.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__IndustryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    tenants<T extends Industry$tenantsArgs<ExtArgs> = {}>(args?: Subset<T, Industry$tenantsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Industry model
+   */
+  interface IndustryFieldRefs {
+    readonly id: FieldRef<"Industry", 'Int'>
+    readonly name: FieldRef<"Industry", 'String'>
+    readonly createdAt: FieldRef<"Industry", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Industry findUnique
+   */
+  export type IndustryFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Industry
+     */
+    select?: IndustrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Industry
+     */
+    omit?: IndustryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IndustryInclude<ExtArgs> | null
+    /**
+     * Filter, which Industry to fetch.
+     */
+    where: IndustryWhereUniqueInput
+  }
+
+  /**
+   * Industry findUniqueOrThrow
+   */
+  export type IndustryFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Industry
+     */
+    select?: IndustrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Industry
+     */
+    omit?: IndustryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IndustryInclude<ExtArgs> | null
+    /**
+     * Filter, which Industry to fetch.
+     */
+    where: IndustryWhereUniqueInput
+  }
+
+  /**
+   * Industry findFirst
+   */
+  export type IndustryFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Industry
+     */
+    select?: IndustrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Industry
+     */
+    omit?: IndustryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IndustryInclude<ExtArgs> | null
+    /**
+     * Filter, which Industry to fetch.
+     */
+    where?: IndustryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Industries to fetch.
+     */
+    orderBy?: IndustryOrderByWithRelationInput | IndustryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Industries.
+     */
+    cursor?: IndustryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Industries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Industries.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Industries.
+     */
+    distinct?: IndustryScalarFieldEnum | IndustryScalarFieldEnum[]
+  }
+
+  /**
+   * Industry findFirstOrThrow
+   */
+  export type IndustryFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Industry
+     */
+    select?: IndustrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Industry
+     */
+    omit?: IndustryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IndustryInclude<ExtArgs> | null
+    /**
+     * Filter, which Industry to fetch.
+     */
+    where?: IndustryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Industries to fetch.
+     */
+    orderBy?: IndustryOrderByWithRelationInput | IndustryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Industries.
+     */
+    cursor?: IndustryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Industries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Industries.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Industries.
+     */
+    distinct?: IndustryScalarFieldEnum | IndustryScalarFieldEnum[]
+  }
+
+  /**
+   * Industry findMany
+   */
+  export type IndustryFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Industry
+     */
+    select?: IndustrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Industry
+     */
+    omit?: IndustryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IndustryInclude<ExtArgs> | null
+    /**
+     * Filter, which Industries to fetch.
+     */
+    where?: IndustryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Industries to fetch.
+     */
+    orderBy?: IndustryOrderByWithRelationInput | IndustryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Industries.
+     */
+    cursor?: IndustryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Industries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Industries.
+     */
+    skip?: number
+    distinct?: IndustryScalarFieldEnum | IndustryScalarFieldEnum[]
+  }
+
+  /**
+   * Industry create
+   */
+  export type IndustryCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Industry
+     */
+    select?: IndustrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Industry
+     */
+    omit?: IndustryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IndustryInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Industry.
+     */
+    data: XOR<IndustryCreateInput, IndustryUncheckedCreateInput>
+  }
+
+  /**
+   * Industry createMany
+   */
+  export type IndustryCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Industries.
+     */
+    data: IndustryCreateManyInput | IndustryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Industry createManyAndReturn
+   */
+  export type IndustryCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Industry
+     */
+    select?: IndustrySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Industry
+     */
+    omit?: IndustryOmit<ExtArgs> | null
+    /**
+     * The data used to create many Industries.
+     */
+    data: IndustryCreateManyInput | IndustryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Industry update
+   */
+  export type IndustryUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Industry
+     */
+    select?: IndustrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Industry
+     */
+    omit?: IndustryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IndustryInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Industry.
+     */
+    data: XOR<IndustryUpdateInput, IndustryUncheckedUpdateInput>
+    /**
+     * Choose, which Industry to update.
+     */
+    where: IndustryWhereUniqueInput
+  }
+
+  /**
+   * Industry updateMany
+   */
+  export type IndustryUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Industries.
+     */
+    data: XOR<IndustryUpdateManyMutationInput, IndustryUncheckedUpdateManyInput>
+    /**
+     * Filter which Industries to update
+     */
+    where?: IndustryWhereInput
+    /**
+     * Limit how many Industries to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Industry updateManyAndReturn
+   */
+  export type IndustryUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Industry
+     */
+    select?: IndustrySelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Industry
+     */
+    omit?: IndustryOmit<ExtArgs> | null
+    /**
+     * The data used to update Industries.
+     */
+    data: XOR<IndustryUpdateManyMutationInput, IndustryUncheckedUpdateManyInput>
+    /**
+     * Filter which Industries to update
+     */
+    where?: IndustryWhereInput
+    /**
+     * Limit how many Industries to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Industry upsert
+   */
+  export type IndustryUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Industry
+     */
+    select?: IndustrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Industry
+     */
+    omit?: IndustryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IndustryInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Industry to update in case it exists.
+     */
+    where: IndustryWhereUniqueInput
+    /**
+     * In case the Industry found by the `where` argument doesn't exist, create a new Industry with this data.
+     */
+    create: XOR<IndustryCreateInput, IndustryUncheckedCreateInput>
+    /**
+     * In case the Industry was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<IndustryUpdateInput, IndustryUncheckedUpdateInput>
+  }
+
+  /**
+   * Industry delete
+   */
+  export type IndustryDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Industry
+     */
+    select?: IndustrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Industry
+     */
+    omit?: IndustryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IndustryInclude<ExtArgs> | null
+    /**
+     * Filter which Industry to delete.
+     */
+    where: IndustryWhereUniqueInput
+  }
+
+  /**
+   * Industry deleteMany
+   */
+  export type IndustryDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Industries to delete
+     */
+    where?: IndustryWhereInput
+    /**
+     * Limit how many Industries to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Industry.tenants
+   */
+  export type Industry$tenantsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Tenant
+     */
+    select?: TenantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Tenant
+     */
+    omit?: TenantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantInclude<ExtArgs> | null
+    where?: TenantWhereInput
+    orderBy?: TenantOrderByWithRelationInput | TenantOrderByWithRelationInput[]
+    cursor?: TenantWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TenantScalarFieldEnum | TenantScalarFieldEnum[]
+  }
+
+  /**
+   * Industry without action
+   */
+  export type IndustryDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Industry
+     */
+    select?: IndustrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Industry
+     */
+    omit?: IndustryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IndustryInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Tenant
+   */
+
+  export type AggregateTenant = {
+    _count: TenantCountAggregateOutputType | null
+    _avg: TenantAvgAggregateOutputType | null
+    _sum: TenantSumAggregateOutputType | null
+    _min: TenantMinAggregateOutputType | null
+    _max: TenantMaxAggregateOutputType | null
+  }
+
+  export type TenantAvgAggregateOutputType = {
+    id: number | null
+    industryId: number | null
+  }
+
+  export type TenantSumAggregateOutputType = {
+    id: number | null
+    industryId: number | null
+  }
+
+  export type TenantMinAggregateOutputType = {
+    id: number | null
+    legalName: string | null
+    tradeName: string | null
+    registrationNo: string | null
+    taxId: string | null
+    phone: string | null
+    email: string | null
+    address: string | null
+    industryId: number | null
+    tenantType: $Enums.TenantType | null
+    status: $Enums.TenantStatus | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TenantMaxAggregateOutputType = {
+    id: number | null
+    legalName: string | null
+    tradeName: string | null
+    registrationNo: string | null
+    taxId: string | null
+    phone: string | null
+    email: string | null
+    address: string | null
+    industryId: number | null
+    tenantType: $Enums.TenantType | null
+    status: $Enums.TenantStatus | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TenantCountAggregateOutputType = {
+    id: number
+    legalName: number
+    tradeName: number
+    registrationNo: number
+    taxId: number
+    phone: number
+    email: number
+    address: number
+    industryId: number
+    tenantType: number
+    status: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type TenantAvgAggregateInputType = {
+    id?: true
+    industryId?: true
+  }
+
+  export type TenantSumAggregateInputType = {
+    id?: true
+    industryId?: true
+  }
+
+  export type TenantMinAggregateInputType = {
+    id?: true
+    legalName?: true
+    tradeName?: true
+    registrationNo?: true
+    taxId?: true
+    phone?: true
+    email?: true
+    address?: true
+    industryId?: true
+    tenantType?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TenantMaxAggregateInputType = {
+    id?: true
+    legalName?: true
+    tradeName?: true
+    registrationNo?: true
+    taxId?: true
+    phone?: true
+    email?: true
+    address?: true
+    industryId?: true
+    tenantType?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TenantCountAggregateInputType = {
+    id?: true
+    legalName?: true
+    tradeName?: true
+    registrationNo?: true
+    taxId?: true
+    phone?: true
+    email?: true
+    address?: true
+    industryId?: true
+    tenantType?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type TenantAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Tenant to aggregate.
+     */
+    where?: TenantWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Tenants to fetch.
+     */
+    orderBy?: TenantOrderByWithRelationInput | TenantOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TenantWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Tenants from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Tenants.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Tenants
+    **/
+    _count?: true | TenantCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: TenantAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: TenantSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TenantMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TenantMaxAggregateInputType
+  }
+
+  export type GetTenantAggregateType<T extends TenantAggregateArgs> = {
+        [P in keyof T & keyof AggregateTenant]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTenant[P]>
+      : GetScalarType<T[P], AggregateTenant[P]>
+  }
+
+
+
+
+  export type TenantGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TenantWhereInput
+    orderBy?: TenantOrderByWithAggregationInput | TenantOrderByWithAggregationInput[]
+    by: TenantScalarFieldEnum[] | TenantScalarFieldEnum
+    having?: TenantScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TenantCountAggregateInputType | true
+    _avg?: TenantAvgAggregateInputType
+    _sum?: TenantSumAggregateInputType
+    _min?: TenantMinAggregateInputType
+    _max?: TenantMaxAggregateInputType
+  }
+
+  export type TenantGroupByOutputType = {
+    id: number
+    legalName: string
+    tradeName: string | null
+    registrationNo: string | null
+    taxId: string | null
+    phone: string
+    email: string | null
+    address: string | null
+    industryId: number
+    tenantType: $Enums.TenantType
+    status: $Enums.TenantStatus
+    createdAt: Date
+    updatedAt: Date
+    _count: TenantCountAggregateOutputType | null
+    _avg: TenantAvgAggregateOutputType | null
+    _sum: TenantSumAggregateOutputType | null
+    _min: TenantMinAggregateOutputType | null
+    _max: TenantMaxAggregateOutputType | null
+  }
+
+  type GetTenantGroupByPayload<T extends TenantGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TenantGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TenantGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TenantGroupByOutputType[P]>
+            : GetScalarType<T[P], TenantGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TenantSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    legalName?: boolean
+    tradeName?: boolean
+    registrationNo?: boolean
+    taxId?: boolean
+    phone?: boolean
+    email?: boolean
+    address?: boolean
+    industryId?: boolean
+    tenantType?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    industry?: boolean | IndustryDefaultArgs<ExtArgs>
+    tenantContacts?: boolean | Tenant$tenantContactsArgs<ExtArgs>
+    _count?: boolean | TenantCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["tenant"]>
+
+  export type TenantSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    legalName?: boolean
+    tradeName?: boolean
+    registrationNo?: boolean
+    taxId?: boolean
+    phone?: boolean
+    email?: boolean
+    address?: boolean
+    industryId?: boolean
+    tenantType?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    industry?: boolean | IndustryDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["tenant"]>
+
+  export type TenantSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    legalName?: boolean
+    tradeName?: boolean
+    registrationNo?: boolean
+    taxId?: boolean
+    phone?: boolean
+    email?: boolean
+    address?: boolean
+    industryId?: boolean
+    tenantType?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    industry?: boolean | IndustryDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["tenant"]>
+
+  export type TenantSelectScalar = {
+    id?: boolean
+    legalName?: boolean
+    tradeName?: boolean
+    registrationNo?: boolean
+    taxId?: boolean
+    phone?: boolean
+    email?: boolean
+    address?: boolean
+    industryId?: boolean
+    tenantType?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type TenantOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "legalName" | "tradeName" | "registrationNo" | "taxId" | "phone" | "email" | "address" | "industryId" | "tenantType" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["tenant"]>
+  export type TenantInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    industry?: boolean | IndustryDefaultArgs<ExtArgs>
+    tenantContacts?: boolean | Tenant$tenantContactsArgs<ExtArgs>
+    _count?: boolean | TenantCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type TenantIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    industry?: boolean | IndustryDefaultArgs<ExtArgs>
+  }
+  export type TenantIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    industry?: boolean | IndustryDefaultArgs<ExtArgs>
+  }
+
+  export type $TenantPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Tenant"
+    objects: {
+      industry: Prisma.$IndustryPayload<ExtArgs>
+      tenantContacts: Prisma.$TenantContactPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      legalName: string
+      tradeName: string | null
+      registrationNo: string | null
+      taxId: string | null
+      phone: string
+      email: string | null
+      address: string | null
+      industryId: number
+      tenantType: $Enums.TenantType
+      status: $Enums.TenantStatus
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["tenant"]>
+    composites: {}
+  }
+
+  type TenantGetPayload<S extends boolean | null | undefined | TenantDefaultArgs> = $Result.GetResult<Prisma.$TenantPayload, S>
+
+  type TenantCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<TenantFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: TenantCountAggregateInputType | true
+    }
+
+  export interface TenantDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Tenant'], meta: { name: 'Tenant' } }
+    /**
+     * Find zero or one Tenant that matches the filter.
+     * @param {TenantFindUniqueArgs} args - Arguments to find a Tenant
+     * @example
+     * // Get one Tenant
+     * const tenant = await prisma.tenant.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TenantFindUniqueArgs>(args: SelectSubset<T, TenantFindUniqueArgs<ExtArgs>>): Prisma__TenantClient<$Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Tenant that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {TenantFindUniqueOrThrowArgs} args - Arguments to find a Tenant
+     * @example
+     * // Get one Tenant
+     * const tenant = await prisma.tenant.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TenantFindUniqueOrThrowArgs>(args: SelectSubset<T, TenantFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TenantClient<$Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Tenant that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TenantFindFirstArgs} args - Arguments to find a Tenant
+     * @example
+     * // Get one Tenant
+     * const tenant = await prisma.tenant.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TenantFindFirstArgs>(args?: SelectSubset<T, TenantFindFirstArgs<ExtArgs>>): Prisma__TenantClient<$Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Tenant that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TenantFindFirstOrThrowArgs} args - Arguments to find a Tenant
+     * @example
+     * // Get one Tenant
+     * const tenant = await prisma.tenant.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TenantFindFirstOrThrowArgs>(args?: SelectSubset<T, TenantFindFirstOrThrowArgs<ExtArgs>>): Prisma__TenantClient<$Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Tenants that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TenantFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Tenants
+     * const tenants = await prisma.tenant.findMany()
+     * 
+     * // Get first 10 Tenants
+     * const tenants = await prisma.tenant.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const tenantWithIdOnly = await prisma.tenant.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TenantFindManyArgs>(args?: SelectSubset<T, TenantFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Tenant.
+     * @param {TenantCreateArgs} args - Arguments to create a Tenant.
+     * @example
+     * // Create one Tenant
+     * const Tenant = await prisma.tenant.create({
+     *   data: {
+     *     // ... data to create a Tenant
+     *   }
+     * })
+     * 
+     */
+    create<T extends TenantCreateArgs>(args: SelectSubset<T, TenantCreateArgs<ExtArgs>>): Prisma__TenantClient<$Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Tenants.
+     * @param {TenantCreateManyArgs} args - Arguments to create many Tenants.
+     * @example
+     * // Create many Tenants
+     * const tenant = await prisma.tenant.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TenantCreateManyArgs>(args?: SelectSubset<T, TenantCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Tenants and returns the data saved in the database.
+     * @param {TenantCreateManyAndReturnArgs} args - Arguments to create many Tenants.
+     * @example
+     * // Create many Tenants
+     * const tenant = await prisma.tenant.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Tenants and only return the `id`
+     * const tenantWithIdOnly = await prisma.tenant.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TenantCreateManyAndReturnArgs>(args?: SelectSubset<T, TenantCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Tenant.
+     * @param {TenantDeleteArgs} args - Arguments to delete one Tenant.
+     * @example
+     * // Delete one Tenant
+     * const Tenant = await prisma.tenant.delete({
+     *   where: {
+     *     // ... filter to delete one Tenant
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TenantDeleteArgs>(args: SelectSubset<T, TenantDeleteArgs<ExtArgs>>): Prisma__TenantClient<$Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Tenant.
+     * @param {TenantUpdateArgs} args - Arguments to update one Tenant.
+     * @example
+     * // Update one Tenant
+     * const tenant = await prisma.tenant.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TenantUpdateArgs>(args: SelectSubset<T, TenantUpdateArgs<ExtArgs>>): Prisma__TenantClient<$Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Tenants.
+     * @param {TenantDeleteManyArgs} args - Arguments to filter Tenants to delete.
+     * @example
+     * // Delete a few Tenants
+     * const { count } = await prisma.tenant.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TenantDeleteManyArgs>(args?: SelectSubset<T, TenantDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Tenants.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TenantUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Tenants
+     * const tenant = await prisma.tenant.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TenantUpdateManyArgs>(args: SelectSubset<T, TenantUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Tenants and returns the data updated in the database.
+     * @param {TenantUpdateManyAndReturnArgs} args - Arguments to update many Tenants.
+     * @example
+     * // Update many Tenants
+     * const tenant = await prisma.tenant.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Tenants and only return the `id`
+     * const tenantWithIdOnly = await prisma.tenant.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends TenantUpdateManyAndReturnArgs>(args: SelectSubset<T, TenantUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Tenant.
+     * @param {TenantUpsertArgs} args - Arguments to update or create a Tenant.
+     * @example
+     * // Update or create a Tenant
+     * const tenant = await prisma.tenant.upsert({
+     *   create: {
+     *     // ... data to create a Tenant
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Tenant we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TenantUpsertArgs>(args: SelectSubset<T, TenantUpsertArgs<ExtArgs>>): Prisma__TenantClient<$Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Tenants.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TenantCountArgs} args - Arguments to filter Tenants to count.
+     * @example
+     * // Count the number of Tenants
+     * const count = await prisma.tenant.count({
+     *   where: {
+     *     // ... the filter for the Tenants we want to count
+     *   }
+     * })
+    **/
+    count<T extends TenantCountArgs>(
+      args?: Subset<T, TenantCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TenantCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Tenant.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TenantAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TenantAggregateArgs>(args: Subset<T, TenantAggregateArgs>): Prisma.PrismaPromise<GetTenantAggregateType<T>>
+
+    /**
+     * Group by Tenant.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TenantGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TenantGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TenantGroupByArgs['orderBy'] }
+        : { orderBy?: TenantGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TenantGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTenantGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Tenant model
+   */
+  readonly fields: TenantFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Tenant.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TenantClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    industry<T extends IndustryDefaultArgs<ExtArgs> = {}>(args?: Subset<T, IndustryDefaultArgs<ExtArgs>>): Prisma__IndustryClient<$Result.GetResult<Prisma.$IndustryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    tenantContacts<T extends Tenant$tenantContactsArgs<ExtArgs> = {}>(args?: Subset<T, Tenant$tenantContactsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TenantContactPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Tenant model
+   */
+  interface TenantFieldRefs {
+    readonly id: FieldRef<"Tenant", 'Int'>
+    readonly legalName: FieldRef<"Tenant", 'String'>
+    readonly tradeName: FieldRef<"Tenant", 'String'>
+    readonly registrationNo: FieldRef<"Tenant", 'String'>
+    readonly taxId: FieldRef<"Tenant", 'String'>
+    readonly phone: FieldRef<"Tenant", 'String'>
+    readonly email: FieldRef<"Tenant", 'String'>
+    readonly address: FieldRef<"Tenant", 'String'>
+    readonly industryId: FieldRef<"Tenant", 'Int'>
+    readonly tenantType: FieldRef<"Tenant", 'TenantType'>
+    readonly status: FieldRef<"Tenant", 'TenantStatus'>
+    readonly createdAt: FieldRef<"Tenant", 'DateTime'>
+    readonly updatedAt: FieldRef<"Tenant", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Tenant findUnique
+   */
+  export type TenantFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Tenant
+     */
+    select?: TenantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Tenant
+     */
+    omit?: TenantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantInclude<ExtArgs> | null
+    /**
+     * Filter, which Tenant to fetch.
+     */
+    where: TenantWhereUniqueInput
+  }
+
+  /**
+   * Tenant findUniqueOrThrow
+   */
+  export type TenantFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Tenant
+     */
+    select?: TenantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Tenant
+     */
+    omit?: TenantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantInclude<ExtArgs> | null
+    /**
+     * Filter, which Tenant to fetch.
+     */
+    where: TenantWhereUniqueInput
+  }
+
+  /**
+   * Tenant findFirst
+   */
+  export type TenantFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Tenant
+     */
+    select?: TenantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Tenant
+     */
+    omit?: TenantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantInclude<ExtArgs> | null
+    /**
+     * Filter, which Tenant to fetch.
+     */
+    where?: TenantWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Tenants to fetch.
+     */
+    orderBy?: TenantOrderByWithRelationInput | TenantOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Tenants.
+     */
+    cursor?: TenantWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Tenants from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Tenants.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Tenants.
+     */
+    distinct?: TenantScalarFieldEnum | TenantScalarFieldEnum[]
+  }
+
+  /**
+   * Tenant findFirstOrThrow
+   */
+  export type TenantFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Tenant
+     */
+    select?: TenantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Tenant
+     */
+    omit?: TenantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantInclude<ExtArgs> | null
+    /**
+     * Filter, which Tenant to fetch.
+     */
+    where?: TenantWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Tenants to fetch.
+     */
+    orderBy?: TenantOrderByWithRelationInput | TenantOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Tenants.
+     */
+    cursor?: TenantWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Tenants from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Tenants.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Tenants.
+     */
+    distinct?: TenantScalarFieldEnum | TenantScalarFieldEnum[]
+  }
+
+  /**
+   * Tenant findMany
+   */
+  export type TenantFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Tenant
+     */
+    select?: TenantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Tenant
+     */
+    omit?: TenantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantInclude<ExtArgs> | null
+    /**
+     * Filter, which Tenants to fetch.
+     */
+    where?: TenantWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Tenants to fetch.
+     */
+    orderBy?: TenantOrderByWithRelationInput | TenantOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Tenants.
+     */
+    cursor?: TenantWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Tenants from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Tenants.
+     */
+    skip?: number
+    distinct?: TenantScalarFieldEnum | TenantScalarFieldEnum[]
+  }
+
+  /**
+   * Tenant create
+   */
+  export type TenantCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Tenant
+     */
+    select?: TenantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Tenant
+     */
+    omit?: TenantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Tenant.
+     */
+    data: XOR<TenantCreateInput, TenantUncheckedCreateInput>
+  }
+
+  /**
+   * Tenant createMany
+   */
+  export type TenantCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Tenants.
+     */
+    data: TenantCreateManyInput | TenantCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Tenant createManyAndReturn
+   */
+  export type TenantCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Tenant
+     */
+    select?: TenantSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Tenant
+     */
+    omit?: TenantOmit<ExtArgs> | null
+    /**
+     * The data used to create many Tenants.
+     */
+    data: TenantCreateManyInput | TenantCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Tenant update
+   */
+  export type TenantUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Tenant
+     */
+    select?: TenantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Tenant
+     */
+    omit?: TenantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Tenant.
+     */
+    data: XOR<TenantUpdateInput, TenantUncheckedUpdateInput>
+    /**
+     * Choose, which Tenant to update.
+     */
+    where: TenantWhereUniqueInput
+  }
+
+  /**
+   * Tenant updateMany
+   */
+  export type TenantUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Tenants.
+     */
+    data: XOR<TenantUpdateManyMutationInput, TenantUncheckedUpdateManyInput>
+    /**
+     * Filter which Tenants to update
+     */
+    where?: TenantWhereInput
+    /**
+     * Limit how many Tenants to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Tenant updateManyAndReturn
+   */
+  export type TenantUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Tenant
+     */
+    select?: TenantSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Tenant
+     */
+    omit?: TenantOmit<ExtArgs> | null
+    /**
+     * The data used to update Tenants.
+     */
+    data: XOR<TenantUpdateManyMutationInput, TenantUncheckedUpdateManyInput>
+    /**
+     * Filter which Tenants to update
+     */
+    where?: TenantWhereInput
+    /**
+     * Limit how many Tenants to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Tenant upsert
+   */
+  export type TenantUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Tenant
+     */
+    select?: TenantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Tenant
+     */
+    omit?: TenantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Tenant to update in case it exists.
+     */
+    where: TenantWhereUniqueInput
+    /**
+     * In case the Tenant found by the `where` argument doesn't exist, create a new Tenant with this data.
+     */
+    create: XOR<TenantCreateInput, TenantUncheckedCreateInput>
+    /**
+     * In case the Tenant was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TenantUpdateInput, TenantUncheckedUpdateInput>
+  }
+
+  /**
+   * Tenant delete
+   */
+  export type TenantDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Tenant
+     */
+    select?: TenantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Tenant
+     */
+    omit?: TenantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantInclude<ExtArgs> | null
+    /**
+     * Filter which Tenant to delete.
+     */
+    where: TenantWhereUniqueInput
+  }
+
+  /**
+   * Tenant deleteMany
+   */
+  export type TenantDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Tenants to delete
+     */
+    where?: TenantWhereInput
+    /**
+     * Limit how many Tenants to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Tenant.tenantContacts
+   */
+  export type Tenant$tenantContactsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantContact
+     */
+    select?: TenantContactSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantContact
+     */
+    omit?: TenantContactOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantContactInclude<ExtArgs> | null
+    where?: TenantContactWhereInput
+    orderBy?: TenantContactOrderByWithRelationInput | TenantContactOrderByWithRelationInput[]
+    cursor?: TenantContactWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TenantContactScalarFieldEnum | TenantContactScalarFieldEnum[]
+  }
+
+  /**
+   * Tenant without action
+   */
+  export type TenantDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Tenant
+     */
+    select?: TenantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Tenant
+     */
+    omit?: TenantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model TenantContact
+   */
+
+  export type AggregateTenantContact = {
+    _count: TenantContactCountAggregateOutputType | null
+    _avg: TenantContactAvgAggregateOutputType | null
+    _sum: TenantContactSumAggregateOutputType | null
+    _min: TenantContactMinAggregateOutputType | null
+    _max: TenantContactMaxAggregateOutputType | null
+  }
+
+  export type TenantContactAvgAggregateOutputType = {
+    id: number | null
+    tenantId: number | null
+  }
+
+  export type TenantContactSumAggregateOutputType = {
+    id: number | null
+    tenantId: number | null
+  }
+
+  export type TenantContactMinAggregateOutputType = {
+    id: number | null
+    tenantId: number | null
+    name: string | null
+    role: $Enums.TenantRole | null
+    phone: string | null
+    email: string | null
+    isPrimary: boolean | null
+  }
+
+  export type TenantContactMaxAggregateOutputType = {
+    id: number | null
+    tenantId: number | null
+    name: string | null
+    role: $Enums.TenantRole | null
+    phone: string | null
+    email: string | null
+    isPrimary: boolean | null
+  }
+
+  export type TenantContactCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    name: number
+    role: number
+    phone: number
+    email: number
+    isPrimary: number
+    _all: number
+  }
+
+
+  export type TenantContactAvgAggregateInputType = {
+    id?: true
+    tenantId?: true
+  }
+
+  export type TenantContactSumAggregateInputType = {
+    id?: true
+    tenantId?: true
+  }
+
+  export type TenantContactMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    name?: true
+    role?: true
+    phone?: true
+    email?: true
+    isPrimary?: true
+  }
+
+  export type TenantContactMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    name?: true
+    role?: true
+    phone?: true
+    email?: true
+    isPrimary?: true
+  }
+
+  export type TenantContactCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    name?: true
+    role?: true
+    phone?: true
+    email?: true
+    isPrimary?: true
+    _all?: true
+  }
+
+  export type TenantContactAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TenantContact to aggregate.
+     */
+    where?: TenantContactWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TenantContacts to fetch.
+     */
+    orderBy?: TenantContactOrderByWithRelationInput | TenantContactOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TenantContactWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TenantContacts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TenantContacts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned TenantContacts
+    **/
+    _count?: true | TenantContactCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: TenantContactAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: TenantContactSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TenantContactMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TenantContactMaxAggregateInputType
+  }
+
+  export type GetTenantContactAggregateType<T extends TenantContactAggregateArgs> = {
+        [P in keyof T & keyof AggregateTenantContact]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTenantContact[P]>
+      : GetScalarType<T[P], AggregateTenantContact[P]>
+  }
+
+
+
+
+  export type TenantContactGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TenantContactWhereInput
+    orderBy?: TenantContactOrderByWithAggregationInput | TenantContactOrderByWithAggregationInput[]
+    by: TenantContactScalarFieldEnum[] | TenantContactScalarFieldEnum
+    having?: TenantContactScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TenantContactCountAggregateInputType | true
+    _avg?: TenantContactAvgAggregateInputType
+    _sum?: TenantContactSumAggregateInputType
+    _min?: TenantContactMinAggregateInputType
+    _max?: TenantContactMaxAggregateInputType
+  }
+
+  export type TenantContactGroupByOutputType = {
+    id: number
+    tenantId: number
+    name: string
+    role: $Enums.TenantRole
+    phone: string
+    email: string | null
+    isPrimary: boolean
+    _count: TenantContactCountAggregateOutputType | null
+    _avg: TenantContactAvgAggregateOutputType | null
+    _sum: TenantContactSumAggregateOutputType | null
+    _min: TenantContactMinAggregateOutputType | null
+    _max: TenantContactMaxAggregateOutputType | null
+  }
+
+  type GetTenantContactGroupByPayload<T extends TenantContactGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TenantContactGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TenantContactGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TenantContactGroupByOutputType[P]>
+            : GetScalarType<T[P], TenantContactGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TenantContactSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    name?: boolean
+    role?: boolean
+    phone?: boolean
+    email?: boolean
+    isPrimary?: boolean
+    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["tenantContact"]>
+
+  export type TenantContactSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    name?: boolean
+    role?: boolean
+    phone?: boolean
+    email?: boolean
+    isPrimary?: boolean
+    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["tenantContact"]>
+
+  export type TenantContactSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    name?: boolean
+    role?: boolean
+    phone?: boolean
+    email?: boolean
+    isPrimary?: boolean
+    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["tenantContact"]>
+
+  export type TenantContactSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    name?: boolean
+    role?: boolean
+    phone?: boolean
+    email?: boolean
+    isPrimary?: boolean
+  }
+
+  export type TenantContactOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "name" | "role" | "phone" | "email" | "isPrimary", ExtArgs["result"]["tenantContact"]>
+  export type TenantContactInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+  }
+  export type TenantContactIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+  }
+  export type TenantContactIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+  }
+
+  export type $TenantContactPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "TenantContact"
+    objects: {
+      tenant: Prisma.$TenantPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      tenantId: number
+      name: string
+      role: $Enums.TenantRole
+      phone: string
+      email: string | null
+      isPrimary: boolean
+    }, ExtArgs["result"]["tenantContact"]>
+    composites: {}
+  }
+
+  type TenantContactGetPayload<S extends boolean | null | undefined | TenantContactDefaultArgs> = $Result.GetResult<Prisma.$TenantContactPayload, S>
+
+  type TenantContactCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<TenantContactFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: TenantContactCountAggregateInputType | true
+    }
+
+  export interface TenantContactDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TenantContact'], meta: { name: 'TenantContact' } }
+    /**
+     * Find zero or one TenantContact that matches the filter.
+     * @param {TenantContactFindUniqueArgs} args - Arguments to find a TenantContact
+     * @example
+     * // Get one TenantContact
+     * const tenantContact = await prisma.tenantContact.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TenantContactFindUniqueArgs>(args: SelectSubset<T, TenantContactFindUniqueArgs<ExtArgs>>): Prisma__TenantContactClient<$Result.GetResult<Prisma.$TenantContactPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one TenantContact that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {TenantContactFindUniqueOrThrowArgs} args - Arguments to find a TenantContact
+     * @example
+     * // Get one TenantContact
+     * const tenantContact = await prisma.tenantContact.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TenantContactFindUniqueOrThrowArgs>(args: SelectSubset<T, TenantContactFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TenantContactClient<$Result.GetResult<Prisma.$TenantContactPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TenantContact that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TenantContactFindFirstArgs} args - Arguments to find a TenantContact
+     * @example
+     * // Get one TenantContact
+     * const tenantContact = await prisma.tenantContact.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TenantContactFindFirstArgs>(args?: SelectSubset<T, TenantContactFindFirstArgs<ExtArgs>>): Prisma__TenantContactClient<$Result.GetResult<Prisma.$TenantContactPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TenantContact that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TenantContactFindFirstOrThrowArgs} args - Arguments to find a TenantContact
+     * @example
+     * // Get one TenantContact
+     * const tenantContact = await prisma.tenantContact.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TenantContactFindFirstOrThrowArgs>(args?: SelectSubset<T, TenantContactFindFirstOrThrowArgs<ExtArgs>>): Prisma__TenantContactClient<$Result.GetResult<Prisma.$TenantContactPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more TenantContacts that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TenantContactFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all TenantContacts
+     * const tenantContacts = await prisma.tenantContact.findMany()
+     * 
+     * // Get first 10 TenantContacts
+     * const tenantContacts = await prisma.tenantContact.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const tenantContactWithIdOnly = await prisma.tenantContact.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TenantContactFindManyArgs>(args?: SelectSubset<T, TenantContactFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TenantContactPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a TenantContact.
+     * @param {TenantContactCreateArgs} args - Arguments to create a TenantContact.
+     * @example
+     * // Create one TenantContact
+     * const TenantContact = await prisma.tenantContact.create({
+     *   data: {
+     *     // ... data to create a TenantContact
+     *   }
+     * })
+     * 
+     */
+    create<T extends TenantContactCreateArgs>(args: SelectSubset<T, TenantContactCreateArgs<ExtArgs>>): Prisma__TenantContactClient<$Result.GetResult<Prisma.$TenantContactPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many TenantContacts.
+     * @param {TenantContactCreateManyArgs} args - Arguments to create many TenantContacts.
+     * @example
+     * // Create many TenantContacts
+     * const tenantContact = await prisma.tenantContact.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TenantContactCreateManyArgs>(args?: SelectSubset<T, TenantContactCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many TenantContacts and returns the data saved in the database.
+     * @param {TenantContactCreateManyAndReturnArgs} args - Arguments to create many TenantContacts.
+     * @example
+     * // Create many TenantContacts
+     * const tenantContact = await prisma.tenantContact.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many TenantContacts and only return the `id`
+     * const tenantContactWithIdOnly = await prisma.tenantContact.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TenantContactCreateManyAndReturnArgs>(args?: SelectSubset<T, TenantContactCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TenantContactPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a TenantContact.
+     * @param {TenantContactDeleteArgs} args - Arguments to delete one TenantContact.
+     * @example
+     * // Delete one TenantContact
+     * const TenantContact = await prisma.tenantContact.delete({
+     *   where: {
+     *     // ... filter to delete one TenantContact
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TenantContactDeleteArgs>(args: SelectSubset<T, TenantContactDeleteArgs<ExtArgs>>): Prisma__TenantContactClient<$Result.GetResult<Prisma.$TenantContactPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one TenantContact.
+     * @param {TenantContactUpdateArgs} args - Arguments to update one TenantContact.
+     * @example
+     * // Update one TenantContact
+     * const tenantContact = await prisma.tenantContact.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TenantContactUpdateArgs>(args: SelectSubset<T, TenantContactUpdateArgs<ExtArgs>>): Prisma__TenantContactClient<$Result.GetResult<Prisma.$TenantContactPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more TenantContacts.
+     * @param {TenantContactDeleteManyArgs} args - Arguments to filter TenantContacts to delete.
+     * @example
+     * // Delete a few TenantContacts
+     * const { count } = await prisma.tenantContact.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TenantContactDeleteManyArgs>(args?: SelectSubset<T, TenantContactDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TenantContacts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TenantContactUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many TenantContacts
+     * const tenantContact = await prisma.tenantContact.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TenantContactUpdateManyArgs>(args: SelectSubset<T, TenantContactUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TenantContacts and returns the data updated in the database.
+     * @param {TenantContactUpdateManyAndReturnArgs} args - Arguments to update many TenantContacts.
+     * @example
+     * // Update many TenantContacts
+     * const tenantContact = await prisma.tenantContact.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more TenantContacts and only return the `id`
+     * const tenantContactWithIdOnly = await prisma.tenantContact.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends TenantContactUpdateManyAndReturnArgs>(args: SelectSubset<T, TenantContactUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TenantContactPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one TenantContact.
+     * @param {TenantContactUpsertArgs} args - Arguments to update or create a TenantContact.
+     * @example
+     * // Update or create a TenantContact
+     * const tenantContact = await prisma.tenantContact.upsert({
+     *   create: {
+     *     // ... data to create a TenantContact
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the TenantContact we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TenantContactUpsertArgs>(args: SelectSubset<T, TenantContactUpsertArgs<ExtArgs>>): Prisma__TenantContactClient<$Result.GetResult<Prisma.$TenantContactPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of TenantContacts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TenantContactCountArgs} args - Arguments to filter TenantContacts to count.
+     * @example
+     * // Count the number of TenantContacts
+     * const count = await prisma.tenantContact.count({
+     *   where: {
+     *     // ... the filter for the TenantContacts we want to count
+     *   }
+     * })
+    **/
+    count<T extends TenantContactCountArgs>(
+      args?: Subset<T, TenantContactCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TenantContactCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a TenantContact.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TenantContactAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TenantContactAggregateArgs>(args: Subset<T, TenantContactAggregateArgs>): Prisma.PrismaPromise<GetTenantContactAggregateType<T>>
+
+    /**
+     * Group by TenantContact.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TenantContactGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TenantContactGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TenantContactGroupByArgs['orderBy'] }
+        : { orderBy?: TenantContactGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TenantContactGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTenantContactGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the TenantContact model
+   */
+  readonly fields: TenantContactFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for TenantContact.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TenantContactClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    tenant<T extends TenantDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TenantDefaultArgs<ExtArgs>>): Prisma__TenantClient<$Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the TenantContact model
+   */
+  interface TenantContactFieldRefs {
+    readonly id: FieldRef<"TenantContact", 'Int'>
+    readonly tenantId: FieldRef<"TenantContact", 'Int'>
+    readonly name: FieldRef<"TenantContact", 'String'>
+    readonly role: FieldRef<"TenantContact", 'TenantRole'>
+    readonly phone: FieldRef<"TenantContact", 'String'>
+    readonly email: FieldRef<"TenantContact", 'String'>
+    readonly isPrimary: FieldRef<"TenantContact", 'Boolean'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * TenantContact findUnique
+   */
+  export type TenantContactFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantContact
+     */
+    select?: TenantContactSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantContact
+     */
+    omit?: TenantContactOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantContactInclude<ExtArgs> | null
+    /**
+     * Filter, which TenantContact to fetch.
+     */
+    where: TenantContactWhereUniqueInput
+  }
+
+  /**
+   * TenantContact findUniqueOrThrow
+   */
+  export type TenantContactFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantContact
+     */
+    select?: TenantContactSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantContact
+     */
+    omit?: TenantContactOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantContactInclude<ExtArgs> | null
+    /**
+     * Filter, which TenantContact to fetch.
+     */
+    where: TenantContactWhereUniqueInput
+  }
+
+  /**
+   * TenantContact findFirst
+   */
+  export type TenantContactFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantContact
+     */
+    select?: TenantContactSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantContact
+     */
+    omit?: TenantContactOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantContactInclude<ExtArgs> | null
+    /**
+     * Filter, which TenantContact to fetch.
+     */
+    where?: TenantContactWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TenantContacts to fetch.
+     */
+    orderBy?: TenantContactOrderByWithRelationInput | TenantContactOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TenantContacts.
+     */
+    cursor?: TenantContactWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TenantContacts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TenantContacts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TenantContacts.
+     */
+    distinct?: TenantContactScalarFieldEnum | TenantContactScalarFieldEnum[]
+  }
+
+  /**
+   * TenantContact findFirstOrThrow
+   */
+  export type TenantContactFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantContact
+     */
+    select?: TenantContactSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantContact
+     */
+    omit?: TenantContactOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantContactInclude<ExtArgs> | null
+    /**
+     * Filter, which TenantContact to fetch.
+     */
+    where?: TenantContactWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TenantContacts to fetch.
+     */
+    orderBy?: TenantContactOrderByWithRelationInput | TenantContactOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TenantContacts.
+     */
+    cursor?: TenantContactWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TenantContacts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TenantContacts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TenantContacts.
+     */
+    distinct?: TenantContactScalarFieldEnum | TenantContactScalarFieldEnum[]
+  }
+
+  /**
+   * TenantContact findMany
+   */
+  export type TenantContactFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantContact
+     */
+    select?: TenantContactSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantContact
+     */
+    omit?: TenantContactOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantContactInclude<ExtArgs> | null
+    /**
+     * Filter, which TenantContacts to fetch.
+     */
+    where?: TenantContactWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TenantContacts to fetch.
+     */
+    orderBy?: TenantContactOrderByWithRelationInput | TenantContactOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing TenantContacts.
+     */
+    cursor?: TenantContactWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TenantContacts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TenantContacts.
+     */
+    skip?: number
+    distinct?: TenantContactScalarFieldEnum | TenantContactScalarFieldEnum[]
+  }
+
+  /**
+   * TenantContact create
+   */
+  export type TenantContactCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantContact
+     */
+    select?: TenantContactSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantContact
+     */
+    omit?: TenantContactOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantContactInclude<ExtArgs> | null
+    /**
+     * The data needed to create a TenantContact.
+     */
+    data: XOR<TenantContactCreateInput, TenantContactUncheckedCreateInput>
+  }
+
+  /**
+   * TenantContact createMany
+   */
+  export type TenantContactCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many TenantContacts.
+     */
+    data: TenantContactCreateManyInput | TenantContactCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * TenantContact createManyAndReturn
+   */
+  export type TenantContactCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantContact
+     */
+    select?: TenantContactSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantContact
+     */
+    omit?: TenantContactOmit<ExtArgs> | null
+    /**
+     * The data used to create many TenantContacts.
+     */
+    data: TenantContactCreateManyInput | TenantContactCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantContactIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TenantContact update
+   */
+  export type TenantContactUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantContact
+     */
+    select?: TenantContactSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantContact
+     */
+    omit?: TenantContactOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantContactInclude<ExtArgs> | null
+    /**
+     * The data needed to update a TenantContact.
+     */
+    data: XOR<TenantContactUpdateInput, TenantContactUncheckedUpdateInput>
+    /**
+     * Choose, which TenantContact to update.
+     */
+    where: TenantContactWhereUniqueInput
+  }
+
+  /**
+   * TenantContact updateMany
+   */
+  export type TenantContactUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update TenantContacts.
+     */
+    data: XOR<TenantContactUpdateManyMutationInput, TenantContactUncheckedUpdateManyInput>
+    /**
+     * Filter which TenantContacts to update
+     */
+    where?: TenantContactWhereInput
+    /**
+     * Limit how many TenantContacts to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * TenantContact updateManyAndReturn
+   */
+  export type TenantContactUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantContact
+     */
+    select?: TenantContactSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantContact
+     */
+    omit?: TenantContactOmit<ExtArgs> | null
+    /**
+     * The data used to update TenantContacts.
+     */
+    data: XOR<TenantContactUpdateManyMutationInput, TenantContactUncheckedUpdateManyInput>
+    /**
+     * Filter which TenantContacts to update
+     */
+    where?: TenantContactWhereInput
+    /**
+     * Limit how many TenantContacts to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantContactIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TenantContact upsert
+   */
+  export type TenantContactUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantContact
+     */
+    select?: TenantContactSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantContact
+     */
+    omit?: TenantContactOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantContactInclude<ExtArgs> | null
+    /**
+     * The filter to search for the TenantContact to update in case it exists.
+     */
+    where: TenantContactWhereUniqueInput
+    /**
+     * In case the TenantContact found by the `where` argument doesn't exist, create a new TenantContact with this data.
+     */
+    create: XOR<TenantContactCreateInput, TenantContactUncheckedCreateInput>
+    /**
+     * In case the TenantContact was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TenantContactUpdateInput, TenantContactUncheckedUpdateInput>
+  }
+
+  /**
+   * TenantContact delete
+   */
+  export type TenantContactDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantContact
+     */
+    select?: TenantContactSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantContact
+     */
+    omit?: TenantContactOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantContactInclude<ExtArgs> | null
+    /**
+     * Filter which TenantContact to delete.
+     */
+    where: TenantContactWhereUniqueInput
+  }
+
+  /**
+   * TenantContact deleteMany
+   */
+  export type TenantContactDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TenantContacts to delete
+     */
+    where?: TenantContactWhereInput
+    /**
+     * Limit how many TenantContacts to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * TenantContact without action
+   */
+  export type TenantContactDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantContact
+     */
+    select?: TenantContactSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantContact
+     */
+    omit?: TenantContactOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantContactInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Floor
+   */
+
+  export type AggregateFloor = {
+    _count: FloorCountAggregateOutputType | null
+    _avg: FloorAvgAggregateOutputType | null
+    _sum: FloorSumAggregateOutputType | null
+    _min: FloorMinAggregateOutputType | null
+    _max: FloorMaxAggregateOutputType | null
+  }
+
+  export type FloorAvgAggregateOutputType = {
+    id: number | null
+    level: number | null
+    totalSpace: number | null
+  }
+
+  export type FloorSumAggregateOutputType = {
+    id: number | null
+    level: number | null
+    totalSpace: number | null
+  }
+
+  export type FloorMinAggregateOutputType = {
+    id: number | null
+    name: string | null
+    level: number | null
+    totalSpace: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type FloorMaxAggregateOutputType = {
+    id: number | null
+    name: string | null
+    level: number | null
+    totalSpace: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type FloorCountAggregateOutputType = {
+    id: number
+    name: number
+    level: number
+    totalSpace: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type FloorAvgAggregateInputType = {
+    id?: true
+    level?: true
+    totalSpace?: true
+  }
+
+  export type FloorSumAggregateInputType = {
+    id?: true
+    level?: true
+    totalSpace?: true
+  }
+
+  export type FloorMinAggregateInputType = {
+    id?: true
+    name?: true
+    level?: true
+    totalSpace?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type FloorMaxAggregateInputType = {
+    id?: true
+    name?: true
+    level?: true
+    totalSpace?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type FloorCountAggregateInputType = {
+    id?: true
+    name?: true
+    level?: true
+    totalSpace?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type FloorAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Floor to aggregate.
+     */
+    where?: FloorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Floors to fetch.
+     */
+    orderBy?: FloorOrderByWithRelationInput | FloorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: FloorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Floors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Floors.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Floors
+    **/
+    _count?: true | FloorCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: FloorAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: FloorSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: FloorMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: FloorMaxAggregateInputType
+  }
+
+  export type GetFloorAggregateType<T extends FloorAggregateArgs> = {
+        [P in keyof T & keyof AggregateFloor]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateFloor[P]>
+      : GetScalarType<T[P], AggregateFloor[P]>
+  }
+
+
+
+
+  export type FloorGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FloorWhereInput
+    orderBy?: FloorOrderByWithAggregationInput | FloorOrderByWithAggregationInput[]
+    by: FloorScalarFieldEnum[] | FloorScalarFieldEnum
+    having?: FloorScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: FloorCountAggregateInputType | true
+    _avg?: FloorAvgAggregateInputType
+    _sum?: FloorSumAggregateInputType
+    _min?: FloorMinAggregateInputType
+    _max?: FloorMaxAggregateInputType
+  }
+
+  export type FloorGroupByOutputType = {
+    id: number
+    name: string
+    level: number
+    totalSpace: number
+    createdAt: Date
+    updatedAt: Date
+    _count: FloorCountAggregateOutputType | null
+    _avg: FloorAvgAggregateOutputType | null
+    _sum: FloorSumAggregateOutputType | null
+    _min: FloorMinAggregateOutputType | null
+    _max: FloorMaxAggregateOutputType | null
+  }
+
+  type GetFloorGroupByPayload<T extends FloorGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<FloorGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof FloorGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], FloorGroupByOutputType[P]>
+            : GetScalarType<T[P], FloorGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type FloorSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    level?: boolean
+    totalSpace?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    spaces?: boolean | Floor$spacesArgs<ExtArgs>
+    _count?: boolean | FloorCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["floor"]>
+
+  export type FloorSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    level?: boolean
+    totalSpace?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["floor"]>
+
+  export type FloorSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    level?: boolean
+    totalSpace?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["floor"]>
+
+  export type FloorSelectScalar = {
+    id?: boolean
+    name?: boolean
+    level?: boolean
+    totalSpace?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type FloorOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "level" | "totalSpace" | "createdAt" | "updatedAt", ExtArgs["result"]["floor"]>
+  export type FloorInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    spaces?: boolean | Floor$spacesArgs<ExtArgs>
+    _count?: boolean | FloorCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type FloorIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type FloorIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $FloorPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Floor"
+    objects: {
+      spaces: Prisma.$SpacePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      name: string
+      level: number
+      totalSpace: number
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["floor"]>
+    composites: {}
+  }
+
+  type FloorGetPayload<S extends boolean | null | undefined | FloorDefaultArgs> = $Result.GetResult<Prisma.$FloorPayload, S>
+
+  type FloorCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<FloorFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: FloorCountAggregateInputType | true
+    }
+
+  export interface FloorDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Floor'], meta: { name: 'Floor' } }
+    /**
+     * Find zero or one Floor that matches the filter.
+     * @param {FloorFindUniqueArgs} args - Arguments to find a Floor
+     * @example
+     * // Get one Floor
+     * const floor = await prisma.floor.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends FloorFindUniqueArgs>(args: SelectSubset<T, FloorFindUniqueArgs<ExtArgs>>): Prisma__FloorClient<$Result.GetResult<Prisma.$FloorPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Floor that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {FloorFindUniqueOrThrowArgs} args - Arguments to find a Floor
+     * @example
+     * // Get one Floor
+     * const floor = await prisma.floor.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends FloorFindUniqueOrThrowArgs>(args: SelectSubset<T, FloorFindUniqueOrThrowArgs<ExtArgs>>): Prisma__FloorClient<$Result.GetResult<Prisma.$FloorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Floor that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FloorFindFirstArgs} args - Arguments to find a Floor
+     * @example
+     * // Get one Floor
+     * const floor = await prisma.floor.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends FloorFindFirstArgs>(args?: SelectSubset<T, FloorFindFirstArgs<ExtArgs>>): Prisma__FloorClient<$Result.GetResult<Prisma.$FloorPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Floor that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FloorFindFirstOrThrowArgs} args - Arguments to find a Floor
+     * @example
+     * // Get one Floor
+     * const floor = await prisma.floor.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends FloorFindFirstOrThrowArgs>(args?: SelectSubset<T, FloorFindFirstOrThrowArgs<ExtArgs>>): Prisma__FloorClient<$Result.GetResult<Prisma.$FloorPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Floors that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FloorFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Floors
+     * const floors = await prisma.floor.findMany()
+     * 
+     * // Get first 10 Floors
+     * const floors = await prisma.floor.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const floorWithIdOnly = await prisma.floor.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends FloorFindManyArgs>(args?: SelectSubset<T, FloorFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FloorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Floor.
+     * @param {FloorCreateArgs} args - Arguments to create a Floor.
+     * @example
+     * // Create one Floor
+     * const Floor = await prisma.floor.create({
+     *   data: {
+     *     // ... data to create a Floor
+     *   }
+     * })
+     * 
+     */
+    create<T extends FloorCreateArgs>(args: SelectSubset<T, FloorCreateArgs<ExtArgs>>): Prisma__FloorClient<$Result.GetResult<Prisma.$FloorPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Floors.
+     * @param {FloorCreateManyArgs} args - Arguments to create many Floors.
+     * @example
+     * // Create many Floors
+     * const floor = await prisma.floor.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends FloorCreateManyArgs>(args?: SelectSubset<T, FloorCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Floors and returns the data saved in the database.
+     * @param {FloorCreateManyAndReturnArgs} args - Arguments to create many Floors.
+     * @example
+     * // Create many Floors
+     * const floor = await prisma.floor.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Floors and only return the `id`
+     * const floorWithIdOnly = await prisma.floor.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends FloorCreateManyAndReturnArgs>(args?: SelectSubset<T, FloorCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FloorPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Floor.
+     * @param {FloorDeleteArgs} args - Arguments to delete one Floor.
+     * @example
+     * // Delete one Floor
+     * const Floor = await prisma.floor.delete({
+     *   where: {
+     *     // ... filter to delete one Floor
+     *   }
+     * })
+     * 
+     */
+    delete<T extends FloorDeleteArgs>(args: SelectSubset<T, FloorDeleteArgs<ExtArgs>>): Prisma__FloorClient<$Result.GetResult<Prisma.$FloorPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Floor.
+     * @param {FloorUpdateArgs} args - Arguments to update one Floor.
+     * @example
+     * // Update one Floor
+     * const floor = await prisma.floor.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends FloorUpdateArgs>(args: SelectSubset<T, FloorUpdateArgs<ExtArgs>>): Prisma__FloorClient<$Result.GetResult<Prisma.$FloorPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Floors.
+     * @param {FloorDeleteManyArgs} args - Arguments to filter Floors to delete.
+     * @example
+     * // Delete a few Floors
+     * const { count } = await prisma.floor.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends FloorDeleteManyArgs>(args?: SelectSubset<T, FloorDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Floors.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FloorUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Floors
+     * const floor = await prisma.floor.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends FloorUpdateManyArgs>(args: SelectSubset<T, FloorUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Floors and returns the data updated in the database.
+     * @param {FloorUpdateManyAndReturnArgs} args - Arguments to update many Floors.
+     * @example
+     * // Update many Floors
+     * const floor = await prisma.floor.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Floors and only return the `id`
+     * const floorWithIdOnly = await prisma.floor.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends FloorUpdateManyAndReturnArgs>(args: SelectSubset<T, FloorUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FloorPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Floor.
+     * @param {FloorUpsertArgs} args - Arguments to update or create a Floor.
+     * @example
+     * // Update or create a Floor
+     * const floor = await prisma.floor.upsert({
+     *   create: {
+     *     // ... data to create a Floor
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Floor we want to update
+     *   }
+     * })
+     */
+    upsert<T extends FloorUpsertArgs>(args: SelectSubset<T, FloorUpsertArgs<ExtArgs>>): Prisma__FloorClient<$Result.GetResult<Prisma.$FloorPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Floors.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FloorCountArgs} args - Arguments to filter Floors to count.
+     * @example
+     * // Count the number of Floors
+     * const count = await prisma.floor.count({
+     *   where: {
+     *     // ... the filter for the Floors we want to count
+     *   }
+     * })
+    **/
+    count<T extends FloorCountArgs>(
+      args?: Subset<T, FloorCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], FloorCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Floor.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FloorAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends FloorAggregateArgs>(args: Subset<T, FloorAggregateArgs>): Prisma.PrismaPromise<GetFloorAggregateType<T>>
+
+    /**
+     * Group by Floor.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FloorGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends FloorGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: FloorGroupByArgs['orderBy'] }
+        : { orderBy?: FloorGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, FloorGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetFloorGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Floor model
+   */
+  readonly fields: FloorFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Floor.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__FloorClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    spaces<T extends Floor$spacesArgs<ExtArgs> = {}>(args?: Subset<T, Floor$spacesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SpacePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Floor model
+   */
+  interface FloorFieldRefs {
+    readonly id: FieldRef<"Floor", 'Int'>
+    readonly name: FieldRef<"Floor", 'String'>
+    readonly level: FieldRef<"Floor", 'Int'>
+    readonly totalSpace: FieldRef<"Floor", 'Int'>
+    readonly createdAt: FieldRef<"Floor", 'DateTime'>
+    readonly updatedAt: FieldRef<"Floor", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Floor findUnique
+   */
+  export type FloorFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Floor
+     */
+    select?: FloorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Floor
+     */
+    omit?: FloorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FloorInclude<ExtArgs> | null
+    /**
+     * Filter, which Floor to fetch.
+     */
+    where: FloorWhereUniqueInput
+  }
+
+  /**
+   * Floor findUniqueOrThrow
+   */
+  export type FloorFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Floor
+     */
+    select?: FloorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Floor
+     */
+    omit?: FloorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FloorInclude<ExtArgs> | null
+    /**
+     * Filter, which Floor to fetch.
+     */
+    where: FloorWhereUniqueInput
+  }
+
+  /**
+   * Floor findFirst
+   */
+  export type FloorFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Floor
+     */
+    select?: FloorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Floor
+     */
+    omit?: FloorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FloorInclude<ExtArgs> | null
+    /**
+     * Filter, which Floor to fetch.
+     */
+    where?: FloorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Floors to fetch.
+     */
+    orderBy?: FloorOrderByWithRelationInput | FloorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Floors.
+     */
+    cursor?: FloorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Floors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Floors.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Floors.
+     */
+    distinct?: FloorScalarFieldEnum | FloorScalarFieldEnum[]
+  }
+
+  /**
+   * Floor findFirstOrThrow
+   */
+  export type FloorFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Floor
+     */
+    select?: FloorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Floor
+     */
+    omit?: FloorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FloorInclude<ExtArgs> | null
+    /**
+     * Filter, which Floor to fetch.
+     */
+    where?: FloorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Floors to fetch.
+     */
+    orderBy?: FloorOrderByWithRelationInput | FloorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Floors.
+     */
+    cursor?: FloorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Floors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Floors.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Floors.
+     */
+    distinct?: FloorScalarFieldEnum | FloorScalarFieldEnum[]
+  }
+
+  /**
+   * Floor findMany
+   */
+  export type FloorFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Floor
+     */
+    select?: FloorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Floor
+     */
+    omit?: FloorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FloorInclude<ExtArgs> | null
+    /**
+     * Filter, which Floors to fetch.
+     */
+    where?: FloorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Floors to fetch.
+     */
+    orderBy?: FloorOrderByWithRelationInput | FloorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Floors.
+     */
+    cursor?: FloorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Floors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Floors.
+     */
+    skip?: number
+    distinct?: FloorScalarFieldEnum | FloorScalarFieldEnum[]
+  }
+
+  /**
+   * Floor create
+   */
+  export type FloorCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Floor
+     */
+    select?: FloorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Floor
+     */
+    omit?: FloorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FloorInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Floor.
+     */
+    data: XOR<FloorCreateInput, FloorUncheckedCreateInput>
+  }
+
+  /**
+   * Floor createMany
+   */
+  export type FloorCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Floors.
+     */
+    data: FloorCreateManyInput | FloorCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Floor createManyAndReturn
+   */
+  export type FloorCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Floor
+     */
+    select?: FloorSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Floor
+     */
+    omit?: FloorOmit<ExtArgs> | null
+    /**
+     * The data used to create many Floors.
+     */
+    data: FloorCreateManyInput | FloorCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Floor update
+   */
+  export type FloorUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Floor
+     */
+    select?: FloorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Floor
+     */
+    omit?: FloorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FloorInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Floor.
+     */
+    data: XOR<FloorUpdateInput, FloorUncheckedUpdateInput>
+    /**
+     * Choose, which Floor to update.
+     */
+    where: FloorWhereUniqueInput
+  }
+
+  /**
+   * Floor updateMany
+   */
+  export type FloorUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Floors.
+     */
+    data: XOR<FloorUpdateManyMutationInput, FloorUncheckedUpdateManyInput>
+    /**
+     * Filter which Floors to update
+     */
+    where?: FloorWhereInput
+    /**
+     * Limit how many Floors to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Floor updateManyAndReturn
+   */
+  export type FloorUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Floor
+     */
+    select?: FloorSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Floor
+     */
+    omit?: FloorOmit<ExtArgs> | null
+    /**
+     * The data used to update Floors.
+     */
+    data: XOR<FloorUpdateManyMutationInput, FloorUncheckedUpdateManyInput>
+    /**
+     * Filter which Floors to update
+     */
+    where?: FloorWhereInput
+    /**
+     * Limit how many Floors to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Floor upsert
+   */
+  export type FloorUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Floor
+     */
+    select?: FloorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Floor
+     */
+    omit?: FloorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FloorInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Floor to update in case it exists.
+     */
+    where: FloorWhereUniqueInput
+    /**
+     * In case the Floor found by the `where` argument doesn't exist, create a new Floor with this data.
+     */
+    create: XOR<FloorCreateInput, FloorUncheckedCreateInput>
+    /**
+     * In case the Floor was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<FloorUpdateInput, FloorUncheckedUpdateInput>
+  }
+
+  /**
+   * Floor delete
+   */
+  export type FloorDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Floor
+     */
+    select?: FloorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Floor
+     */
+    omit?: FloorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FloorInclude<ExtArgs> | null
+    /**
+     * Filter which Floor to delete.
+     */
+    where: FloorWhereUniqueInput
+  }
+
+  /**
+   * Floor deleteMany
+   */
+  export type FloorDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Floors to delete
+     */
+    where?: FloorWhereInput
+    /**
+     * Limit how many Floors to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Floor.spaces
+   */
+  export type Floor$spacesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Space
+     */
+    select?: SpaceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Space
+     */
+    omit?: SpaceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SpaceInclude<ExtArgs> | null
+    where?: SpaceWhereInput
+    orderBy?: SpaceOrderByWithRelationInput | SpaceOrderByWithRelationInput[]
+    cursor?: SpaceWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SpaceScalarFieldEnum | SpaceScalarFieldEnum[]
+  }
+
+  /**
+   * Floor without action
+   */
+  export type FloorDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Floor
+     */
+    select?: FloorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Floor
+     */
+    omit?: FloorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FloorInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Space
+   */
+
+  export type AggregateSpace = {
+    _count: SpaceCountAggregateOutputType | null
+    _avg: SpaceAvgAggregateOutputType | null
+    _sum: SpaceSumAggregateOutputType | null
+    _min: SpaceMinAggregateOutputType | null
+    _max: SpaceMaxAggregateOutputType | null
+  }
+
+  export type SpaceAvgAggregateOutputType = {
+    id: number | null
+    floorId: number | null
+    areaSqm: Decimal | null
+    baseRent: Decimal | null
+  }
+
+  export type SpaceSumAggregateOutputType = {
+    id: number | null
+    floorId: number | null
+    areaSqm: Decimal | null
+    baseRent: Decimal | null
+  }
+
+  export type SpaceMinAggregateOutputType = {
+    id: number | null
+    floorId: number | null
+    spaceNumber: string | null
+    areaSqm: Decimal | null
+    baseRent: Decimal | null
+    status: $Enums.SpaceStatus | null
+  }
+
+  export type SpaceMaxAggregateOutputType = {
+    id: number | null
+    floorId: number | null
+    spaceNumber: string | null
+    areaSqm: Decimal | null
+    baseRent: Decimal | null
+    status: $Enums.SpaceStatus | null
+  }
+
+  export type SpaceCountAggregateOutputType = {
+    id: number
+    floorId: number
+    spaceNumber: number
+    areaSqm: number
+    baseRent: number
+    status: number
+    _all: number
+  }
+
+
+  export type SpaceAvgAggregateInputType = {
+    id?: true
+    floorId?: true
+    areaSqm?: true
+    baseRent?: true
+  }
+
+  export type SpaceSumAggregateInputType = {
+    id?: true
+    floorId?: true
+    areaSqm?: true
+    baseRent?: true
+  }
+
+  export type SpaceMinAggregateInputType = {
+    id?: true
+    floorId?: true
+    spaceNumber?: true
+    areaSqm?: true
+    baseRent?: true
+    status?: true
+  }
+
+  export type SpaceMaxAggregateInputType = {
+    id?: true
+    floorId?: true
+    spaceNumber?: true
+    areaSqm?: true
+    baseRent?: true
+    status?: true
+  }
+
+  export type SpaceCountAggregateInputType = {
+    id?: true
+    floorId?: true
+    spaceNumber?: true
+    areaSqm?: true
+    baseRent?: true
+    status?: true
+    _all?: true
+  }
+
+  export type SpaceAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Space to aggregate.
+     */
+    where?: SpaceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Spaces to fetch.
+     */
+    orderBy?: SpaceOrderByWithRelationInput | SpaceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SpaceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Spaces from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Spaces.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Spaces
+    **/
+    _count?: true | SpaceCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: SpaceAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: SpaceSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SpaceMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SpaceMaxAggregateInputType
+  }
+
+  export type GetSpaceAggregateType<T extends SpaceAggregateArgs> = {
+        [P in keyof T & keyof AggregateSpace]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSpace[P]>
+      : GetScalarType<T[P], AggregateSpace[P]>
+  }
+
+
+
+
+  export type SpaceGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SpaceWhereInput
+    orderBy?: SpaceOrderByWithAggregationInput | SpaceOrderByWithAggregationInput[]
+    by: SpaceScalarFieldEnum[] | SpaceScalarFieldEnum
+    having?: SpaceScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SpaceCountAggregateInputType | true
+    _avg?: SpaceAvgAggregateInputType
+    _sum?: SpaceSumAggregateInputType
+    _min?: SpaceMinAggregateInputType
+    _max?: SpaceMaxAggregateInputType
+  }
+
+  export type SpaceGroupByOutputType = {
+    id: number
+    floorId: number
+    spaceNumber: string
+    areaSqm: Decimal | null
+    baseRent: Decimal | null
+    status: $Enums.SpaceStatus
+    _count: SpaceCountAggregateOutputType | null
+    _avg: SpaceAvgAggregateOutputType | null
+    _sum: SpaceSumAggregateOutputType | null
+    _min: SpaceMinAggregateOutputType | null
+    _max: SpaceMaxAggregateOutputType | null
+  }
+
+  type GetSpaceGroupByPayload<T extends SpaceGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SpaceGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SpaceGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SpaceGroupByOutputType[P]>
+            : GetScalarType<T[P], SpaceGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SpaceSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    floorId?: boolean
+    spaceNumber?: boolean
+    areaSqm?: boolean
+    baseRent?: boolean
+    status?: boolean
+    floor?: boolean | FloorDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["space"]>
+
+  export type SpaceSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    floorId?: boolean
+    spaceNumber?: boolean
+    areaSqm?: boolean
+    baseRent?: boolean
+    status?: boolean
+    floor?: boolean | FloorDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["space"]>
+
+  export type SpaceSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    floorId?: boolean
+    spaceNumber?: boolean
+    areaSqm?: boolean
+    baseRent?: boolean
+    status?: boolean
+    floor?: boolean | FloorDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["space"]>
+
+  export type SpaceSelectScalar = {
+    id?: boolean
+    floorId?: boolean
+    spaceNumber?: boolean
+    areaSqm?: boolean
+    baseRent?: boolean
+    status?: boolean
+  }
+
+  export type SpaceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "floorId" | "spaceNumber" | "areaSqm" | "baseRent" | "status", ExtArgs["result"]["space"]>
+  export type SpaceInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    floor?: boolean | FloorDefaultArgs<ExtArgs>
+  }
+  export type SpaceIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    floor?: boolean | FloorDefaultArgs<ExtArgs>
+  }
+  export type SpaceIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    floor?: boolean | FloorDefaultArgs<ExtArgs>
+  }
+
+  export type $SpacePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Space"
+    objects: {
+      floor: Prisma.$FloorPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      floorId: number
+      spaceNumber: string
+      areaSqm: Prisma.Decimal | null
+      baseRent: Prisma.Decimal | null
+      status: $Enums.SpaceStatus
+    }, ExtArgs["result"]["space"]>
+    composites: {}
+  }
+
+  type SpaceGetPayload<S extends boolean | null | undefined | SpaceDefaultArgs> = $Result.GetResult<Prisma.$SpacePayload, S>
+
+  type SpaceCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SpaceFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SpaceCountAggregateInputType | true
+    }
+
+  export interface SpaceDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Space'], meta: { name: 'Space' } }
+    /**
+     * Find zero or one Space that matches the filter.
+     * @param {SpaceFindUniqueArgs} args - Arguments to find a Space
+     * @example
+     * // Get one Space
+     * const space = await prisma.space.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SpaceFindUniqueArgs>(args: SelectSubset<T, SpaceFindUniqueArgs<ExtArgs>>): Prisma__SpaceClient<$Result.GetResult<Prisma.$SpacePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Space that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SpaceFindUniqueOrThrowArgs} args - Arguments to find a Space
+     * @example
+     * // Get one Space
+     * const space = await prisma.space.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SpaceFindUniqueOrThrowArgs>(args: SelectSubset<T, SpaceFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SpaceClient<$Result.GetResult<Prisma.$SpacePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Space that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SpaceFindFirstArgs} args - Arguments to find a Space
+     * @example
+     * // Get one Space
+     * const space = await prisma.space.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SpaceFindFirstArgs>(args?: SelectSubset<T, SpaceFindFirstArgs<ExtArgs>>): Prisma__SpaceClient<$Result.GetResult<Prisma.$SpacePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Space that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SpaceFindFirstOrThrowArgs} args - Arguments to find a Space
+     * @example
+     * // Get one Space
+     * const space = await prisma.space.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SpaceFindFirstOrThrowArgs>(args?: SelectSubset<T, SpaceFindFirstOrThrowArgs<ExtArgs>>): Prisma__SpaceClient<$Result.GetResult<Prisma.$SpacePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Spaces that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SpaceFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Spaces
+     * const spaces = await prisma.space.findMany()
+     * 
+     * // Get first 10 Spaces
+     * const spaces = await prisma.space.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const spaceWithIdOnly = await prisma.space.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SpaceFindManyArgs>(args?: SelectSubset<T, SpaceFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SpacePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Space.
+     * @param {SpaceCreateArgs} args - Arguments to create a Space.
+     * @example
+     * // Create one Space
+     * const Space = await prisma.space.create({
+     *   data: {
+     *     // ... data to create a Space
+     *   }
+     * })
+     * 
+     */
+    create<T extends SpaceCreateArgs>(args: SelectSubset<T, SpaceCreateArgs<ExtArgs>>): Prisma__SpaceClient<$Result.GetResult<Prisma.$SpacePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Spaces.
+     * @param {SpaceCreateManyArgs} args - Arguments to create many Spaces.
+     * @example
+     * // Create many Spaces
+     * const space = await prisma.space.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SpaceCreateManyArgs>(args?: SelectSubset<T, SpaceCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Spaces and returns the data saved in the database.
+     * @param {SpaceCreateManyAndReturnArgs} args - Arguments to create many Spaces.
+     * @example
+     * // Create many Spaces
+     * const space = await prisma.space.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Spaces and only return the `id`
+     * const spaceWithIdOnly = await prisma.space.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SpaceCreateManyAndReturnArgs>(args?: SelectSubset<T, SpaceCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SpacePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Space.
+     * @param {SpaceDeleteArgs} args - Arguments to delete one Space.
+     * @example
+     * // Delete one Space
+     * const Space = await prisma.space.delete({
+     *   where: {
+     *     // ... filter to delete one Space
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SpaceDeleteArgs>(args: SelectSubset<T, SpaceDeleteArgs<ExtArgs>>): Prisma__SpaceClient<$Result.GetResult<Prisma.$SpacePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Space.
+     * @param {SpaceUpdateArgs} args - Arguments to update one Space.
+     * @example
+     * // Update one Space
+     * const space = await prisma.space.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SpaceUpdateArgs>(args: SelectSubset<T, SpaceUpdateArgs<ExtArgs>>): Prisma__SpaceClient<$Result.GetResult<Prisma.$SpacePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Spaces.
+     * @param {SpaceDeleteManyArgs} args - Arguments to filter Spaces to delete.
+     * @example
+     * // Delete a few Spaces
+     * const { count } = await prisma.space.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SpaceDeleteManyArgs>(args?: SelectSubset<T, SpaceDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Spaces.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SpaceUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Spaces
+     * const space = await prisma.space.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SpaceUpdateManyArgs>(args: SelectSubset<T, SpaceUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Spaces and returns the data updated in the database.
+     * @param {SpaceUpdateManyAndReturnArgs} args - Arguments to update many Spaces.
+     * @example
+     * // Update many Spaces
+     * const space = await prisma.space.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Spaces and only return the `id`
+     * const spaceWithIdOnly = await prisma.space.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SpaceUpdateManyAndReturnArgs>(args: SelectSubset<T, SpaceUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SpacePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Space.
+     * @param {SpaceUpsertArgs} args - Arguments to update or create a Space.
+     * @example
+     * // Update or create a Space
+     * const space = await prisma.space.upsert({
+     *   create: {
+     *     // ... data to create a Space
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Space we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SpaceUpsertArgs>(args: SelectSubset<T, SpaceUpsertArgs<ExtArgs>>): Prisma__SpaceClient<$Result.GetResult<Prisma.$SpacePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Spaces.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SpaceCountArgs} args - Arguments to filter Spaces to count.
+     * @example
+     * // Count the number of Spaces
+     * const count = await prisma.space.count({
+     *   where: {
+     *     // ... the filter for the Spaces we want to count
+     *   }
+     * })
+    **/
+    count<T extends SpaceCountArgs>(
+      args?: Subset<T, SpaceCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SpaceCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Space.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SpaceAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SpaceAggregateArgs>(args: Subset<T, SpaceAggregateArgs>): Prisma.PrismaPromise<GetSpaceAggregateType<T>>
+
+    /**
+     * Group by Space.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SpaceGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SpaceGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SpaceGroupByArgs['orderBy'] }
+        : { orderBy?: SpaceGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SpaceGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSpaceGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Space model
+   */
+  readonly fields: SpaceFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Space.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SpaceClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    floor<T extends FloorDefaultArgs<ExtArgs> = {}>(args?: Subset<T, FloorDefaultArgs<ExtArgs>>): Prisma__FloorClient<$Result.GetResult<Prisma.$FloorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Space model
+   */
+  interface SpaceFieldRefs {
+    readonly id: FieldRef<"Space", 'Int'>
+    readonly floorId: FieldRef<"Space", 'Int'>
+    readonly spaceNumber: FieldRef<"Space", 'String'>
+    readonly areaSqm: FieldRef<"Space", 'Decimal'>
+    readonly baseRent: FieldRef<"Space", 'Decimal'>
+    readonly status: FieldRef<"Space", 'SpaceStatus'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Space findUnique
+   */
+  export type SpaceFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Space
+     */
+    select?: SpaceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Space
+     */
+    omit?: SpaceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SpaceInclude<ExtArgs> | null
+    /**
+     * Filter, which Space to fetch.
+     */
+    where: SpaceWhereUniqueInput
+  }
+
+  /**
+   * Space findUniqueOrThrow
+   */
+  export type SpaceFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Space
+     */
+    select?: SpaceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Space
+     */
+    omit?: SpaceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SpaceInclude<ExtArgs> | null
+    /**
+     * Filter, which Space to fetch.
+     */
+    where: SpaceWhereUniqueInput
+  }
+
+  /**
+   * Space findFirst
+   */
+  export type SpaceFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Space
+     */
+    select?: SpaceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Space
+     */
+    omit?: SpaceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SpaceInclude<ExtArgs> | null
+    /**
+     * Filter, which Space to fetch.
+     */
+    where?: SpaceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Spaces to fetch.
+     */
+    orderBy?: SpaceOrderByWithRelationInput | SpaceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Spaces.
+     */
+    cursor?: SpaceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Spaces from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Spaces.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Spaces.
+     */
+    distinct?: SpaceScalarFieldEnum | SpaceScalarFieldEnum[]
+  }
+
+  /**
+   * Space findFirstOrThrow
+   */
+  export type SpaceFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Space
+     */
+    select?: SpaceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Space
+     */
+    omit?: SpaceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SpaceInclude<ExtArgs> | null
+    /**
+     * Filter, which Space to fetch.
+     */
+    where?: SpaceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Spaces to fetch.
+     */
+    orderBy?: SpaceOrderByWithRelationInput | SpaceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Spaces.
+     */
+    cursor?: SpaceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Spaces from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Spaces.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Spaces.
+     */
+    distinct?: SpaceScalarFieldEnum | SpaceScalarFieldEnum[]
+  }
+
+  /**
+   * Space findMany
+   */
+  export type SpaceFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Space
+     */
+    select?: SpaceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Space
+     */
+    omit?: SpaceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SpaceInclude<ExtArgs> | null
+    /**
+     * Filter, which Spaces to fetch.
+     */
+    where?: SpaceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Spaces to fetch.
+     */
+    orderBy?: SpaceOrderByWithRelationInput | SpaceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Spaces.
+     */
+    cursor?: SpaceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Spaces from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Spaces.
+     */
+    skip?: number
+    distinct?: SpaceScalarFieldEnum | SpaceScalarFieldEnum[]
+  }
+
+  /**
+   * Space create
+   */
+  export type SpaceCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Space
+     */
+    select?: SpaceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Space
+     */
+    omit?: SpaceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SpaceInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Space.
+     */
+    data: XOR<SpaceCreateInput, SpaceUncheckedCreateInput>
+  }
+
+  /**
+   * Space createMany
+   */
+  export type SpaceCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Spaces.
+     */
+    data: SpaceCreateManyInput | SpaceCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Space createManyAndReturn
+   */
+  export type SpaceCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Space
+     */
+    select?: SpaceSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Space
+     */
+    omit?: SpaceOmit<ExtArgs> | null
+    /**
+     * The data used to create many Spaces.
+     */
+    data: SpaceCreateManyInput | SpaceCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SpaceIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Space update
+   */
+  export type SpaceUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Space
+     */
+    select?: SpaceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Space
+     */
+    omit?: SpaceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SpaceInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Space.
+     */
+    data: XOR<SpaceUpdateInput, SpaceUncheckedUpdateInput>
+    /**
+     * Choose, which Space to update.
+     */
+    where: SpaceWhereUniqueInput
+  }
+
+  /**
+   * Space updateMany
+   */
+  export type SpaceUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Spaces.
+     */
+    data: XOR<SpaceUpdateManyMutationInput, SpaceUncheckedUpdateManyInput>
+    /**
+     * Filter which Spaces to update
+     */
+    where?: SpaceWhereInput
+    /**
+     * Limit how many Spaces to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Space updateManyAndReturn
+   */
+  export type SpaceUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Space
+     */
+    select?: SpaceSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Space
+     */
+    omit?: SpaceOmit<ExtArgs> | null
+    /**
+     * The data used to update Spaces.
+     */
+    data: XOR<SpaceUpdateManyMutationInput, SpaceUncheckedUpdateManyInput>
+    /**
+     * Filter which Spaces to update
+     */
+    where?: SpaceWhereInput
+    /**
+     * Limit how many Spaces to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SpaceIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Space upsert
+   */
+  export type SpaceUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Space
+     */
+    select?: SpaceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Space
+     */
+    omit?: SpaceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SpaceInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Space to update in case it exists.
+     */
+    where: SpaceWhereUniqueInput
+    /**
+     * In case the Space found by the `where` argument doesn't exist, create a new Space with this data.
+     */
+    create: XOR<SpaceCreateInput, SpaceUncheckedCreateInput>
+    /**
+     * In case the Space was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SpaceUpdateInput, SpaceUncheckedUpdateInput>
+  }
+
+  /**
+   * Space delete
+   */
+  export type SpaceDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Space
+     */
+    select?: SpaceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Space
+     */
+    omit?: SpaceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SpaceInclude<ExtArgs> | null
+    /**
+     * Filter which Space to delete.
+     */
+    where: SpaceWhereUniqueInput
+  }
+
+  /**
+   * Space deleteMany
+   */
+  export type SpaceDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Spaces to delete
+     */
+    where?: SpaceWhereInput
+    /**
+     * Limit how many Spaces to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Space without action
+   */
+  export type SpaceDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Space
+     */
+    select?: SpaceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Space
+     */
+    omit?: SpaceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SpaceInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -9385,6 +15665,71 @@ export namespace Prisma {
   };
 
   export type PasswordResetScalarFieldEnum = (typeof PasswordResetScalarFieldEnum)[keyof typeof PasswordResetScalarFieldEnum]
+
+
+  export const IndustryScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    createdAt: 'createdAt'
+  };
+
+  export type IndustryScalarFieldEnum = (typeof IndustryScalarFieldEnum)[keyof typeof IndustryScalarFieldEnum]
+
+
+  export const TenantScalarFieldEnum: {
+    id: 'id',
+    legalName: 'legalName',
+    tradeName: 'tradeName',
+    registrationNo: 'registrationNo',
+    taxId: 'taxId',
+    phone: 'phone',
+    email: 'email',
+    address: 'address',
+    industryId: 'industryId',
+    tenantType: 'tenantType',
+    status: 'status',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type TenantScalarFieldEnum = (typeof TenantScalarFieldEnum)[keyof typeof TenantScalarFieldEnum]
+
+
+  export const TenantContactScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    name: 'name',
+    role: 'role',
+    phone: 'phone',
+    email: 'email',
+    isPrimary: 'isPrimary'
+  };
+
+  export type TenantContactScalarFieldEnum = (typeof TenantContactScalarFieldEnum)[keyof typeof TenantContactScalarFieldEnum]
+
+
+  export const FloorScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    level: 'level',
+    totalSpace: 'totalSpace',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type FloorScalarFieldEnum = (typeof FloorScalarFieldEnum)[keyof typeof FloorScalarFieldEnum]
+
+
+  export const SpaceScalarFieldEnum: {
+    id: 'id',
+    floorId: 'floorId',
+    spaceNumber: 'spaceNumber',
+    areaSqm: 'areaSqm',
+    baseRent: 'baseRent',
+    status: 'status'
+  };
+
+  export type SpaceScalarFieldEnum = (typeof SpaceScalarFieldEnum)[keyof typeof SpaceScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -9490,6 +15835,76 @@ export namespace Prisma {
    * Reference to a field of type 'Boolean'
    */
   export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+  /**
+   * Reference to a field of type 'TenantType'
+   */
+  export type EnumTenantTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TenantType'>
+    
+
+
+  /**
+   * Reference to a field of type 'TenantType[]'
+   */
+  export type ListEnumTenantTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TenantType[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'TenantStatus'
+   */
+  export type EnumTenantStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TenantStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'TenantStatus[]'
+   */
+  export type ListEnumTenantStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TenantStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'TenantRole'
+   */
+  export type EnumTenantRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TenantRole'>
+    
+
+
+  /**
+   * Reference to a field of type 'TenantRole[]'
+   */
+  export type ListEnumTenantRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TenantRole[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Decimal'
+   */
+  export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
+    
+
+
+  /**
+   * Reference to a field of type 'Decimal[]'
+   */
+  export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'SpaceStatus'
+   */
+  export type EnumSpaceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SpaceStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'SpaceStatus[]'
+   */
+  export type ListEnumSpaceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SpaceStatus[]'>
     
 
 
@@ -9906,6 +16321,345 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"PasswordReset"> | Date | string
   }
 
+  export type IndustryWhereInput = {
+    AND?: IndustryWhereInput | IndustryWhereInput[]
+    OR?: IndustryWhereInput[]
+    NOT?: IndustryWhereInput | IndustryWhereInput[]
+    id?: IntFilter<"Industry"> | number
+    name?: StringFilter<"Industry"> | string
+    createdAt?: DateTimeFilter<"Industry"> | Date | string
+    tenants?: TenantListRelationFilter
+  }
+
+  export type IndustryOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    createdAt?: SortOrder
+    tenants?: TenantOrderByRelationAggregateInput
+  }
+
+  export type IndustryWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    name?: string
+    AND?: IndustryWhereInput | IndustryWhereInput[]
+    OR?: IndustryWhereInput[]
+    NOT?: IndustryWhereInput | IndustryWhereInput[]
+    createdAt?: DateTimeFilter<"Industry"> | Date | string
+    tenants?: TenantListRelationFilter
+  }, "id" | "name">
+
+  export type IndustryOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    createdAt?: SortOrder
+    _count?: IndustryCountOrderByAggregateInput
+    _avg?: IndustryAvgOrderByAggregateInput
+    _max?: IndustryMaxOrderByAggregateInput
+    _min?: IndustryMinOrderByAggregateInput
+    _sum?: IndustrySumOrderByAggregateInput
+  }
+
+  export type IndustryScalarWhereWithAggregatesInput = {
+    AND?: IndustryScalarWhereWithAggregatesInput | IndustryScalarWhereWithAggregatesInput[]
+    OR?: IndustryScalarWhereWithAggregatesInput[]
+    NOT?: IndustryScalarWhereWithAggregatesInput | IndustryScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"Industry"> | number
+    name?: StringWithAggregatesFilter<"Industry"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"Industry"> | Date | string
+  }
+
+  export type TenantWhereInput = {
+    AND?: TenantWhereInput | TenantWhereInput[]
+    OR?: TenantWhereInput[]
+    NOT?: TenantWhereInput | TenantWhereInput[]
+    id?: IntFilter<"Tenant"> | number
+    legalName?: StringFilter<"Tenant"> | string
+    tradeName?: StringNullableFilter<"Tenant"> | string | null
+    registrationNo?: StringNullableFilter<"Tenant"> | string | null
+    taxId?: StringNullableFilter<"Tenant"> | string | null
+    phone?: StringFilter<"Tenant"> | string
+    email?: StringNullableFilter<"Tenant"> | string | null
+    address?: StringNullableFilter<"Tenant"> | string | null
+    industryId?: IntFilter<"Tenant"> | number
+    tenantType?: EnumTenantTypeFilter<"Tenant"> | $Enums.TenantType
+    status?: EnumTenantStatusFilter<"Tenant"> | $Enums.TenantStatus
+    createdAt?: DateTimeFilter<"Tenant"> | Date | string
+    updatedAt?: DateTimeFilter<"Tenant"> | Date | string
+    industry?: XOR<IndustryScalarRelationFilter, IndustryWhereInput>
+    tenantContacts?: TenantContactListRelationFilter
+  }
+
+  export type TenantOrderByWithRelationInput = {
+    id?: SortOrder
+    legalName?: SortOrder
+    tradeName?: SortOrderInput | SortOrder
+    registrationNo?: SortOrderInput | SortOrder
+    taxId?: SortOrderInput | SortOrder
+    phone?: SortOrder
+    email?: SortOrderInput | SortOrder
+    address?: SortOrderInput | SortOrder
+    industryId?: SortOrder
+    tenantType?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    industry?: IndustryOrderByWithRelationInput
+    tenantContacts?: TenantContactOrderByRelationAggregateInput
+  }
+
+  export type TenantWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: TenantWhereInput | TenantWhereInput[]
+    OR?: TenantWhereInput[]
+    NOT?: TenantWhereInput | TenantWhereInput[]
+    legalName?: StringFilter<"Tenant"> | string
+    tradeName?: StringNullableFilter<"Tenant"> | string | null
+    registrationNo?: StringNullableFilter<"Tenant"> | string | null
+    taxId?: StringNullableFilter<"Tenant"> | string | null
+    phone?: StringFilter<"Tenant"> | string
+    email?: StringNullableFilter<"Tenant"> | string | null
+    address?: StringNullableFilter<"Tenant"> | string | null
+    industryId?: IntFilter<"Tenant"> | number
+    tenantType?: EnumTenantTypeFilter<"Tenant"> | $Enums.TenantType
+    status?: EnumTenantStatusFilter<"Tenant"> | $Enums.TenantStatus
+    createdAt?: DateTimeFilter<"Tenant"> | Date | string
+    updatedAt?: DateTimeFilter<"Tenant"> | Date | string
+    industry?: XOR<IndustryScalarRelationFilter, IndustryWhereInput>
+    tenantContacts?: TenantContactListRelationFilter
+  }, "id">
+
+  export type TenantOrderByWithAggregationInput = {
+    id?: SortOrder
+    legalName?: SortOrder
+    tradeName?: SortOrderInput | SortOrder
+    registrationNo?: SortOrderInput | SortOrder
+    taxId?: SortOrderInput | SortOrder
+    phone?: SortOrder
+    email?: SortOrderInput | SortOrder
+    address?: SortOrderInput | SortOrder
+    industryId?: SortOrder
+    tenantType?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: TenantCountOrderByAggregateInput
+    _avg?: TenantAvgOrderByAggregateInput
+    _max?: TenantMaxOrderByAggregateInput
+    _min?: TenantMinOrderByAggregateInput
+    _sum?: TenantSumOrderByAggregateInput
+  }
+
+  export type TenantScalarWhereWithAggregatesInput = {
+    AND?: TenantScalarWhereWithAggregatesInput | TenantScalarWhereWithAggregatesInput[]
+    OR?: TenantScalarWhereWithAggregatesInput[]
+    NOT?: TenantScalarWhereWithAggregatesInput | TenantScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"Tenant"> | number
+    legalName?: StringWithAggregatesFilter<"Tenant"> | string
+    tradeName?: StringNullableWithAggregatesFilter<"Tenant"> | string | null
+    registrationNo?: StringNullableWithAggregatesFilter<"Tenant"> | string | null
+    taxId?: StringNullableWithAggregatesFilter<"Tenant"> | string | null
+    phone?: StringWithAggregatesFilter<"Tenant"> | string
+    email?: StringNullableWithAggregatesFilter<"Tenant"> | string | null
+    address?: StringNullableWithAggregatesFilter<"Tenant"> | string | null
+    industryId?: IntWithAggregatesFilter<"Tenant"> | number
+    tenantType?: EnumTenantTypeWithAggregatesFilter<"Tenant"> | $Enums.TenantType
+    status?: EnumTenantStatusWithAggregatesFilter<"Tenant"> | $Enums.TenantStatus
+    createdAt?: DateTimeWithAggregatesFilter<"Tenant"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Tenant"> | Date | string
+  }
+
+  export type TenantContactWhereInput = {
+    AND?: TenantContactWhereInput | TenantContactWhereInput[]
+    OR?: TenantContactWhereInput[]
+    NOT?: TenantContactWhereInput | TenantContactWhereInput[]
+    id?: IntFilter<"TenantContact"> | number
+    tenantId?: IntFilter<"TenantContact"> | number
+    name?: StringFilter<"TenantContact"> | string
+    role?: EnumTenantRoleFilter<"TenantContact"> | $Enums.TenantRole
+    phone?: StringFilter<"TenantContact"> | string
+    email?: StringNullableFilter<"TenantContact"> | string | null
+    isPrimary?: BoolFilter<"TenantContact"> | boolean
+    tenant?: XOR<TenantScalarRelationFilter, TenantWhereInput>
+  }
+
+  export type TenantContactOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    role?: SortOrder
+    phone?: SortOrder
+    email?: SortOrderInput | SortOrder
+    isPrimary?: SortOrder
+    tenant?: TenantOrderByWithRelationInput
+  }
+
+  export type TenantContactWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: TenantContactWhereInput | TenantContactWhereInput[]
+    OR?: TenantContactWhereInput[]
+    NOT?: TenantContactWhereInput | TenantContactWhereInput[]
+    tenantId?: IntFilter<"TenantContact"> | number
+    name?: StringFilter<"TenantContact"> | string
+    role?: EnumTenantRoleFilter<"TenantContact"> | $Enums.TenantRole
+    phone?: StringFilter<"TenantContact"> | string
+    email?: StringNullableFilter<"TenantContact"> | string | null
+    isPrimary?: BoolFilter<"TenantContact"> | boolean
+    tenant?: XOR<TenantScalarRelationFilter, TenantWhereInput>
+  }, "id">
+
+  export type TenantContactOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    role?: SortOrder
+    phone?: SortOrder
+    email?: SortOrderInput | SortOrder
+    isPrimary?: SortOrder
+    _count?: TenantContactCountOrderByAggregateInput
+    _avg?: TenantContactAvgOrderByAggregateInput
+    _max?: TenantContactMaxOrderByAggregateInput
+    _min?: TenantContactMinOrderByAggregateInput
+    _sum?: TenantContactSumOrderByAggregateInput
+  }
+
+  export type TenantContactScalarWhereWithAggregatesInput = {
+    AND?: TenantContactScalarWhereWithAggregatesInput | TenantContactScalarWhereWithAggregatesInput[]
+    OR?: TenantContactScalarWhereWithAggregatesInput[]
+    NOT?: TenantContactScalarWhereWithAggregatesInput | TenantContactScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"TenantContact"> | number
+    tenantId?: IntWithAggregatesFilter<"TenantContact"> | number
+    name?: StringWithAggregatesFilter<"TenantContact"> | string
+    role?: EnumTenantRoleWithAggregatesFilter<"TenantContact"> | $Enums.TenantRole
+    phone?: StringWithAggregatesFilter<"TenantContact"> | string
+    email?: StringNullableWithAggregatesFilter<"TenantContact"> | string | null
+    isPrimary?: BoolWithAggregatesFilter<"TenantContact"> | boolean
+  }
+
+  export type FloorWhereInput = {
+    AND?: FloorWhereInput | FloorWhereInput[]
+    OR?: FloorWhereInput[]
+    NOT?: FloorWhereInput | FloorWhereInput[]
+    id?: IntFilter<"Floor"> | number
+    name?: StringFilter<"Floor"> | string
+    level?: IntFilter<"Floor"> | number
+    totalSpace?: IntFilter<"Floor"> | number
+    createdAt?: DateTimeFilter<"Floor"> | Date | string
+    updatedAt?: DateTimeFilter<"Floor"> | Date | string
+    spaces?: SpaceListRelationFilter
+  }
+
+  export type FloorOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    level?: SortOrder
+    totalSpace?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    spaces?: SpaceOrderByRelationAggregateInput
+  }
+
+  export type FloorWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    name?: string
+    AND?: FloorWhereInput | FloorWhereInput[]
+    OR?: FloorWhereInput[]
+    NOT?: FloorWhereInput | FloorWhereInput[]
+    level?: IntFilter<"Floor"> | number
+    totalSpace?: IntFilter<"Floor"> | number
+    createdAt?: DateTimeFilter<"Floor"> | Date | string
+    updatedAt?: DateTimeFilter<"Floor"> | Date | string
+    spaces?: SpaceListRelationFilter
+  }, "id" | "name">
+
+  export type FloorOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    level?: SortOrder
+    totalSpace?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: FloorCountOrderByAggregateInput
+    _avg?: FloorAvgOrderByAggregateInput
+    _max?: FloorMaxOrderByAggregateInput
+    _min?: FloorMinOrderByAggregateInput
+    _sum?: FloorSumOrderByAggregateInput
+  }
+
+  export type FloorScalarWhereWithAggregatesInput = {
+    AND?: FloorScalarWhereWithAggregatesInput | FloorScalarWhereWithAggregatesInput[]
+    OR?: FloorScalarWhereWithAggregatesInput[]
+    NOT?: FloorScalarWhereWithAggregatesInput | FloorScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"Floor"> | number
+    name?: StringWithAggregatesFilter<"Floor"> | string
+    level?: IntWithAggregatesFilter<"Floor"> | number
+    totalSpace?: IntWithAggregatesFilter<"Floor"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"Floor"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Floor"> | Date | string
+  }
+
+  export type SpaceWhereInput = {
+    AND?: SpaceWhereInput | SpaceWhereInput[]
+    OR?: SpaceWhereInput[]
+    NOT?: SpaceWhereInput | SpaceWhereInput[]
+    id?: IntFilter<"Space"> | number
+    floorId?: IntFilter<"Space"> | number
+    spaceNumber?: StringFilter<"Space"> | string
+    areaSqm?: DecimalNullableFilter<"Space"> | Decimal | DecimalJsLike | number | string | null
+    baseRent?: DecimalNullableFilter<"Space"> | Decimal | DecimalJsLike | number | string | null
+    status?: EnumSpaceStatusFilter<"Space"> | $Enums.SpaceStatus
+    floor?: XOR<FloorScalarRelationFilter, FloorWhereInput>
+  }
+
+  export type SpaceOrderByWithRelationInput = {
+    id?: SortOrder
+    floorId?: SortOrder
+    spaceNumber?: SortOrder
+    areaSqm?: SortOrderInput | SortOrder
+    baseRent?: SortOrderInput | SortOrder
+    status?: SortOrder
+    floor?: FloorOrderByWithRelationInput
+  }
+
+  export type SpaceWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    spaceNumber?: string
+    floorId_spaceNumber?: SpaceFloorIdSpaceNumberCompoundUniqueInput
+    AND?: SpaceWhereInput | SpaceWhereInput[]
+    OR?: SpaceWhereInput[]
+    NOT?: SpaceWhereInput | SpaceWhereInput[]
+    floorId?: IntFilter<"Space"> | number
+    areaSqm?: DecimalNullableFilter<"Space"> | Decimal | DecimalJsLike | number | string | null
+    baseRent?: DecimalNullableFilter<"Space"> | Decimal | DecimalJsLike | number | string | null
+    status?: EnumSpaceStatusFilter<"Space"> | $Enums.SpaceStatus
+    floor?: XOR<FloorScalarRelationFilter, FloorWhereInput>
+  }, "id" | "spaceNumber" | "floorId_spaceNumber">
+
+  export type SpaceOrderByWithAggregationInput = {
+    id?: SortOrder
+    floorId?: SortOrder
+    spaceNumber?: SortOrder
+    areaSqm?: SortOrderInput | SortOrder
+    baseRent?: SortOrderInput | SortOrder
+    status?: SortOrder
+    _count?: SpaceCountOrderByAggregateInput
+    _avg?: SpaceAvgOrderByAggregateInput
+    _max?: SpaceMaxOrderByAggregateInput
+    _min?: SpaceMinOrderByAggregateInput
+    _sum?: SpaceSumOrderByAggregateInput
+  }
+
+  export type SpaceScalarWhereWithAggregatesInput = {
+    AND?: SpaceScalarWhereWithAggregatesInput | SpaceScalarWhereWithAggregatesInput[]
+    OR?: SpaceScalarWhereWithAggregatesInput[]
+    NOT?: SpaceScalarWhereWithAggregatesInput | SpaceScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"Space"> | number
+    floorId?: IntWithAggregatesFilter<"Space"> | number
+    spaceNumber?: StringWithAggregatesFilter<"Space"> | string
+    areaSqm?: DecimalNullableWithAggregatesFilter<"Space"> | Decimal | DecimalJsLike | number | string | null
+    baseRent?: DecimalNullableWithAggregatesFilter<"Space"> | Decimal | DecimalJsLike | number | string | null
+    status?: EnumSpaceStatusWithAggregatesFilter<"Space"> | $Enums.SpaceStatus
+  }
+
   export type UserCreateInput = {
     email: string
     full_name: string
@@ -10267,6 +17021,350 @@ export namespace Prisma {
     ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
     userAgent?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type IndustryCreateInput = {
+    name: string
+    createdAt?: Date | string
+    tenants?: TenantCreateNestedManyWithoutIndustryInput
+  }
+
+  export type IndustryUncheckedCreateInput = {
+    id?: number
+    name: string
+    createdAt?: Date | string
+    tenants?: TenantUncheckedCreateNestedManyWithoutIndustryInput
+  }
+
+  export type IndustryUpdateInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenants?: TenantUpdateManyWithoutIndustryNestedInput
+  }
+
+  export type IndustryUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenants?: TenantUncheckedUpdateManyWithoutIndustryNestedInput
+  }
+
+  export type IndustryCreateManyInput = {
+    id?: number
+    name: string
+    createdAt?: Date | string
+  }
+
+  export type IndustryUpdateManyMutationInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type IndustryUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TenantCreateInput = {
+    legalName: string
+    tradeName?: string | null
+    registrationNo?: string | null
+    taxId?: string | null
+    phone: string
+    email?: string | null
+    address?: string | null
+    tenantType: $Enums.TenantType
+    status?: $Enums.TenantStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    industry: IndustryCreateNestedOneWithoutTenantsInput
+    tenantContacts?: TenantContactCreateNestedManyWithoutTenantInput
+  }
+
+  export type TenantUncheckedCreateInput = {
+    id?: number
+    legalName: string
+    tradeName?: string | null
+    registrationNo?: string | null
+    taxId?: string | null
+    phone: string
+    email?: string | null
+    address?: string | null
+    industryId: number
+    tenantType: $Enums.TenantType
+    status?: $Enums.TenantStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tenantContacts?: TenantContactUncheckedCreateNestedManyWithoutTenantInput
+  }
+
+  export type TenantUpdateInput = {
+    legalName?: StringFieldUpdateOperationsInput | string
+    tradeName?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationNo?: NullableStringFieldUpdateOperationsInput | string | null
+    taxId?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    tenantType?: EnumTenantTypeFieldUpdateOperationsInput | $Enums.TenantType
+    status?: EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    industry?: IndustryUpdateOneRequiredWithoutTenantsNestedInput
+    tenantContacts?: TenantContactUpdateManyWithoutTenantNestedInput
+  }
+
+  export type TenantUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    legalName?: StringFieldUpdateOperationsInput | string
+    tradeName?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationNo?: NullableStringFieldUpdateOperationsInput | string | null
+    taxId?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    industryId?: IntFieldUpdateOperationsInput | number
+    tenantType?: EnumTenantTypeFieldUpdateOperationsInput | $Enums.TenantType
+    status?: EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenantContacts?: TenantContactUncheckedUpdateManyWithoutTenantNestedInput
+  }
+
+  export type TenantCreateManyInput = {
+    id?: number
+    legalName: string
+    tradeName?: string | null
+    registrationNo?: string | null
+    taxId?: string | null
+    phone: string
+    email?: string | null
+    address?: string | null
+    industryId: number
+    tenantType: $Enums.TenantType
+    status?: $Enums.TenantStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TenantUpdateManyMutationInput = {
+    legalName?: StringFieldUpdateOperationsInput | string
+    tradeName?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationNo?: NullableStringFieldUpdateOperationsInput | string | null
+    taxId?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    tenantType?: EnumTenantTypeFieldUpdateOperationsInput | $Enums.TenantType
+    status?: EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TenantUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    legalName?: StringFieldUpdateOperationsInput | string
+    tradeName?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationNo?: NullableStringFieldUpdateOperationsInput | string | null
+    taxId?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    industryId?: IntFieldUpdateOperationsInput | number
+    tenantType?: EnumTenantTypeFieldUpdateOperationsInput | $Enums.TenantType
+    status?: EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TenantContactCreateInput = {
+    name: string
+    role?: $Enums.TenantRole
+    phone: string
+    email?: string | null
+    isPrimary?: boolean
+    tenant: TenantCreateNestedOneWithoutTenantContactsInput
+  }
+
+  export type TenantContactUncheckedCreateInput = {
+    id?: number
+    tenantId: number
+    name: string
+    role?: $Enums.TenantRole
+    phone: string
+    email?: string | null
+    isPrimary?: boolean
+  }
+
+  export type TenantContactUpdateInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    role?: EnumTenantRoleFieldUpdateOperationsInput | $Enums.TenantRole
+    phone?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    tenant?: TenantUpdateOneRequiredWithoutTenantContactsNestedInput
+  }
+
+  export type TenantContactUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    tenantId?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    role?: EnumTenantRoleFieldUpdateOperationsInput | $Enums.TenantRole
+    phone?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type TenantContactCreateManyInput = {
+    id?: number
+    tenantId: number
+    name: string
+    role?: $Enums.TenantRole
+    phone: string
+    email?: string | null
+    isPrimary?: boolean
+  }
+
+  export type TenantContactUpdateManyMutationInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    role?: EnumTenantRoleFieldUpdateOperationsInput | $Enums.TenantRole
+    phone?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type TenantContactUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    tenantId?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    role?: EnumTenantRoleFieldUpdateOperationsInput | $Enums.TenantRole
+    phone?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type FloorCreateInput = {
+    name: string
+    level: number
+    totalSpace: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    spaces?: SpaceCreateNestedManyWithoutFloorInput
+  }
+
+  export type FloorUncheckedCreateInput = {
+    id?: number
+    name: string
+    level: number
+    totalSpace: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    spaces?: SpaceUncheckedCreateNestedManyWithoutFloorInput
+  }
+
+  export type FloorUpdateInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    level?: IntFieldUpdateOperationsInput | number
+    totalSpace?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    spaces?: SpaceUpdateManyWithoutFloorNestedInput
+  }
+
+  export type FloorUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    level?: IntFieldUpdateOperationsInput | number
+    totalSpace?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    spaces?: SpaceUncheckedUpdateManyWithoutFloorNestedInput
+  }
+
+  export type FloorCreateManyInput = {
+    id?: number
+    name: string
+    level: number
+    totalSpace: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type FloorUpdateManyMutationInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    level?: IntFieldUpdateOperationsInput | number
+    totalSpace?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FloorUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    level?: IntFieldUpdateOperationsInput | number
+    totalSpace?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SpaceCreateInput = {
+    spaceNumber: string
+    areaSqm?: Decimal | DecimalJsLike | number | string | null
+    baseRent?: Decimal | DecimalJsLike | number | string | null
+    status?: $Enums.SpaceStatus
+    floor: FloorCreateNestedOneWithoutSpacesInput
+  }
+
+  export type SpaceUncheckedCreateInput = {
+    id?: number
+    floorId: number
+    spaceNumber: string
+    areaSqm?: Decimal | DecimalJsLike | number | string | null
+    baseRent?: Decimal | DecimalJsLike | number | string | null
+    status?: $Enums.SpaceStatus
+  }
+
+  export type SpaceUpdateInput = {
+    spaceNumber?: StringFieldUpdateOperationsInput | string
+    areaSqm?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    baseRent?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    status?: EnumSpaceStatusFieldUpdateOperationsInput | $Enums.SpaceStatus
+    floor?: FloorUpdateOneRequiredWithoutSpacesNestedInput
+  }
+
+  export type SpaceUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    floorId?: IntFieldUpdateOperationsInput | number
+    spaceNumber?: StringFieldUpdateOperationsInput | string
+    areaSqm?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    baseRent?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    status?: EnumSpaceStatusFieldUpdateOperationsInput | $Enums.SpaceStatus
+  }
+
+  export type SpaceCreateManyInput = {
+    id?: number
+    floorId: number
+    spaceNumber: string
+    areaSqm?: Decimal | DecimalJsLike | number | string | null
+    baseRent?: Decimal | DecimalJsLike | number | string | null
+    status?: $Enums.SpaceStatus
+  }
+
+  export type SpaceUpdateManyMutationInput = {
+    spaceNumber?: StringFieldUpdateOperationsInput | string
+    areaSqm?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    baseRent?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    status?: EnumSpaceStatusFieldUpdateOperationsInput | $Enums.SpaceStatus
+  }
+
+  export type SpaceUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    floorId?: IntFieldUpdateOperationsInput | number
+    spaceNumber?: StringFieldUpdateOperationsInput | string
+    areaSqm?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    baseRent?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    status?: EnumSpaceStatusFieldUpdateOperationsInput | $Enums.SpaceStatus
   }
 
   export type IntFilter<$PrismaModel = never> = {
@@ -10765,6 +17863,355 @@ export namespace Prisma {
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
+  export type TenantListRelationFilter = {
+    every?: TenantWhereInput
+    some?: TenantWhereInput
+    none?: TenantWhereInput
+  }
+
+  export type TenantOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type IndustryCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type IndustryAvgOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type IndustryMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type IndustryMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type IndustrySumOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type EnumTenantTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.TenantType | EnumTenantTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.TenantType[] | ListEnumTenantTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TenantType[] | ListEnumTenantTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumTenantTypeFilter<$PrismaModel> | $Enums.TenantType
+  }
+
+  export type EnumTenantStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.TenantStatus | EnumTenantStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.TenantStatus[] | ListEnumTenantStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TenantStatus[] | ListEnumTenantStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumTenantStatusFilter<$PrismaModel> | $Enums.TenantStatus
+  }
+
+  export type IndustryScalarRelationFilter = {
+    is?: IndustryWhereInput
+    isNot?: IndustryWhereInput
+  }
+
+  export type TenantContactListRelationFilter = {
+    every?: TenantContactWhereInput
+    some?: TenantContactWhereInput
+    none?: TenantContactWhereInput
+  }
+
+  export type TenantContactOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type TenantCountOrderByAggregateInput = {
+    id?: SortOrder
+    legalName?: SortOrder
+    tradeName?: SortOrder
+    registrationNo?: SortOrder
+    taxId?: SortOrder
+    phone?: SortOrder
+    email?: SortOrder
+    address?: SortOrder
+    industryId?: SortOrder
+    tenantType?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TenantAvgOrderByAggregateInput = {
+    id?: SortOrder
+    industryId?: SortOrder
+  }
+
+  export type TenantMaxOrderByAggregateInput = {
+    id?: SortOrder
+    legalName?: SortOrder
+    tradeName?: SortOrder
+    registrationNo?: SortOrder
+    taxId?: SortOrder
+    phone?: SortOrder
+    email?: SortOrder
+    address?: SortOrder
+    industryId?: SortOrder
+    tenantType?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TenantMinOrderByAggregateInput = {
+    id?: SortOrder
+    legalName?: SortOrder
+    tradeName?: SortOrder
+    registrationNo?: SortOrder
+    taxId?: SortOrder
+    phone?: SortOrder
+    email?: SortOrder
+    address?: SortOrder
+    industryId?: SortOrder
+    tenantType?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TenantSumOrderByAggregateInput = {
+    id?: SortOrder
+    industryId?: SortOrder
+  }
+
+  export type EnumTenantTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TenantType | EnumTenantTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.TenantType[] | ListEnumTenantTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TenantType[] | ListEnumTenantTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumTenantTypeWithAggregatesFilter<$PrismaModel> | $Enums.TenantType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTenantTypeFilter<$PrismaModel>
+    _max?: NestedEnumTenantTypeFilter<$PrismaModel>
+  }
+
+  export type EnumTenantStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TenantStatus | EnumTenantStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.TenantStatus[] | ListEnumTenantStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TenantStatus[] | ListEnumTenantStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumTenantStatusWithAggregatesFilter<$PrismaModel> | $Enums.TenantStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTenantStatusFilter<$PrismaModel>
+    _max?: NestedEnumTenantStatusFilter<$PrismaModel>
+  }
+
+  export type EnumTenantRoleFilter<$PrismaModel = never> = {
+    equals?: $Enums.TenantRole | EnumTenantRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.TenantRole[] | ListEnumTenantRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TenantRole[] | ListEnumTenantRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumTenantRoleFilter<$PrismaModel> | $Enums.TenantRole
+  }
+
+  export type TenantScalarRelationFilter = {
+    is?: TenantWhereInput
+    isNot?: TenantWhereInput
+  }
+
+  export type TenantContactCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    role?: SortOrder
+    phone?: SortOrder
+    email?: SortOrder
+    isPrimary?: SortOrder
+  }
+
+  export type TenantContactAvgOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+  }
+
+  export type TenantContactMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    role?: SortOrder
+    phone?: SortOrder
+    email?: SortOrder
+    isPrimary?: SortOrder
+  }
+
+  export type TenantContactMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    role?: SortOrder
+    phone?: SortOrder
+    email?: SortOrder
+    isPrimary?: SortOrder
+  }
+
+  export type TenantContactSumOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+  }
+
+  export type EnumTenantRoleWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TenantRole | EnumTenantRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.TenantRole[] | ListEnumTenantRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TenantRole[] | ListEnumTenantRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumTenantRoleWithAggregatesFilter<$PrismaModel> | $Enums.TenantRole
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTenantRoleFilter<$PrismaModel>
+    _max?: NestedEnumTenantRoleFilter<$PrismaModel>
+  }
+
+  export type SpaceListRelationFilter = {
+    every?: SpaceWhereInput
+    some?: SpaceWhereInput
+    none?: SpaceWhereInput
+  }
+
+  export type SpaceOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type FloorCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    level?: SortOrder
+    totalSpace?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type FloorAvgOrderByAggregateInput = {
+    id?: SortOrder
+    level?: SortOrder
+    totalSpace?: SortOrder
+  }
+
+  export type FloorMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    level?: SortOrder
+    totalSpace?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type FloorMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    level?: SortOrder
+    totalSpace?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type FloorSumOrderByAggregateInput = {
+    id?: SortOrder
+    level?: SortOrder
+    totalSpace?: SortOrder
+  }
+
+  export type DecimalNullableFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+  }
+
+  export type EnumSpaceStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.SpaceStatus | EnumSpaceStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.SpaceStatus[] | ListEnumSpaceStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SpaceStatus[] | ListEnumSpaceStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumSpaceStatusFilter<$PrismaModel> | $Enums.SpaceStatus
+  }
+
+  export type FloorScalarRelationFilter = {
+    is?: FloorWhereInput
+    isNot?: FloorWhereInput
+  }
+
+  export type SpaceFloorIdSpaceNumberCompoundUniqueInput = {
+    floorId: number
+    spaceNumber: string
+  }
+
+  export type SpaceCountOrderByAggregateInput = {
+    id?: SortOrder
+    floorId?: SortOrder
+    spaceNumber?: SortOrder
+    areaSqm?: SortOrder
+    baseRent?: SortOrder
+    status?: SortOrder
+  }
+
+  export type SpaceAvgOrderByAggregateInput = {
+    id?: SortOrder
+    floorId?: SortOrder
+    areaSqm?: SortOrder
+    baseRent?: SortOrder
+  }
+
+  export type SpaceMaxOrderByAggregateInput = {
+    id?: SortOrder
+    floorId?: SortOrder
+    spaceNumber?: SortOrder
+    areaSqm?: SortOrder
+    baseRent?: SortOrder
+    status?: SortOrder
+  }
+
+  export type SpaceMinOrderByAggregateInput = {
+    id?: SortOrder
+    floorId?: SortOrder
+    spaceNumber?: SortOrder
+    areaSqm?: SortOrder
+    baseRent?: SortOrder
+    status?: SortOrder
+  }
+
+  export type SpaceSumOrderByAggregateInput = {
+    id?: SortOrder
+    floorId?: SortOrder
+    areaSqm?: SortOrder
+    baseRent?: SortOrder
+  }
+
+  export type DecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedDecimalNullableFilter<$PrismaModel>
+    _sum?: NestedDecimalNullableFilter<$PrismaModel>
+    _min?: NestedDecimalNullableFilter<$PrismaModel>
+    _max?: NestedDecimalNullableFilter<$PrismaModel>
+  }
+
+  export type EnumSpaceStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SpaceStatus | EnumSpaceStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.SpaceStatus[] | ListEnumSpaceStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SpaceStatus[] | ListEnumSpaceStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumSpaceStatusWithAggregatesFilter<$PrismaModel> | $Enums.SpaceStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSpaceStatusFilter<$PrismaModel>
+    _max?: NestedEnumSpaceStatusFilter<$PrismaModel>
+  }
+
   export type TokenCreateNestedManyWithoutUserInput = {
     create?: XOR<TokenCreateWithoutUserInput, TokenUncheckedCreateWithoutUserInput> | TokenCreateWithoutUserInput[] | TokenUncheckedCreateWithoutUserInput[]
     connectOrCreate?: TokenCreateOrConnectWithoutUserInput | TokenCreateOrConnectWithoutUserInput[]
@@ -11141,6 +18588,198 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutPasswordResetsInput, UserUpdateWithoutPasswordResetsInput>, UserUncheckedUpdateWithoutPasswordResetsInput>
   }
 
+  export type TenantCreateNestedManyWithoutIndustryInput = {
+    create?: XOR<TenantCreateWithoutIndustryInput, TenantUncheckedCreateWithoutIndustryInput> | TenantCreateWithoutIndustryInput[] | TenantUncheckedCreateWithoutIndustryInput[]
+    connectOrCreate?: TenantCreateOrConnectWithoutIndustryInput | TenantCreateOrConnectWithoutIndustryInput[]
+    createMany?: TenantCreateManyIndustryInputEnvelope
+    connect?: TenantWhereUniqueInput | TenantWhereUniqueInput[]
+  }
+
+  export type TenantUncheckedCreateNestedManyWithoutIndustryInput = {
+    create?: XOR<TenantCreateWithoutIndustryInput, TenantUncheckedCreateWithoutIndustryInput> | TenantCreateWithoutIndustryInput[] | TenantUncheckedCreateWithoutIndustryInput[]
+    connectOrCreate?: TenantCreateOrConnectWithoutIndustryInput | TenantCreateOrConnectWithoutIndustryInput[]
+    createMany?: TenantCreateManyIndustryInputEnvelope
+    connect?: TenantWhereUniqueInput | TenantWhereUniqueInput[]
+  }
+
+  export type TenantUpdateManyWithoutIndustryNestedInput = {
+    create?: XOR<TenantCreateWithoutIndustryInput, TenantUncheckedCreateWithoutIndustryInput> | TenantCreateWithoutIndustryInput[] | TenantUncheckedCreateWithoutIndustryInput[]
+    connectOrCreate?: TenantCreateOrConnectWithoutIndustryInput | TenantCreateOrConnectWithoutIndustryInput[]
+    upsert?: TenantUpsertWithWhereUniqueWithoutIndustryInput | TenantUpsertWithWhereUniqueWithoutIndustryInput[]
+    createMany?: TenantCreateManyIndustryInputEnvelope
+    set?: TenantWhereUniqueInput | TenantWhereUniqueInput[]
+    disconnect?: TenantWhereUniqueInput | TenantWhereUniqueInput[]
+    delete?: TenantWhereUniqueInput | TenantWhereUniqueInput[]
+    connect?: TenantWhereUniqueInput | TenantWhereUniqueInput[]
+    update?: TenantUpdateWithWhereUniqueWithoutIndustryInput | TenantUpdateWithWhereUniqueWithoutIndustryInput[]
+    updateMany?: TenantUpdateManyWithWhereWithoutIndustryInput | TenantUpdateManyWithWhereWithoutIndustryInput[]
+    deleteMany?: TenantScalarWhereInput | TenantScalarWhereInput[]
+  }
+
+  export type TenantUncheckedUpdateManyWithoutIndustryNestedInput = {
+    create?: XOR<TenantCreateWithoutIndustryInput, TenantUncheckedCreateWithoutIndustryInput> | TenantCreateWithoutIndustryInput[] | TenantUncheckedCreateWithoutIndustryInput[]
+    connectOrCreate?: TenantCreateOrConnectWithoutIndustryInput | TenantCreateOrConnectWithoutIndustryInput[]
+    upsert?: TenantUpsertWithWhereUniqueWithoutIndustryInput | TenantUpsertWithWhereUniqueWithoutIndustryInput[]
+    createMany?: TenantCreateManyIndustryInputEnvelope
+    set?: TenantWhereUniqueInput | TenantWhereUniqueInput[]
+    disconnect?: TenantWhereUniqueInput | TenantWhereUniqueInput[]
+    delete?: TenantWhereUniqueInput | TenantWhereUniqueInput[]
+    connect?: TenantWhereUniqueInput | TenantWhereUniqueInput[]
+    update?: TenantUpdateWithWhereUniqueWithoutIndustryInput | TenantUpdateWithWhereUniqueWithoutIndustryInput[]
+    updateMany?: TenantUpdateManyWithWhereWithoutIndustryInput | TenantUpdateManyWithWhereWithoutIndustryInput[]
+    deleteMany?: TenantScalarWhereInput | TenantScalarWhereInput[]
+  }
+
+  export type IndustryCreateNestedOneWithoutTenantsInput = {
+    create?: XOR<IndustryCreateWithoutTenantsInput, IndustryUncheckedCreateWithoutTenantsInput>
+    connectOrCreate?: IndustryCreateOrConnectWithoutTenantsInput
+    connect?: IndustryWhereUniqueInput
+  }
+
+  export type TenantContactCreateNestedManyWithoutTenantInput = {
+    create?: XOR<TenantContactCreateWithoutTenantInput, TenantContactUncheckedCreateWithoutTenantInput> | TenantContactCreateWithoutTenantInput[] | TenantContactUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: TenantContactCreateOrConnectWithoutTenantInput | TenantContactCreateOrConnectWithoutTenantInput[]
+    createMany?: TenantContactCreateManyTenantInputEnvelope
+    connect?: TenantContactWhereUniqueInput | TenantContactWhereUniqueInput[]
+  }
+
+  export type TenantContactUncheckedCreateNestedManyWithoutTenantInput = {
+    create?: XOR<TenantContactCreateWithoutTenantInput, TenantContactUncheckedCreateWithoutTenantInput> | TenantContactCreateWithoutTenantInput[] | TenantContactUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: TenantContactCreateOrConnectWithoutTenantInput | TenantContactCreateOrConnectWithoutTenantInput[]
+    createMany?: TenantContactCreateManyTenantInputEnvelope
+    connect?: TenantContactWhereUniqueInput | TenantContactWhereUniqueInput[]
+  }
+
+  export type EnumTenantTypeFieldUpdateOperationsInput = {
+    set?: $Enums.TenantType
+  }
+
+  export type EnumTenantStatusFieldUpdateOperationsInput = {
+    set?: $Enums.TenantStatus
+  }
+
+  export type IndustryUpdateOneRequiredWithoutTenantsNestedInput = {
+    create?: XOR<IndustryCreateWithoutTenantsInput, IndustryUncheckedCreateWithoutTenantsInput>
+    connectOrCreate?: IndustryCreateOrConnectWithoutTenantsInput
+    upsert?: IndustryUpsertWithoutTenantsInput
+    connect?: IndustryWhereUniqueInput
+    update?: XOR<XOR<IndustryUpdateToOneWithWhereWithoutTenantsInput, IndustryUpdateWithoutTenantsInput>, IndustryUncheckedUpdateWithoutTenantsInput>
+  }
+
+  export type TenantContactUpdateManyWithoutTenantNestedInput = {
+    create?: XOR<TenantContactCreateWithoutTenantInput, TenantContactUncheckedCreateWithoutTenantInput> | TenantContactCreateWithoutTenantInput[] | TenantContactUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: TenantContactCreateOrConnectWithoutTenantInput | TenantContactCreateOrConnectWithoutTenantInput[]
+    upsert?: TenantContactUpsertWithWhereUniqueWithoutTenantInput | TenantContactUpsertWithWhereUniqueWithoutTenantInput[]
+    createMany?: TenantContactCreateManyTenantInputEnvelope
+    set?: TenantContactWhereUniqueInput | TenantContactWhereUniqueInput[]
+    disconnect?: TenantContactWhereUniqueInput | TenantContactWhereUniqueInput[]
+    delete?: TenantContactWhereUniqueInput | TenantContactWhereUniqueInput[]
+    connect?: TenantContactWhereUniqueInput | TenantContactWhereUniqueInput[]
+    update?: TenantContactUpdateWithWhereUniqueWithoutTenantInput | TenantContactUpdateWithWhereUniqueWithoutTenantInput[]
+    updateMany?: TenantContactUpdateManyWithWhereWithoutTenantInput | TenantContactUpdateManyWithWhereWithoutTenantInput[]
+    deleteMany?: TenantContactScalarWhereInput | TenantContactScalarWhereInput[]
+  }
+
+  export type TenantContactUncheckedUpdateManyWithoutTenantNestedInput = {
+    create?: XOR<TenantContactCreateWithoutTenantInput, TenantContactUncheckedCreateWithoutTenantInput> | TenantContactCreateWithoutTenantInput[] | TenantContactUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: TenantContactCreateOrConnectWithoutTenantInput | TenantContactCreateOrConnectWithoutTenantInput[]
+    upsert?: TenantContactUpsertWithWhereUniqueWithoutTenantInput | TenantContactUpsertWithWhereUniqueWithoutTenantInput[]
+    createMany?: TenantContactCreateManyTenantInputEnvelope
+    set?: TenantContactWhereUniqueInput | TenantContactWhereUniqueInput[]
+    disconnect?: TenantContactWhereUniqueInput | TenantContactWhereUniqueInput[]
+    delete?: TenantContactWhereUniqueInput | TenantContactWhereUniqueInput[]
+    connect?: TenantContactWhereUniqueInput | TenantContactWhereUniqueInput[]
+    update?: TenantContactUpdateWithWhereUniqueWithoutTenantInput | TenantContactUpdateWithWhereUniqueWithoutTenantInput[]
+    updateMany?: TenantContactUpdateManyWithWhereWithoutTenantInput | TenantContactUpdateManyWithWhereWithoutTenantInput[]
+    deleteMany?: TenantContactScalarWhereInput | TenantContactScalarWhereInput[]
+  }
+
+  export type TenantCreateNestedOneWithoutTenantContactsInput = {
+    create?: XOR<TenantCreateWithoutTenantContactsInput, TenantUncheckedCreateWithoutTenantContactsInput>
+    connectOrCreate?: TenantCreateOrConnectWithoutTenantContactsInput
+    connect?: TenantWhereUniqueInput
+  }
+
+  export type EnumTenantRoleFieldUpdateOperationsInput = {
+    set?: $Enums.TenantRole
+  }
+
+  export type TenantUpdateOneRequiredWithoutTenantContactsNestedInput = {
+    create?: XOR<TenantCreateWithoutTenantContactsInput, TenantUncheckedCreateWithoutTenantContactsInput>
+    connectOrCreate?: TenantCreateOrConnectWithoutTenantContactsInput
+    upsert?: TenantUpsertWithoutTenantContactsInput
+    connect?: TenantWhereUniqueInput
+    update?: XOR<XOR<TenantUpdateToOneWithWhereWithoutTenantContactsInput, TenantUpdateWithoutTenantContactsInput>, TenantUncheckedUpdateWithoutTenantContactsInput>
+  }
+
+  export type SpaceCreateNestedManyWithoutFloorInput = {
+    create?: XOR<SpaceCreateWithoutFloorInput, SpaceUncheckedCreateWithoutFloorInput> | SpaceCreateWithoutFloorInput[] | SpaceUncheckedCreateWithoutFloorInput[]
+    connectOrCreate?: SpaceCreateOrConnectWithoutFloorInput | SpaceCreateOrConnectWithoutFloorInput[]
+    createMany?: SpaceCreateManyFloorInputEnvelope
+    connect?: SpaceWhereUniqueInput | SpaceWhereUniqueInput[]
+  }
+
+  export type SpaceUncheckedCreateNestedManyWithoutFloorInput = {
+    create?: XOR<SpaceCreateWithoutFloorInput, SpaceUncheckedCreateWithoutFloorInput> | SpaceCreateWithoutFloorInput[] | SpaceUncheckedCreateWithoutFloorInput[]
+    connectOrCreate?: SpaceCreateOrConnectWithoutFloorInput | SpaceCreateOrConnectWithoutFloorInput[]
+    createMany?: SpaceCreateManyFloorInputEnvelope
+    connect?: SpaceWhereUniqueInput | SpaceWhereUniqueInput[]
+  }
+
+  export type SpaceUpdateManyWithoutFloorNestedInput = {
+    create?: XOR<SpaceCreateWithoutFloorInput, SpaceUncheckedCreateWithoutFloorInput> | SpaceCreateWithoutFloorInput[] | SpaceUncheckedCreateWithoutFloorInput[]
+    connectOrCreate?: SpaceCreateOrConnectWithoutFloorInput | SpaceCreateOrConnectWithoutFloorInput[]
+    upsert?: SpaceUpsertWithWhereUniqueWithoutFloorInput | SpaceUpsertWithWhereUniqueWithoutFloorInput[]
+    createMany?: SpaceCreateManyFloorInputEnvelope
+    set?: SpaceWhereUniqueInput | SpaceWhereUniqueInput[]
+    disconnect?: SpaceWhereUniqueInput | SpaceWhereUniqueInput[]
+    delete?: SpaceWhereUniqueInput | SpaceWhereUniqueInput[]
+    connect?: SpaceWhereUniqueInput | SpaceWhereUniqueInput[]
+    update?: SpaceUpdateWithWhereUniqueWithoutFloorInput | SpaceUpdateWithWhereUniqueWithoutFloorInput[]
+    updateMany?: SpaceUpdateManyWithWhereWithoutFloorInput | SpaceUpdateManyWithWhereWithoutFloorInput[]
+    deleteMany?: SpaceScalarWhereInput | SpaceScalarWhereInput[]
+  }
+
+  export type SpaceUncheckedUpdateManyWithoutFloorNestedInput = {
+    create?: XOR<SpaceCreateWithoutFloorInput, SpaceUncheckedCreateWithoutFloorInput> | SpaceCreateWithoutFloorInput[] | SpaceUncheckedCreateWithoutFloorInput[]
+    connectOrCreate?: SpaceCreateOrConnectWithoutFloorInput | SpaceCreateOrConnectWithoutFloorInput[]
+    upsert?: SpaceUpsertWithWhereUniqueWithoutFloorInput | SpaceUpsertWithWhereUniqueWithoutFloorInput[]
+    createMany?: SpaceCreateManyFloorInputEnvelope
+    set?: SpaceWhereUniqueInput | SpaceWhereUniqueInput[]
+    disconnect?: SpaceWhereUniqueInput | SpaceWhereUniqueInput[]
+    delete?: SpaceWhereUniqueInput | SpaceWhereUniqueInput[]
+    connect?: SpaceWhereUniqueInput | SpaceWhereUniqueInput[]
+    update?: SpaceUpdateWithWhereUniqueWithoutFloorInput | SpaceUpdateWithWhereUniqueWithoutFloorInput[]
+    updateMany?: SpaceUpdateManyWithWhereWithoutFloorInput | SpaceUpdateManyWithWhereWithoutFloorInput[]
+    deleteMany?: SpaceScalarWhereInput | SpaceScalarWhereInput[]
+  }
+
+  export type FloorCreateNestedOneWithoutSpacesInput = {
+    create?: XOR<FloorCreateWithoutSpacesInput, FloorUncheckedCreateWithoutSpacesInput>
+    connectOrCreate?: FloorCreateOrConnectWithoutSpacesInput
+    connect?: FloorWhereUniqueInput
+  }
+
+  export type NullableDecimalFieldUpdateOperationsInput = {
+    set?: Decimal | DecimalJsLike | number | string | null
+    increment?: Decimal | DecimalJsLike | number | string
+    decrement?: Decimal | DecimalJsLike | number | string
+    multiply?: Decimal | DecimalJsLike | number | string
+    divide?: Decimal | DecimalJsLike | number | string
+  }
+
+  export type EnumSpaceStatusFieldUpdateOperationsInput = {
+    set?: $Enums.SpaceStatus
+  }
+
+  export type FloorUpdateOneRequiredWithoutSpacesNestedInput = {
+    create?: XOR<FloorCreateWithoutSpacesInput, FloorUncheckedCreateWithoutSpacesInput>
+    connectOrCreate?: FloorCreateOrConnectWithoutSpacesInput
+    upsert?: FloorUpsertWithoutSpacesInput
+    connect?: FloorWhereUniqueInput
+    update?: XOR<XOR<FloorUpdateToOneWithWhereWithoutSpacesInput, FloorUpdateWithoutSpacesInput>, FloorUncheckedUpdateWithoutSpacesInput>
+  }
+
   export type NestedIntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -11357,6 +18996,101 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type NestedEnumTenantTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.TenantType | EnumTenantTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.TenantType[] | ListEnumTenantTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TenantType[] | ListEnumTenantTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumTenantTypeFilter<$PrismaModel> | $Enums.TenantType
+  }
+
+  export type NestedEnumTenantStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.TenantStatus | EnumTenantStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.TenantStatus[] | ListEnumTenantStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TenantStatus[] | ListEnumTenantStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumTenantStatusFilter<$PrismaModel> | $Enums.TenantStatus
+  }
+
+  export type NestedEnumTenantTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TenantType | EnumTenantTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.TenantType[] | ListEnumTenantTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TenantType[] | ListEnumTenantTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumTenantTypeWithAggregatesFilter<$PrismaModel> | $Enums.TenantType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTenantTypeFilter<$PrismaModel>
+    _max?: NestedEnumTenantTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumTenantStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TenantStatus | EnumTenantStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.TenantStatus[] | ListEnumTenantStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TenantStatus[] | ListEnumTenantStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumTenantStatusWithAggregatesFilter<$PrismaModel> | $Enums.TenantStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTenantStatusFilter<$PrismaModel>
+    _max?: NestedEnumTenantStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumTenantRoleFilter<$PrismaModel = never> = {
+    equals?: $Enums.TenantRole | EnumTenantRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.TenantRole[] | ListEnumTenantRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TenantRole[] | ListEnumTenantRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumTenantRoleFilter<$PrismaModel> | $Enums.TenantRole
+  }
+
+  export type NestedEnumTenantRoleWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TenantRole | EnumTenantRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.TenantRole[] | ListEnumTenantRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TenantRole[] | ListEnumTenantRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumTenantRoleWithAggregatesFilter<$PrismaModel> | $Enums.TenantRole
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTenantRoleFilter<$PrismaModel>
+    _max?: NestedEnumTenantRoleFilter<$PrismaModel>
+  }
+
+  export type NestedDecimalNullableFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+  }
+
+  export type NestedEnumSpaceStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.SpaceStatus | EnumSpaceStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.SpaceStatus[] | ListEnumSpaceStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SpaceStatus[] | ListEnumSpaceStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumSpaceStatusFilter<$PrismaModel> | $Enums.SpaceStatus
+  }
+
+  export type NestedDecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedDecimalNullableFilter<$PrismaModel>
+    _sum?: NestedDecimalNullableFilter<$PrismaModel>
+    _min?: NestedDecimalNullableFilter<$PrismaModel>
+    _max?: NestedDecimalNullableFilter<$PrismaModel>
+  }
+
+  export type NestedEnumSpaceStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SpaceStatus | EnumSpaceStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.SpaceStatus[] | ListEnumSpaceStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SpaceStatus[] | ListEnumSpaceStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumSpaceStatusWithAggregatesFilter<$PrismaModel> | $Enums.SpaceStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSpaceStatusFilter<$PrismaModel>
+    _max?: NestedEnumSpaceStatusFilter<$PrismaModel>
   }
 
   export type TokenCreateWithoutUserInput = {
@@ -11913,6 +19647,357 @@ export namespace Prisma {
     roleUsers?: RoleUserUncheckedUpdateManyWithoutUserNestedInput
   }
 
+  export type TenantCreateWithoutIndustryInput = {
+    legalName: string
+    tradeName?: string | null
+    registrationNo?: string | null
+    taxId?: string | null
+    phone: string
+    email?: string | null
+    address?: string | null
+    tenantType: $Enums.TenantType
+    status?: $Enums.TenantStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tenantContacts?: TenantContactCreateNestedManyWithoutTenantInput
+  }
+
+  export type TenantUncheckedCreateWithoutIndustryInput = {
+    id?: number
+    legalName: string
+    tradeName?: string | null
+    registrationNo?: string | null
+    taxId?: string | null
+    phone: string
+    email?: string | null
+    address?: string | null
+    tenantType: $Enums.TenantType
+    status?: $Enums.TenantStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tenantContacts?: TenantContactUncheckedCreateNestedManyWithoutTenantInput
+  }
+
+  export type TenantCreateOrConnectWithoutIndustryInput = {
+    where: TenantWhereUniqueInput
+    create: XOR<TenantCreateWithoutIndustryInput, TenantUncheckedCreateWithoutIndustryInput>
+  }
+
+  export type TenantCreateManyIndustryInputEnvelope = {
+    data: TenantCreateManyIndustryInput | TenantCreateManyIndustryInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type TenantUpsertWithWhereUniqueWithoutIndustryInput = {
+    where: TenantWhereUniqueInput
+    update: XOR<TenantUpdateWithoutIndustryInput, TenantUncheckedUpdateWithoutIndustryInput>
+    create: XOR<TenantCreateWithoutIndustryInput, TenantUncheckedCreateWithoutIndustryInput>
+  }
+
+  export type TenantUpdateWithWhereUniqueWithoutIndustryInput = {
+    where: TenantWhereUniqueInput
+    data: XOR<TenantUpdateWithoutIndustryInput, TenantUncheckedUpdateWithoutIndustryInput>
+  }
+
+  export type TenantUpdateManyWithWhereWithoutIndustryInput = {
+    where: TenantScalarWhereInput
+    data: XOR<TenantUpdateManyMutationInput, TenantUncheckedUpdateManyWithoutIndustryInput>
+  }
+
+  export type TenantScalarWhereInput = {
+    AND?: TenantScalarWhereInput | TenantScalarWhereInput[]
+    OR?: TenantScalarWhereInput[]
+    NOT?: TenantScalarWhereInput | TenantScalarWhereInput[]
+    id?: IntFilter<"Tenant"> | number
+    legalName?: StringFilter<"Tenant"> | string
+    tradeName?: StringNullableFilter<"Tenant"> | string | null
+    registrationNo?: StringNullableFilter<"Tenant"> | string | null
+    taxId?: StringNullableFilter<"Tenant"> | string | null
+    phone?: StringFilter<"Tenant"> | string
+    email?: StringNullableFilter<"Tenant"> | string | null
+    address?: StringNullableFilter<"Tenant"> | string | null
+    industryId?: IntFilter<"Tenant"> | number
+    tenantType?: EnumTenantTypeFilter<"Tenant"> | $Enums.TenantType
+    status?: EnumTenantStatusFilter<"Tenant"> | $Enums.TenantStatus
+    createdAt?: DateTimeFilter<"Tenant"> | Date | string
+    updatedAt?: DateTimeFilter<"Tenant"> | Date | string
+  }
+
+  export type IndustryCreateWithoutTenantsInput = {
+    name: string
+    createdAt?: Date | string
+  }
+
+  export type IndustryUncheckedCreateWithoutTenantsInput = {
+    id?: number
+    name: string
+    createdAt?: Date | string
+  }
+
+  export type IndustryCreateOrConnectWithoutTenantsInput = {
+    where: IndustryWhereUniqueInput
+    create: XOR<IndustryCreateWithoutTenantsInput, IndustryUncheckedCreateWithoutTenantsInput>
+  }
+
+  export type TenantContactCreateWithoutTenantInput = {
+    name: string
+    role?: $Enums.TenantRole
+    phone: string
+    email?: string | null
+    isPrimary?: boolean
+  }
+
+  export type TenantContactUncheckedCreateWithoutTenantInput = {
+    id?: number
+    name: string
+    role?: $Enums.TenantRole
+    phone: string
+    email?: string | null
+    isPrimary?: boolean
+  }
+
+  export type TenantContactCreateOrConnectWithoutTenantInput = {
+    where: TenantContactWhereUniqueInput
+    create: XOR<TenantContactCreateWithoutTenantInput, TenantContactUncheckedCreateWithoutTenantInput>
+  }
+
+  export type TenantContactCreateManyTenantInputEnvelope = {
+    data: TenantContactCreateManyTenantInput | TenantContactCreateManyTenantInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type IndustryUpsertWithoutTenantsInput = {
+    update: XOR<IndustryUpdateWithoutTenantsInput, IndustryUncheckedUpdateWithoutTenantsInput>
+    create: XOR<IndustryCreateWithoutTenantsInput, IndustryUncheckedCreateWithoutTenantsInput>
+    where?: IndustryWhereInput
+  }
+
+  export type IndustryUpdateToOneWithWhereWithoutTenantsInput = {
+    where?: IndustryWhereInput
+    data: XOR<IndustryUpdateWithoutTenantsInput, IndustryUncheckedUpdateWithoutTenantsInput>
+  }
+
+  export type IndustryUpdateWithoutTenantsInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type IndustryUncheckedUpdateWithoutTenantsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TenantContactUpsertWithWhereUniqueWithoutTenantInput = {
+    where: TenantContactWhereUniqueInput
+    update: XOR<TenantContactUpdateWithoutTenantInput, TenantContactUncheckedUpdateWithoutTenantInput>
+    create: XOR<TenantContactCreateWithoutTenantInput, TenantContactUncheckedCreateWithoutTenantInput>
+  }
+
+  export type TenantContactUpdateWithWhereUniqueWithoutTenantInput = {
+    where: TenantContactWhereUniqueInput
+    data: XOR<TenantContactUpdateWithoutTenantInput, TenantContactUncheckedUpdateWithoutTenantInput>
+  }
+
+  export type TenantContactUpdateManyWithWhereWithoutTenantInput = {
+    where: TenantContactScalarWhereInput
+    data: XOR<TenantContactUpdateManyMutationInput, TenantContactUncheckedUpdateManyWithoutTenantInput>
+  }
+
+  export type TenantContactScalarWhereInput = {
+    AND?: TenantContactScalarWhereInput | TenantContactScalarWhereInput[]
+    OR?: TenantContactScalarWhereInput[]
+    NOT?: TenantContactScalarWhereInput | TenantContactScalarWhereInput[]
+    id?: IntFilter<"TenantContact"> | number
+    tenantId?: IntFilter<"TenantContact"> | number
+    name?: StringFilter<"TenantContact"> | string
+    role?: EnumTenantRoleFilter<"TenantContact"> | $Enums.TenantRole
+    phone?: StringFilter<"TenantContact"> | string
+    email?: StringNullableFilter<"TenantContact"> | string | null
+    isPrimary?: BoolFilter<"TenantContact"> | boolean
+  }
+
+  export type TenantCreateWithoutTenantContactsInput = {
+    legalName: string
+    tradeName?: string | null
+    registrationNo?: string | null
+    taxId?: string | null
+    phone: string
+    email?: string | null
+    address?: string | null
+    tenantType: $Enums.TenantType
+    status?: $Enums.TenantStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    industry: IndustryCreateNestedOneWithoutTenantsInput
+  }
+
+  export type TenantUncheckedCreateWithoutTenantContactsInput = {
+    id?: number
+    legalName: string
+    tradeName?: string | null
+    registrationNo?: string | null
+    taxId?: string | null
+    phone: string
+    email?: string | null
+    address?: string | null
+    industryId: number
+    tenantType: $Enums.TenantType
+    status?: $Enums.TenantStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TenantCreateOrConnectWithoutTenantContactsInput = {
+    where: TenantWhereUniqueInput
+    create: XOR<TenantCreateWithoutTenantContactsInput, TenantUncheckedCreateWithoutTenantContactsInput>
+  }
+
+  export type TenantUpsertWithoutTenantContactsInput = {
+    update: XOR<TenantUpdateWithoutTenantContactsInput, TenantUncheckedUpdateWithoutTenantContactsInput>
+    create: XOR<TenantCreateWithoutTenantContactsInput, TenantUncheckedCreateWithoutTenantContactsInput>
+    where?: TenantWhereInput
+  }
+
+  export type TenantUpdateToOneWithWhereWithoutTenantContactsInput = {
+    where?: TenantWhereInput
+    data: XOR<TenantUpdateWithoutTenantContactsInput, TenantUncheckedUpdateWithoutTenantContactsInput>
+  }
+
+  export type TenantUpdateWithoutTenantContactsInput = {
+    legalName?: StringFieldUpdateOperationsInput | string
+    tradeName?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationNo?: NullableStringFieldUpdateOperationsInput | string | null
+    taxId?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    tenantType?: EnumTenantTypeFieldUpdateOperationsInput | $Enums.TenantType
+    status?: EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    industry?: IndustryUpdateOneRequiredWithoutTenantsNestedInput
+  }
+
+  export type TenantUncheckedUpdateWithoutTenantContactsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    legalName?: StringFieldUpdateOperationsInput | string
+    tradeName?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationNo?: NullableStringFieldUpdateOperationsInput | string | null
+    taxId?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    industryId?: IntFieldUpdateOperationsInput | number
+    tenantType?: EnumTenantTypeFieldUpdateOperationsInput | $Enums.TenantType
+    status?: EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SpaceCreateWithoutFloorInput = {
+    spaceNumber: string
+    areaSqm?: Decimal | DecimalJsLike | number | string | null
+    baseRent?: Decimal | DecimalJsLike | number | string | null
+    status?: $Enums.SpaceStatus
+  }
+
+  export type SpaceUncheckedCreateWithoutFloorInput = {
+    id?: number
+    spaceNumber: string
+    areaSqm?: Decimal | DecimalJsLike | number | string | null
+    baseRent?: Decimal | DecimalJsLike | number | string | null
+    status?: $Enums.SpaceStatus
+  }
+
+  export type SpaceCreateOrConnectWithoutFloorInput = {
+    where: SpaceWhereUniqueInput
+    create: XOR<SpaceCreateWithoutFloorInput, SpaceUncheckedCreateWithoutFloorInput>
+  }
+
+  export type SpaceCreateManyFloorInputEnvelope = {
+    data: SpaceCreateManyFloorInput | SpaceCreateManyFloorInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SpaceUpsertWithWhereUniqueWithoutFloorInput = {
+    where: SpaceWhereUniqueInput
+    update: XOR<SpaceUpdateWithoutFloorInput, SpaceUncheckedUpdateWithoutFloorInput>
+    create: XOR<SpaceCreateWithoutFloorInput, SpaceUncheckedCreateWithoutFloorInput>
+  }
+
+  export type SpaceUpdateWithWhereUniqueWithoutFloorInput = {
+    where: SpaceWhereUniqueInput
+    data: XOR<SpaceUpdateWithoutFloorInput, SpaceUncheckedUpdateWithoutFloorInput>
+  }
+
+  export type SpaceUpdateManyWithWhereWithoutFloorInput = {
+    where: SpaceScalarWhereInput
+    data: XOR<SpaceUpdateManyMutationInput, SpaceUncheckedUpdateManyWithoutFloorInput>
+  }
+
+  export type SpaceScalarWhereInput = {
+    AND?: SpaceScalarWhereInput | SpaceScalarWhereInput[]
+    OR?: SpaceScalarWhereInput[]
+    NOT?: SpaceScalarWhereInput | SpaceScalarWhereInput[]
+    id?: IntFilter<"Space"> | number
+    floorId?: IntFilter<"Space"> | number
+    spaceNumber?: StringFilter<"Space"> | string
+    areaSqm?: DecimalNullableFilter<"Space"> | Decimal | DecimalJsLike | number | string | null
+    baseRent?: DecimalNullableFilter<"Space"> | Decimal | DecimalJsLike | number | string | null
+    status?: EnumSpaceStatusFilter<"Space"> | $Enums.SpaceStatus
+  }
+
+  export type FloorCreateWithoutSpacesInput = {
+    name: string
+    level: number
+    totalSpace: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type FloorUncheckedCreateWithoutSpacesInput = {
+    id?: number
+    name: string
+    level: number
+    totalSpace: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type FloorCreateOrConnectWithoutSpacesInput = {
+    where: FloorWhereUniqueInput
+    create: XOR<FloorCreateWithoutSpacesInput, FloorUncheckedCreateWithoutSpacesInput>
+  }
+
+  export type FloorUpsertWithoutSpacesInput = {
+    update: XOR<FloorUpdateWithoutSpacesInput, FloorUncheckedUpdateWithoutSpacesInput>
+    create: XOR<FloorCreateWithoutSpacesInput, FloorUncheckedCreateWithoutSpacesInput>
+    where?: FloorWhereInput
+  }
+
+  export type FloorUpdateToOneWithWhereWithoutSpacesInput = {
+    where?: FloorWhereInput
+    data: XOR<FloorUpdateWithoutSpacesInput, FloorUncheckedUpdateWithoutSpacesInput>
+  }
+
+  export type FloorUpdateWithoutSpacesInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    level?: IntFieldUpdateOperationsInput | number
+    totalSpace?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FloorUncheckedUpdateWithoutSpacesInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    level?: IntFieldUpdateOperationsInput | number
+    totalSpace?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type TokenCreateManyUserInput = {
     id?: number
     token: string
@@ -12057,6 +20142,133 @@ export namespace Prisma {
   export type RolePermissionUncheckedUpdateManyWithoutPermissionInput = {
     id?: IntFieldUpdateOperationsInput | number
     roleId?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type TenantCreateManyIndustryInput = {
+    id?: number
+    legalName: string
+    tradeName?: string | null
+    registrationNo?: string | null
+    taxId?: string | null
+    phone: string
+    email?: string | null
+    address?: string | null
+    tenantType: $Enums.TenantType
+    status?: $Enums.TenantStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TenantUpdateWithoutIndustryInput = {
+    legalName?: StringFieldUpdateOperationsInput | string
+    tradeName?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationNo?: NullableStringFieldUpdateOperationsInput | string | null
+    taxId?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    tenantType?: EnumTenantTypeFieldUpdateOperationsInput | $Enums.TenantType
+    status?: EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenantContacts?: TenantContactUpdateManyWithoutTenantNestedInput
+  }
+
+  export type TenantUncheckedUpdateWithoutIndustryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    legalName?: StringFieldUpdateOperationsInput | string
+    tradeName?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationNo?: NullableStringFieldUpdateOperationsInput | string | null
+    taxId?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    tenantType?: EnumTenantTypeFieldUpdateOperationsInput | $Enums.TenantType
+    status?: EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenantContacts?: TenantContactUncheckedUpdateManyWithoutTenantNestedInput
+  }
+
+  export type TenantUncheckedUpdateManyWithoutIndustryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    legalName?: StringFieldUpdateOperationsInput | string
+    tradeName?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationNo?: NullableStringFieldUpdateOperationsInput | string | null
+    taxId?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    tenantType?: EnumTenantTypeFieldUpdateOperationsInput | $Enums.TenantType
+    status?: EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TenantContactCreateManyTenantInput = {
+    id?: number
+    name: string
+    role?: $Enums.TenantRole
+    phone: string
+    email?: string | null
+    isPrimary?: boolean
+  }
+
+  export type TenantContactUpdateWithoutTenantInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    role?: EnumTenantRoleFieldUpdateOperationsInput | $Enums.TenantRole
+    phone?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type TenantContactUncheckedUpdateWithoutTenantInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    role?: EnumTenantRoleFieldUpdateOperationsInput | $Enums.TenantRole
+    phone?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type TenantContactUncheckedUpdateManyWithoutTenantInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    role?: EnumTenantRoleFieldUpdateOperationsInput | $Enums.TenantRole
+    phone?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type SpaceCreateManyFloorInput = {
+    id?: number
+    spaceNumber: string
+    areaSqm?: Decimal | DecimalJsLike | number | string | null
+    baseRent?: Decimal | DecimalJsLike | number | string | null
+    status?: $Enums.SpaceStatus
+  }
+
+  export type SpaceUpdateWithoutFloorInput = {
+    spaceNumber?: StringFieldUpdateOperationsInput | string
+    areaSqm?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    baseRent?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    status?: EnumSpaceStatusFieldUpdateOperationsInput | $Enums.SpaceStatus
+  }
+
+  export type SpaceUncheckedUpdateWithoutFloorInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    spaceNumber?: StringFieldUpdateOperationsInput | string
+    areaSqm?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    baseRent?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    status?: EnumSpaceStatusFieldUpdateOperationsInput | $Enums.SpaceStatus
+  }
+
+  export type SpaceUncheckedUpdateManyWithoutFloorInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    spaceNumber?: StringFieldUpdateOperationsInput | string
+    areaSqm?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    baseRent?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    status?: EnumSpaceStatusFieldUpdateOperationsInput | $Enums.SpaceStatus
   }
 
 

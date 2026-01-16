@@ -172,6 +172,56 @@ exports.Prisma.PasswordResetScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.IndustryScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.TenantScalarFieldEnum = {
+  id: 'id',
+  legalName: 'legalName',
+  tradeName: 'tradeName',
+  registrationNo: 'registrationNo',
+  taxId: 'taxId',
+  phone: 'phone',
+  email: 'email',
+  address: 'address',
+  industryId: 'industryId',
+  tenantType: 'tenantType',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.TenantContactScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  name: 'name',
+  role: 'role',
+  phone: 'phone',
+  email: 'email',
+  isPrimary: 'isPrimary'
+};
+
+exports.Prisma.FloorScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  level: 'level',
+  totalSpace: 'totalSpace',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.SpaceScalarFieldEnum = {
+  id: 'id',
+  floorId: 'floorId',
+  spaceNumber: 'spaceNumber',
+  areaSqm: 'areaSqm',
+  baseRent: 'baseRent',
+  status: 'status'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -191,6 +241,38 @@ exports.TokenType = exports.$Enums.TokenType = {
   REFRESH_TOKEN: 'REFRESH_TOKEN'
 };
 
+exports.TenantType = exports.$Enums.TenantType = {
+  COMPANY: 'COMPANY',
+  INDIVIDUAL: 'INDIVIDUAL',
+  GOVERNMENT: 'GOVERNMENT',
+  NGO: 'NGO'
+};
+
+exports.TenantStatus = exports.$Enums.TenantStatus = {
+  PROSPECTIVE: 'PROSPECTIVE',
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE',
+  SUSPENDED: 'SUSPENDED',
+  BLACKLISTED: 'BLACKLISTED',
+  EVICTED: 'EVICTED',
+  BANKRUPT: 'BANKRUPT'
+};
+
+exports.TenantRole = exports.$Enums.TenantRole = {
+  OWNER: 'OWNER',
+  CEO: 'CEO',
+  MANAGER: 'MANAGER',
+  ACCOUNTANT: 'ACCOUNTANT',
+  LEGAL: 'LEGAL'
+};
+
+exports.SpaceStatus = exports.$Enums.SpaceStatus = {
+  AVAILABLE: 'AVAILABLE',
+  OCCUPIED: 'OCCUPIED',
+  RESERVED: 'RESERVED',
+  MAINTENANCE: 'MAINTENANCE'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   Role: 'Role',
@@ -198,7 +280,12 @@ exports.Prisma.ModelName = {
   RoleUser: 'RoleUser',
   RolePermission: 'RolePermission',
   Token: 'Token',
-  PasswordReset: 'PasswordReset'
+  PasswordReset: 'PasswordReset',
+  Industry: 'Industry',
+  Tenant: 'Tenant',
+  TenantContact: 'TenantContact',
+  Floor: 'Floor',
+  Space: 'Space'
 };
 
 /**

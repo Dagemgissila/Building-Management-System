@@ -92,3 +92,113 @@ enum TokenType {
   ACCESS_TOKEN
   REFRESH_TOKEN
 }
+
+// enum TenantStatus {
+//   'prospective',     -- In discussions, not yet signed
+//   'active',          -- Currently renting
+//   'inactive',        -- No longer renting but record kept
+//   'suspended',       -- Temporarily suspended
+//   'blacklisted',     -- Banned from renting
+//   'evicted',         -- Evicted due to violations
+//   'bankrupt'         -- Business went bankrupt
+// }
+
+enum TenantStatus {
+  PROSPECTIVE
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+  BLACKLISTED
+  EVICTED
+  BANKRUPT
+}
+
+enum TenantRole {
+  OWNER
+  CEO
+  MANAGER
+  ACCOUNTANT
+  LEGAL
+}
+
+enum TenantType {
+  COMPANY
+  INDIVIDUAL
+  GOVERNMENT
+  NGO
+}
+
+model Industry {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  createdAt DateTime @default(now())
+  tenants   Tenant[]
+}
+
+model Tenant {
+  id Int @id @default(autoincrement())
+
+  legalName String // Commercial Bank of Ethiopia , Tesfaye Alemu
+  tradeName String? // CBE , Tesfaye Alemu FASHION
+
+  registrationNo String? // business license / national ID
+  taxId          String? // VAT / TIN
+
+  phone   String
+  email   String?
+  address String?
+
+  industryId Int
+  industry   Industry @relation(fields: [industryId], references: [id])
+
+  tenantType TenantType
+  status     TenantStatus @default(PROSPECTIVE)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  tenantContacts TenantContact[]
+}
+
+model TenantContact {
+  id Int @id @default(autoincrement())
+
+  tenantId Int
+  tenant   Tenant @relation(fields: [tenantId], references: [id])
+
+  name      String
+  role      TenantRole @default(MANAGER)
+  phone     String
+  email     String?
+  isPrimary Boolean    @default(false)
+}
+
+model Floor {
+  id         Int      @id @default(autoincrement())
+  name       String   @unique // e.g. "Ground Floor", "1st Floor"
+  level      Int // 0, 1, 2, -1 (basement)
+  totalSpace Int
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  spaces     Space[]
+}
+
+enum SpaceStatus {
+  AVAILABLE
+  OCCUPIED
+  RESERVED
+  MAINTENANCE
+}
+
+model Space {
+  id          Int      @id @default(autoincrement())
+  floor       Floor    @relation(fields: [floorId], references: [id])
+  floorId     Int
+  spaceNumber String   @unique
+  areaSqm     Decimal? @db.Decimal(10, 2)
+
+  baseRent Decimal?    @db.Decimal(12, 2)
+  status   SpaceStatus @default(AVAILABLE)
+
+  @@unique([floorId, spaceNumber])
+}
