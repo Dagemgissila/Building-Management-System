@@ -1,11 +1,11 @@
 import { Router } from "express";
 import { AuthRoutes } from "@/modules/auth/routes/auth.routes";
 import { roleRoutes } from "@/modules/RolePermission/routes/role.routes";
-import { FloorRoutes } from "@/modules/FloorSpace/routes/floor.routes";
-import { SpaceRoutes } from "@/modules/FloorSpace/routes/space.routes";
+import { spaceRoutes } from "@/modules/FloorSpace/routes/space.routes";
+import { floorRoutes } from "@/modules/FloorSpace/routes/floor.routes";
 const router = Router();
 router.use("/auth", AuthRoutes);
 router.use("/roles", roleRoutes);
-router.use("/floors", FloorRoutes);
-router.use("/spaces", SpaceRoutes);
+router.use("/floors", floorRoutes);
+router.use("/spaces", spaceRoutes);
 export const MainRoutes = router;

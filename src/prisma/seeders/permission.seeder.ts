@@ -6,6 +6,14 @@ export async function seedPermissions() {
         { name: "VIEW_DASHBOARD" },
         { name: "MANAGE_ROLES" },
         { name: "VIEW_ROLES" },
+        { name: "CREATE_FLOOR" },
+        { name: "VIEW_FLOOR" },
+        { name: "DELETE_FLOOR" },
+        { name: "UPDATE_FLOOR" },
+        { name: "CREATE_SPACE" },
+        { name: "VIEW_SPACE" },
+        { name: "DELETE_SPACE" },
+        { name: "UPDATE_SPACE" },
     ];
 
     for (const permission of permissions) {

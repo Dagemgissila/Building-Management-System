@@ -1,10 +1,9 @@
 import catchAsync from "@/utils/catchAsync";
 import { Request, Response } from "express";
-import { AuthRequest, ChangePasswordDto, forgetPasswordDto, LoginDto, refreshDto, resetPasswordDto } from "../dtos/auth.dto";
+import { AuthRequest, forgetPasswordDto, LoginDto, refreshDto, resetPasswordDto } from "../dtos/auth.dto";
 import { authService } from "../services/auth.service";
 import { tokenService } from "../services/token.service";
 import { prisma } from "@/config/database/db";
-import { userService } from "@/modules/user/services/user.service";
 
 
 const login = catchAsync(async (req: Request<{}, {}, LoginDto>, res: Response) => {

@@ -1,11 +1,20 @@
 import { Router } from "express";
-import { floorSpaceController } from "../controlles/floor.controller";
-import { authenticate } from "@/middlewares/auth.middleware";
-const router = Router();
-router.get("/", authenticate, floorSpaceController.getFloors);
-router.get("/:id/", authenticate, floorSpaceController.getFloor);
-router.post("/", authenticate, floorSpaceController.createFloor);
-router.delete("/:id", authenticate, floorSpaceController.deleteFloor);
-router.put("/:id", authenticate, floorSpaceController.updateFloor);
+import { authenticate, requirePermissions } from "@/middlewares/auth.middleware";
+import { validate } from "@/middlewares/validation.middleware";
+import {
+    floorSchema,
+    updateFloorSchema,
+} from "../dtos/floorSpace.dto";
+import { floorController } from "../controlles/floor.controller";
 
-export const FloorRoutes = router;
+const router = Router();
+
+router.use(authenticate);
+
+router.get("/", requirePermissions(["VIEW_FLOOR"]), floorController.getFloors);
+router.get("/:id", requirePermissions(["VIEW_FLOOR"]), floorController.getFloorById);
+router.post("/", requirePermissions(["CREATE_FLOOR"]), validate(floorSchema), floorController.createFloor);
+router.put("/:id", requirePermissions(["UPDATE_FLOOR"]), validate(updateFloorSchema), floorController.updateFloor);
+router.delete("/:id", requirePermissions(["DELETE_FLOOR"]), floorController.deleteFloor);
+
+export const floorRoutes = router;
