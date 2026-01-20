@@ -9,7 +9,7 @@ import { PASSWORD_RESET_OTP_EXPIRES_IN_MS } from "@/constants/auth.constants";
 import crypto from "crypto";
 import { Request } from "express";
 import { sendEmail } from "@/utils/mailer";
-import { TokenType } from "@/generated/prisma";
+import { TokenType } from "@prisma/client";
 const login = async ({ email, password }: LoginDto, req: Request<{}, {}, LoginDto>) => {
     const user = await userService.getUserByEmail(email);
     if (!user) {

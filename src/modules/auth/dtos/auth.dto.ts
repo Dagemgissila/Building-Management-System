@@ -1,5 +1,6 @@
 import { Request } from "express";
-import { TokenType } from "@/generated/prisma";
+import { TokenType } from "@prisma/client";
+
 import z from "zod";
 
 export const loginSchema = z.object({
