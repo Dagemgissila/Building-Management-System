@@ -1,7 +1,7 @@
 import { prisma } from "@/config/database/db";
 import logger from "@/config/logger/logger";
 
-export async function industrySeeder() {
+export async function mallSeeder() {
     const industries = [
         { name: "Bank" },
         { name: "Company" },
@@ -45,7 +45,7 @@ export async function industrySeeder() {
     const floors = [
         { name: "Ground Floor", level: 0, totalSpace: 5 },
         { name: "1st Floor", level: 1, totalSpace: 5 },
-        { name: "2nd Floor", level: 2, totalSpace: 5 },
+        { name: "2nd Floor", level: 2, totalSpace: 12 },
     ];
     const floorRecords = [];
     for (const floor of floors) {

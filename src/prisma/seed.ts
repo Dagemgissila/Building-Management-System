@@ -1,5 +1,5 @@
 import { prisma } from "@/config/database/db";
-import { seedRoles, seedAdminUser, seedPermissions, industrySeeder } from "./seeders";
+import { seedRoles, seedAdminUser, seedPermissions, mallSeeder } from "./seeders";
 import logger from "@/config/logger/logger";
 import { env } from "@/environments/env";
 
@@ -13,7 +13,7 @@ async function main() {
     await seedRoles();
     await seedPermissions();
     await seedAdminUser();
-    await industrySeeder();
+    await mallSeeder();
 
     logger.info("✅ Seeding completed");
 }

@@ -1,12 +1,11 @@
 import dayjs from "dayjs";
 import jwt from "jsonwebtoken";
 import { env } from "@/environments/env";
-import { TokenType } from "@/src/generated/prisma/enums";
+import { TokenType } from "@/generated/prisma";
 import { prisma } from "@/config/database/db";
 import ApiError from "@/utils/apiError";
 import { TokenPayload } from "../dtos/auth.dto";
-import { userService } from "../../user/services/user.service";
-
+import { userService } from "@/modules/user/services/user.service";
 const getJwtSecret = (tokenType: TokenType): string => {
     return tokenType === TokenType.ACCESS_TOKEN
         ? env.jwt.accessSecret
