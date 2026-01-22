@@ -144,7 +144,7 @@ model Tenant {
   registrationNo String? // business license / national ID
   taxId          String? // VAT / TIN
 
-  phone   String
+  phone   String? @unique
   email   String?
   address String?
 

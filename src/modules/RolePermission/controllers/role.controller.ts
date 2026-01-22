@@ -4,40 +4,71 @@ import { roleService } from "../services/role.service";
 import catchAsync from "@/utils/catchAsync";
 
 const createRole = catchAsync(
-    async (req: Request<{}, {}, CreateRoleDto>, res: Response) => {
+    async (req: Request<{}, {}, CreateRoleDto>, res: Response, next: NextFunction) => {
         const { name, description, permissions } = req.body;
         const role = await roleService.create({ name, description, permissions });
-        res.status(201).json(role);
+
+        res.status(201).json({
+            success: true,
+            message: "Role created successfully",
+            data: role,
+        });
     }
 );
 
-const getRoles = catchAsync(async (_: Request, res: Response) => {
+const getRoles = catchAsync(async (_: Request, res: Response, next: NextFunction) => {
     const roles = await roleService.findAll();
-    res.status(200).json(roles);
+
+    res.status(200).json({
+        success: true,
+        message: "Roles fetched successfully",
+        data: roles,
+    });
 });
 
-const getRoleById = catchAsync(async (req: Request, res: Response) => {
-    const role = await roleService.findById(Number(req.params.id));
-    res.status(200).json(role);
-});
+const getRoleById = catchAsync(
+    async (req: Request<{ id: string }>, res: Response, next: NextFunction) => {
+        const roleId = Number(req.params.id);
+        const role = await roleService.findById(roleId);
+
+        res.status(200).json({
+            success: true,
+            message: "Role fetched successfully",
+            data: role,
+        });
+    }
+);
 
 const updateRole = catchAsync(
     async (req: Request<{ id: string }, {}, UpdateRoleDto>, res: Response, next: NextFunction) => {
         const roleId = Number(req.params.id);
         const role = await roleService.update(roleId, req.body);
-        res.status(200).json(role);
+
+        res.status(200).json({
+            success: true,
+            message: "Role updated successfully",
+            data: role,
+        });
     }
 );
 
-const deleteRole = catchAsync(async (req: Request, res: Response) => {
-    await roleService.remove(Number(req.params.id));
-    res.status(204).send();
-});
+const deleteRole = catchAsync(
+    async (req: Request<{ id: string }>, res: Response, next: NextFunction) => {
+        const roleId = Number(req.params.id);
+        await roleService.remove(roleId);
+
+        res.status(200).json({
+            success: true,
+            message: "Role deleted successfully",
+            data: null,
+        });
+    }
+);
 
 export const RoleController = {
     createRole,
     getRoles,
     getRoleById,
+    updateRole,
     deleteRole,
-    updateRole
 };

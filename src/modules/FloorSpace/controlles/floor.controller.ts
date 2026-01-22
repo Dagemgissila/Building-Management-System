@@ -1,12 +1,14 @@
 import catchAsync from "@/utils/catchAsync";
-import { Request, Response } from "express";
+import { Request, Response, NextFunction } from "express";
 import { FloorDto, UpdateFloorDto } from "../dtos/floorSpace.dto";
 import { floorService } from "../services/floor.services";
 
 const createFloor = catchAsync(
-    async (req: Request<{}, {}, FloorDto>, res: Response) => {
+    async (req: Request<{}, {}, FloorDto>, res: Response, next: NextFunction) => {
         const floor = await floorService.create(req.body);
+
         res.status(201).json({
+            success: true,
             message: "Floor created successfully",
             data: floor,
         });
@@ -14,27 +16,41 @@ const createFloor = catchAsync(
 );
 
 const getFloorById = catchAsync(
-    async (req: Request<{ id: string }>, res: Response) => {
-        const floor = await floorService.findById(Number(req.params.id));
-        res.status(200).json({ data: floor });
+    async (req: Request<{ id: string }>, res: Response, next: NextFunction) => {
+        const floorId = Number(req.params.id);
+        const floor = await floorService.findById(floorId);
+
+        res.status(200).json({
+            success: true,
+            message: "Floor fetched successfully",
+            data: floor,
+        });
     }
 );
 
-const getFloors = catchAsync(async (_req: Request, res: Response) => {
-    const floors = await floorService.findAll();
-    res.status(200).json({ data: floors });
-});
+const getFloors = catchAsync(
+    async (_req: Request, res: Response, next: NextFunction) => {
+        const floors = await floorService.findAll();
+
+        res.status(200).json({
+            success: true,
+            message: "Floors fetched successfully",
+            data: floors,
+        });
+    }
+);
 
 const updateFloor = catchAsync(
     async (
         req: Request<{ id: string }, {}, UpdateFloorDto>,
-        res: Response
+        res: Response,
+        next: NextFunction
     ) => {
-        const floor = await floorService.update(
-            Number(req.params.id),
-            req.body
-        );
+        const floorId = Number(req.params.id);
+        const floor = await floorService.update(floorId, req.body);
+
         res.status(200).json({
+            success: true,
             message: "Floor updated successfully",
             data: floor,
         });
@@ -42,9 +58,15 @@ const updateFloor = catchAsync(
 );
 
 const deleteFloor = catchAsync(
-    async (req: Request<{ id: string }>, res: Response) => {
-        await floorService.remove(Number(req.params.id));
-        res.status(204).send();
+    async (req: Request<{ id: string }>, res: Response, next: NextFunction) => {
+        const floorId = Number(req.params.id);
+        await floorService.remove(floorId);
+
+        res.status(200).json({
+            success: true,
+            message: "Floor deleted successfully",
+            data: null,
+        });
     }
 );
 
