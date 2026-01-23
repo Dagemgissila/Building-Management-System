@@ -149,7 +149,7 @@ const refreshAuthToken = async ({ refreshToken }: refreshDto) => {
         },
     });
 
-    return tokenService.generateTokens({ id: user.id });
+    return tokenService.generateTokens({ id: user.id }, payload.role);
 };
 
 

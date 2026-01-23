@@ -44,6 +44,7 @@ export interface TokenPayload {
     exp: number;
     tokenType: TokenType;
     permissions?: string[];
+    role?: string[];
 }
 
 
@@ -53,6 +54,7 @@ export interface AuthRequest extends Request {
     };
     permissions?: string[];
     token?: string;
+    role?: string[];
 }
 
 

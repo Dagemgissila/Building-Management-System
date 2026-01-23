@@ -11,7 +11,8 @@ const login = catchAsync(async (req: Request<{}, {}, LoginDto>, res: Response) =
     const user = await authService.login({ email, password }, req);
     const { password: _, ...rest } = user;
     const userWithoutPassword = { ...rest, phone_number: user.phone_number.toString() };
-    const { access, refresh, permissions } = await tokenService.generateTokens(user);
+    const roles = user.roleUsers.map((ru) => ru.role.name);
+    const { access, refresh, permissions } = await tokenService.generateTokens(user, roles);
     res.status(200).json({ user: userWithoutPassword, tokens: { access, refresh }, permissions });
 });
 

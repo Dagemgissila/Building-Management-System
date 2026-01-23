@@ -14,25 +14,26 @@ const getJwtSecret = (tokenType: TokenType): string => {
 
 
 
-export const generateToken = (userId: number, expires: dayjs.Dayjs, tokenType: TokenType, permissions?: string[]): string => {
+export const generateToken = (userId: number, expires: dayjs.Dayjs, tokenType: TokenType, permissions?: string[], role?: string[]): string => {
     const payload: TokenPayload = {
         id: userId,
         iat: dayjs().unix(),
         exp: expires.unix(),
         tokenType,
-        permissions
+        permissions,
+        role
     };
 
     return jwt.sign(payload, getJwtSecret(tokenType));
 };
 
 
-export const generateTokens = async (user: { id: number }) => {
+export const generateTokens = async (user: { id: number }, roles?: string[]) => {
     const accessExpires = dayjs().add(env.jwt.accessExpirationMinutes, "minutes");
     const refreshExpires = dayjs().add(env.jwt.refreshExpirationDays, "days");
     const permissions = await userService.getUserPermissions(user.id);
-    const accessToken = generateToken(user.id, accessExpires, TokenType.ACCESS_TOKEN, permissions);
-    const refreshToken = generateToken(user.id, refreshExpires, TokenType.REFRESH_TOKEN);
+    const accessToken = generateToken(user.id, accessExpires, TokenType.ACCESS_TOKEN, permissions, roles);
+    const refreshToken = generateToken(user.id, refreshExpires, TokenType.REFRESH_TOKEN, permissions, roles);
 
     // Save tokens in DB
     await prisma.token.createMany({

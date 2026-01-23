@@ -23,6 +23,10 @@ export const env = {
     database: {
         url: parsed.DATABASE_URL,
     },
+    arcjet: {
+        key: parsed.ARCJET_KEY,
+        env: parsed.ARCJET_ENV
+    },
 
     jwt: {
         accessSecret: parsed.JWT_ACCESS_SECRET,

@@ -8,6 +8,7 @@ import ApiError from "@/utils/apiError";
 import { MainRoutes } from "@/routes/main.routes";
 import { transporter } from "@/utils/mailer";
 import { startEMailCron } from "@/crons/email.crons";
+import { securityMiddleware } from "@/middlewares/security.middleware";
 const app = express();
 
 
@@ -23,6 +24,7 @@ app.use(
 app.use(morganErrorHandler);
 app.use(successHandler);
 app.use(express.json());
+app.use(securityMiddleware)
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 // startEMailCron();

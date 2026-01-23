@@ -1,6 +1,7 @@
 import { prisma } from "@/config/database/db";
 import logger from "@/config/logger/logger";
 
+
 export async function seedRoles() {
     logger.info("🌱 Seeding roles...");
 

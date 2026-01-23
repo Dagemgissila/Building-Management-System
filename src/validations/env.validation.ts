@@ -19,5 +19,8 @@ export const envSchema = z.object({
     MAIL_HOST: z.string().optional(),
     MAIL_PORT: z.coerce.number().optional(),
     MAIL_USER: z.string().optional(),
-    MAIL_PASSWORD: z.string().optional()
+    MAIL_PASSWORD: z.string().optional(),
+    ARCJET_KEY: z.string().optional(),
+    ARCJET_ENV: z.string().optional(),
+
 });

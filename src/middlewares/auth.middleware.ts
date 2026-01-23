@@ -30,7 +30,7 @@ export const authenticate = async (req: AuthRequest, res: Response, next: NextFu
 
         req.permissions = payload.permissions;
         req.token = token;
-
+        req.role = payload.role
         next();
     } catch (error: any) {
         return res.status(401).json({
@@ -44,12 +44,16 @@ export const authenticate = async (req: AuthRequest, res: Response, next: NextFu
 
 export const requirePermissions = (permissions: string[], mode: PermissionMode = "ALL") =>
     (req: AuthRequest, _: Response, next: NextFunction) => {
+        if (req.role?.includes("SUPER_ADMIN")) {
+            next()
+        }
         if (!req.user) {
             throw new ApiError(401, "Unauthorized");
         }
         if (!req.permissions || req.permissions.length === 0) {
             throw new ApiError(403, "No permissions assigned");
         }
+
 
         const hasPermission =
             mode === "ALL"
