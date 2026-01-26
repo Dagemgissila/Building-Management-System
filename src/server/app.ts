@@ -24,7 +24,7 @@ app.use(
 app.use(morganErrorHandler);
 app.use(successHandler);
 app.use(express.json());
-app.use(securityMiddleware)
+// app.use(securityMiddleware)
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 // startEMailCron();

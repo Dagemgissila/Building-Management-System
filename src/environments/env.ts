@@ -27,6 +27,10 @@ export const env = {
         key: parsed.ARCJET_KEY,
         env: parsed.ARCJET_ENV
     },
+    redis: {
+        host: parsed.REDIS_HOST,
+        port: parsed.REDIS_PORT
+    },
 
     jwt: {
         accessSecret: parsed.JWT_ACCESS_SECRET,

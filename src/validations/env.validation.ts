@@ -22,5 +22,6 @@ export const envSchema = z.object({
     MAIL_PASSWORD: z.string().optional(),
     ARCJET_KEY: z.string().optional(),
     ARCJET_ENV: z.string().optional(),
-
+    REDIS_HOST: z.string().optional(),
+    REDIS_PORT: z.coerce.number().optional(),
 });

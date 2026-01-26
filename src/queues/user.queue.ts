@@ -1,7 +1,8 @@
+import { env } from "@/environments/env";
 import { Queue } from "bullmq";
 export const userQueue = new Queue("user-queue", {
     connection: {
-        host: "127.0.0.1",
-        port: 6379
+        host: env.redis.host,
+        port: env.redis.port
     }
 })
