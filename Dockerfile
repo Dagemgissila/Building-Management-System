@@ -8,7 +8,7 @@ RUN npm install
 # Copy the rest and build TypeScript
 COPY . .
 RUN npm run build
-
+COPY .env.test .env
 # Generate Prisma client
 RUN npx prisma generate
 
