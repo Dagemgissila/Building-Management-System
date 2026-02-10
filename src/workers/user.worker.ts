@@ -1,4 +1,5 @@
 import logger from "@/config/logger/logger";
+import { env } from "@/environments/env";
 import { Worker } from "bullmq";
 new Worker(
     "user-queue",
@@ -8,7 +9,7 @@ new Worker(
     },
     {
         connection: {
-            host: "127.0.0.1",
+            host: env.redis.host as string,
             port: 6379,
         },
         concurrency: 3,

@@ -1,8 +1,8 @@
-import { env } from "@/environments/env"
 import app from "./app";
 import http, { Server } from "http";
 import logger from "@/config/logger/logger";
 import { prisma } from "@/config/database/db";
+import { env } from "@/environments/env";
 const httpServer: Server = http.createServer(app);
 
 const startServer = async () => {

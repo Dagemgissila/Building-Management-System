@@ -1,7 +1,7 @@
 import dayjs from "dayjs";
 import jwt from "jsonwebtoken";
 import { env } from "@/environments/env";
-import { TokenType } from "@prisma/client";
+import { TokenType } from "@/generated/prisma/client";
 import { prisma } from "@/config/database/db";
 import ApiError from "@/utils/apiError";
 import { TokenPayload } from "../dtos/auth.dto";

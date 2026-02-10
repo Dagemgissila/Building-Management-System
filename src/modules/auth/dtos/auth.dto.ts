@@ -1,5 +1,5 @@
 import { Request } from "express";
-import { TokenType } from "@prisma/client";
+import { TokenType } from "@/generated/prisma/client";
 
 import z from "zod";
 

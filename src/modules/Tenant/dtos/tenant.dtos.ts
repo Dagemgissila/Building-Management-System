@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { TenantType, TenantStatus } from "@prisma/client";
+import { TenantType, TenantStatus } from "@/generated/prisma/client";
 
 export const createTenantSchema = z.object({
     legalName: z
