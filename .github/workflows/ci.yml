@@ -73,24 +73,21 @@ jobs:
     needs: build
 
     steps:
-      -uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      -name: Build Docker image
+      - name: Build Docker image
         run: docker build -t my-app .
-        
+
       - name: Run container
         run: |
-          docker run -d \
-            --name simulated-server \
-            -p 3000:3000 \
-            -e NODE_ENV=production \
-            my-app
+          docker run -d --name simulated-server -p 3000:3000 -e NODE_ENV=production my-app
 
-      - name: Wait for app to start
+      - name: Wait for app
         run: sleep 10
 
       - name: Health check
         run: curl -f http://localhost:3000 || exit 1
 
-      - name: Show container logs
+      - name: Show logs
         run: docker logs simulated-server
