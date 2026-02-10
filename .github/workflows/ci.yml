@@ -1,0 +1,100 @@
+name: Node CI/CD with Prisma and Simulated Deploy
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+env:
+  IMAGE_NAME: my-app
+
+jobs:
+  ci:
+    name: Test with Prisma
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: secret
+          POSTGRES_DB: testdb
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Prisma validate
+        run: npx prisma validate
+
+      - name: Prisma generate
+        run: npx prisma generate
+
+      - name: Run database migrations
+        env:
+          DATABASE_URL: postgresql://postgres:secret@localhost:5432/testdb
+        run: npx prisma migrate deploy
+
+      - name: Run tests
+        env:
+          DATABASE_URL: postgresql://postgres:secret@localhost:5432/testdb
+          REDIS_HOST: localhost
+          REDIS_PORT: 6379
+        run: npm test
+
+  build:
+    name: Build Docker Image
+    runs-on: ubuntu-latest
+    needs: ci
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t my-app .
+
+  simulate-deploy:
+    name: Simulated Deployment
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Run container
+        run: |
+          docker run -d \
+            --name simulated-server \
+            -p 3000:3000 \
+            -e NODE_ENV=production \
+            my-app
+
+      - name: Wait for app to start
+        run: sleep 10
+
+      - name: Health check
+        run: curl -f http://localhost:3000 || exit 1
+
+      - name: Show container logs
+        run: docker logs simulated-server
