@@ -30,6 +30,16 @@ export const TenantStatus = {
 export type TenantStatus = (typeof TenantStatus)[keyof typeof TenantStatus]
 
 
+export const TenantType = {
+  COMPANY: 'COMPANY',
+  INDIVIDUAL: 'INDIVIDUAL',
+  GOVERNMENT: 'GOVERNMENT',
+  NGO: 'NGO'
+} as const
+
+export type TenantType = (typeof TenantType)[keyof typeof TenantType]
+
+
 export const TenantRole = {
   OWNER: 'OWNER',
   CEO: 'CEO',
@@ -40,16 +50,6 @@ export const TenantRole = {
 } as const
 
 export type TenantRole = (typeof TenantRole)[keyof typeof TenantRole]
-
-
-export const TenantType = {
-  COMPANY: 'COMPANY',
-  INDIVIDUAL: 'INDIVIDUAL',
-  GOVERNMENT: 'GOVERNMENT',
-  NGO: 'NGO'
-} as const
-
-export type TenantType = (typeof TenantType)[keyof typeof TenantType]
 
 
 export const SpaceStatus = {

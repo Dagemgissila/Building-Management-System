@@ -5,17 +5,34 @@ import ApiError from "@/utils/apiError";
 export const tenantService = {
     async create(data: CreateTenantDto) {
         const existingPhone = await prisma.tenant.findFirst({
-            where: { phone: data.phone },
+          where: { phone: data.phone },
         });
-
+      
         if (existingPhone) {
-            throw new ApiError(409, "Phone number already exists");
+          throw new ApiError(409, "Phone number already exists");
         }
-
+        const { tenantContacts, ...tenantData } = data;
+      
         return await prisma.tenant.create({
-            data,
+          data: {
+            ...tenantData, 
+            tenantContacts: tenantContacts
+              ? {
+                  create: tenantContacts.map((contact) => ({
+                    name: contact.name,
+                    role: contact.role,
+                    phone: contact.phone,
+                    email: contact.email,
+                  })),
+                }
+              : undefined,
+          },
+          include: {
+            tenantContacts: true,
+                industry: true,
+          },
         });
-    },
+      },
 
     async findAll() {
         return await prisma.tenant.findMany({
@@ -60,10 +77,30 @@ export const tenantService = {
                 throw new ApiError(409, "Phone number already exists");
             }
         }
+        const { tenantContacts, ...tenantData } = data;
+
 
         return await prisma.tenant.update({
             where: { id },
-            data,
+            data:{
+                ...tenantData,
+                tenantContacts: tenantContacts
+                ? {
+                    deleteMany: {}, 
+                    create: tenantContacts.map((contact) => ({
+                        name: contact.name,
+                        role: contact.role,
+                        phone: contact.phone,
+                        email: contact.email,
+                    })),
+                }
+                : undefined,
+
+            },
+            include:{
+                tenantContacts: true,
+                industry: true,
+            }
         });
     },
 

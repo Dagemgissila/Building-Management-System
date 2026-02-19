@@ -114,14 +114,7 @@ enum TenantStatus {
   BANKRUPT
 }
 
-enum TenantRole {
-  OWNER
-  CEO
-  MANAGER
-  ACCOUNTANT
-  LEGAL
-  OTHER
-}
+
 
 enum TenantType {
   COMPANY
@@ -162,11 +155,20 @@ model Tenant {
   tenantContacts TenantContact[]
 }
 
+enum TenantRole {
+  OWNER
+  CEO
+  MANAGER
+  ACCOUNTANT
+  LEGAL
+  OTHER
+}
+
 model TenantContact {
   id Int @id @default(autoincrement())
 
   tenantId Int
-  tenant   Tenant @relation(fields: [tenantId], references: [id])
+  tenant   Tenant @relation(fields: [tenantId], references: [id],onDelete: Cascade)
 
   name      String
   role      TenantRole @default(MANAGER)
@@ -194,7 +196,7 @@ enum SpaceStatus {
 
 model Space {
   id          Int      @id @default(autoincrement())
-  floor       Floor    @relation(fields: [floorId], references: [id])
+  floor       Floor    @relation(fields: [floorId], references: [id],onDelete: Cascade)
   floorId     Int
   spaceNumber String   @unique
   areaSqm     Decimal? @db.Decimal(10, 2)
