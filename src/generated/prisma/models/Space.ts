@@ -252,7 +252,6 @@ export type SpaceOrderByWithRelationInput = {
 export type SpaceWhereUniqueInput = Prisma.AtLeast<{
   id?: number
   spaceNumber?: string
-  floorId_spaceNumber?: Prisma.SpaceFloorIdSpaceNumberCompoundUniqueInput
   AND?: Prisma.SpaceWhereInput | Prisma.SpaceWhereInput[]
   OR?: Prisma.SpaceWhereInput[]
   NOT?: Prisma.SpaceWhereInput | Prisma.SpaceWhereInput[]
@@ -261,7 +260,7 @@ export type SpaceWhereUniqueInput = Prisma.AtLeast<{
   baseRent?: Prisma.DecimalNullableFilter<"Space"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumSpaceStatusFilter<"Space"> | $Enums.SpaceStatus
   floor?: Prisma.XOR<Prisma.FloorScalarRelationFilter, Prisma.FloorWhereInput>
-}, "id" | "spaceNumber" | "floorId_spaceNumber">
+}, "id" | "spaceNumber">
 
 export type SpaceOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -356,11 +355,6 @@ export type SpaceListRelationFilter = {
 
 export type SpaceOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
-}
-
-export type SpaceFloorIdSpaceNumberCompoundUniqueInput = {
-  floorId: number
-  spaceNumber: string
 }
 
 export type SpaceCountOrderByAggregateInput = {

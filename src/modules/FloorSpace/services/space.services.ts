@@ -13,7 +13,6 @@ export const spaceService = {
         // Ensure space number unique per floor
         const exists = await prisma.space.findFirst({
             where: {
-                floorId: data.floorId,
                 spaceNumber: data.spaceNumber,
             },
         });
@@ -55,15 +54,14 @@ export const spaceService = {
         if (!space) {
             throw new ApiError(404, "Space not found");
         }
+        console.log("Updating space with data:", data);
 
         // If spaceNumber or floorId changes, recheck uniqueness
-        if (data.spaceNumber || data.floorId) {
-            const floorId = data.floorId ?? space.floorId;
+        if (data.spaceNumber) {
             const spaceNumber = data.spaceNumber ?? space.spaceNumber;
 
             const exists = await prisma.space.findFirst({
                 where: {
-                    floorId,
                     spaceNumber,
                     NOT: { id },
                 },

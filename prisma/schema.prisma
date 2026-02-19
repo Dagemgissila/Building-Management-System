@@ -120,6 +120,7 @@ enum TenantRole {
   MANAGER
   ACCOUNTANT
   LEGAL
+  OTHER
 }
 
 enum TenantType {
@@ -201,5 +202,4 @@ model Space {
   baseRent Decimal?    @db.Decimal(12, 2)
   status   SpaceStatus @default(AVAILABLE)
 
-  @@unique([floorId, spaceNumber])
 }

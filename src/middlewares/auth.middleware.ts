@@ -42,30 +42,37 @@ export const authenticate = async (req: AuthRequest, res: Response, next: NextFu
 
 
 
-export const requirePermissions = (permissions: string[], mode: PermissionMode = "ALL") =>
-    (req: AuthRequest, _: Response, next: NextFunction) => {
-        if (req.role?.includes("SUPER_ADMIN")) {
-            next()
-        }
-        if (!req.user) {
-            throw new ApiError(401, "Unauthorized");
-        }
-        if (!req.permissions || req.permissions.length === 0) {
-            throw new ApiError(403, "No permissions assigned");
-        }
+export const requirePermissions =
+  (permissions: string[], mode: PermissionMode = "ALL") =>
+  (req: AuthRequest, _: Response, next: NextFunction) => {
 
+    if (req.role?.includes("SUPER_ADMIN")) {
+      return next(); 
+    }
 
-        const hasPermission =
-            mode === "ALL"
-                ? permissions.every(p => req.permissions?.includes(p))
-                : permissions.some(p => req.permissions?.includes(p));
+    if (!req.user) {
+      return next(new ApiError(401, "Unauthorized"));
+    }
 
-        if (!hasPermission) {
-            throw new ApiError(403, `Forbidden: Requires ${mode} of [${permissions.join(", ")}]`
-            );
-        }
+    if (!req.permissions || req.permissions.length === 0) {
+      return next(new ApiError(403, "No permissions assigned"));
+    }
 
-        next();
-    };
+    const hasPermission =
+      mode === "ALL"
+        ? permissions.every(p => req.permissions?.includes(p))
+        : permissions.some(p => req.permissions?.includes(p));
+
+    if (!hasPermission) {
+      return next(
+        new ApiError(
+          403,
+          `Forbidden: Requires ${mode} of [${permissions.join(", ")}]`
+        )
+      );
+    }
+
+    next(); // user has permission, continue
+  };
 
 

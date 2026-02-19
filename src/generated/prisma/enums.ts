@@ -35,7 +35,8 @@ export const TenantRole = {
   CEO: 'CEO',
   MANAGER: 'MANAGER',
   ACCOUNTANT: 'ACCOUNTANT',
-  LEGAL: 'LEGAL'
+  LEGAL: 'LEGAL',
+  OTHER: 'OTHER'
 } as const
 
 export type TenantRole = (typeof TenantRole)[keyof typeof TenantRole]

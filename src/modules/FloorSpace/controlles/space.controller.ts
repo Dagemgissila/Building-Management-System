@@ -46,6 +46,7 @@ const updateSpace = catchAsync(
         res: Response,
         next: NextFunction
     ) => {
+        console.log("Received update request for space with ID:", req.params.id);
         const spaceId = Number(req.params.id);
         const space = await spaceService.update(spaceId, req.body);
 

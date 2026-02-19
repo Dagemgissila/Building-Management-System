@@ -29,7 +29,7 @@ const forgetPassword = catchAsync(async (req: Request<{}, {}, forgetPasswordDto>
 const changePassword = catchAsync(async (req: AuthRequest, res: Response) => {
     const { current_password, new_password } = req.body;
     if (!req.user?.id) {
-        throw new Error("User not authenticated****");
+        throw new Error("User not authenticated");
     }
     await authService.changePassword(current_password, new_password, req.user.id,);
     res.status(200).json({ message: "Password changed successfully" })

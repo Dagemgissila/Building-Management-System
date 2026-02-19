@@ -59,12 +59,12 @@ const deleteTenant = catchAsync(
     async (req: Request<{ id: string }>, res: Response, next: NextFunction) => {
         const id = Number(req.params.id);
 
-        const tenant = await tenantService.remove(id);
+        await tenantService.remove(id);
 
         res.status(200).json({
             success: true,
             message: "Tenant deleted successfully",
-            data: tenant,
+            data: null,
         });
     }
 );
