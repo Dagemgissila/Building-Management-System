@@ -32,7 +32,11 @@ export const floorService = {
     },
 
     async update(id: number, data: UpdateFloorDto) {
-        await this.findById(id);
+        const floor = await prisma.floor.findUnique({ where: { id } });
+
+        if (!floor) {
+            throw new ApiError(404, "Floor not found");
+        }
 
         if (data.name) {
             const nameExists = await prisma.floor.findFirst({

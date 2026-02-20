@@ -217,8 +217,7 @@ export const SpaceScalarFieldEnum = {
   areaSqm: 'areaSqm',
   baseRent: 'baseRent',
   status: 'status',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  createdAt: 'createdAt'
 } as const
 
 export type SpaceScalarFieldEnum = (typeof SpaceScalarFieldEnum)[keyof typeof SpaceScalarFieldEnum]

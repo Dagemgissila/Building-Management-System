@@ -260,7 +260,7 @@ export type ContractGroupByOutputType = {
   startDate: Date
   endDate: Date | null
   rentAmount: runtime.Decimal
-  securityDeposit: runtime.Decimal
+  securityDeposit: runtime.Decimal | null
   status: $Enums.ContractStatus
   rentFrequency: $Enums.RentFrequency
   escalationType: $Enums.EscalationType
@@ -300,7 +300,7 @@ export type ContractWhereInput = {
   startDate?: Prisma.DateTimeFilter<"Contract"> | Date | string
   endDate?: Prisma.DateTimeNullableFilter<"Contract"> | Date | string | null
   rentAmount?: Prisma.DecimalFilter<"Contract"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  securityDeposit?: Prisma.DecimalFilter<"Contract"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  securityDeposit?: Prisma.DecimalNullableFilter<"Contract"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumContractStatusFilter<"Contract"> | $Enums.ContractStatus
   rentFrequency?: Prisma.EnumRentFrequencyFilter<"Contract"> | $Enums.RentFrequency
   escalationType?: Prisma.EnumEscalationTypeFilter<"Contract"> | $Enums.EscalationType
@@ -320,7 +320,7 @@ export type ContractOrderByWithRelationInput = {
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrderInput | Prisma.SortOrder
   rentAmount?: Prisma.SortOrder
-  securityDeposit?: Prisma.SortOrder
+  securityDeposit?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   rentFrequency?: Prisma.SortOrder
   escalationType?: Prisma.SortOrder
@@ -343,7 +343,7 @@ export type ContractWhereUniqueInput = Prisma.AtLeast<{
   startDate?: Prisma.DateTimeFilter<"Contract"> | Date | string
   endDate?: Prisma.DateTimeNullableFilter<"Contract"> | Date | string | null
   rentAmount?: Prisma.DecimalFilter<"Contract"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  securityDeposit?: Prisma.DecimalFilter<"Contract"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  securityDeposit?: Prisma.DecimalNullableFilter<"Contract"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumContractStatusFilter<"Contract"> | $Enums.ContractStatus
   rentFrequency?: Prisma.EnumRentFrequencyFilter<"Contract"> | $Enums.RentFrequency
   escalationType?: Prisma.EnumEscalationTypeFilter<"Contract"> | $Enums.EscalationType
@@ -363,7 +363,7 @@ export type ContractOrderByWithAggregationInput = {
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrderInput | Prisma.SortOrder
   rentAmount?: Prisma.SortOrder
-  securityDeposit?: Prisma.SortOrder
+  securityDeposit?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   rentFrequency?: Prisma.SortOrder
   escalationType?: Prisma.SortOrder
@@ -388,7 +388,7 @@ export type ContractScalarWhereWithAggregatesInput = {
   startDate?: Prisma.DateTimeWithAggregatesFilter<"Contract"> | Date | string
   endDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Contract"> | Date | string | null
   rentAmount?: Prisma.DecimalWithAggregatesFilter<"Contract"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  securityDeposit?: Prisma.DecimalWithAggregatesFilter<"Contract"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  securityDeposit?: Prisma.DecimalNullableWithAggregatesFilter<"Contract"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumContractStatusWithAggregatesFilter<"Contract"> | $Enums.ContractStatus
   rentFrequency?: Prisma.EnumRentFrequencyWithAggregatesFilter<"Contract"> | $Enums.RentFrequency
   escalationType?: Prisma.EnumEscalationTypeWithAggregatesFilter<"Contract"> | $Enums.EscalationType
@@ -402,7 +402,7 @@ export type ContractCreateInput = {
   startDate: Date | string
   endDate?: Date | string | null
   rentAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
-  securityDeposit: runtime.Decimal | runtime.DecimalJsLike | number | string
+  securityDeposit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.ContractStatus
   rentFrequency: $Enums.RentFrequency
   escalationType?: $Enums.EscalationType
@@ -422,7 +422,7 @@ export type ContractUncheckedCreateInput = {
   startDate: Date | string
   endDate?: Date | string | null
   rentAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
-  securityDeposit: runtime.Decimal | runtime.DecimalJsLike | number | string
+  securityDeposit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.ContractStatus
   rentFrequency: $Enums.RentFrequency
   escalationType?: $Enums.EscalationType
@@ -437,7 +437,7 @@ export type ContractUpdateInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rentAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  securityDeposit?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  securityDeposit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumContractStatusFieldUpdateOperationsInput | $Enums.ContractStatus
   rentFrequency?: Prisma.EnumRentFrequencyFieldUpdateOperationsInput | $Enums.RentFrequency
   escalationType?: Prisma.EnumEscalationTypeFieldUpdateOperationsInput | $Enums.EscalationType
@@ -457,7 +457,7 @@ export type ContractUncheckedUpdateInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rentAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  securityDeposit?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  securityDeposit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumContractStatusFieldUpdateOperationsInput | $Enums.ContractStatus
   rentFrequency?: Prisma.EnumRentFrequencyFieldUpdateOperationsInput | $Enums.RentFrequency
   escalationType?: Prisma.EnumEscalationTypeFieldUpdateOperationsInput | $Enums.EscalationType
@@ -475,7 +475,7 @@ export type ContractCreateManyInput = {
   startDate: Date | string
   endDate?: Date | string | null
   rentAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
-  securityDeposit: runtime.Decimal | runtime.DecimalJsLike | number | string
+  securityDeposit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.ContractStatus
   rentFrequency: $Enums.RentFrequency
   escalationType?: $Enums.EscalationType
@@ -489,7 +489,7 @@ export type ContractUpdateManyMutationInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rentAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  securityDeposit?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  securityDeposit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumContractStatusFieldUpdateOperationsInput | $Enums.ContractStatus
   rentFrequency?: Prisma.EnumRentFrequencyFieldUpdateOperationsInput | $Enums.RentFrequency
   escalationType?: Prisma.EnumEscalationTypeFieldUpdateOperationsInput | $Enums.EscalationType
@@ -506,7 +506,7 @@ export type ContractUncheckedUpdateManyInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rentAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  securityDeposit?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  securityDeposit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumContractStatusFieldUpdateOperationsInput | $Enums.ContractStatus
   rentFrequency?: Prisma.EnumRentFrequencyFieldUpdateOperationsInput | $Enums.RentFrequency
   escalationType?: Prisma.EnumEscalationTypeFieldUpdateOperationsInput | $Enums.EscalationType
@@ -726,7 +726,7 @@ export type ContractCreateWithoutTenantInput = {
   startDate: Date | string
   endDate?: Date | string | null
   rentAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
-  securityDeposit: runtime.Decimal | runtime.DecimalJsLike | number | string
+  securityDeposit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.ContractStatus
   rentFrequency: $Enums.RentFrequency
   escalationType?: $Enums.EscalationType
@@ -744,7 +744,7 @@ export type ContractUncheckedCreateWithoutTenantInput = {
   startDate: Date | string
   endDate?: Date | string | null
   rentAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
-  securityDeposit: runtime.Decimal | runtime.DecimalJsLike | number | string
+  securityDeposit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.ContractStatus
   rentFrequency: $Enums.RentFrequency
   escalationType?: $Enums.EscalationType
@@ -791,7 +791,7 @@ export type ContractScalarWhereInput = {
   startDate?: Prisma.DateTimeFilter<"Contract"> | Date | string
   endDate?: Prisma.DateTimeNullableFilter<"Contract"> | Date | string | null
   rentAmount?: Prisma.DecimalFilter<"Contract"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  securityDeposit?: Prisma.DecimalFilter<"Contract"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  securityDeposit?: Prisma.DecimalNullableFilter<"Contract"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumContractStatusFilter<"Contract"> | $Enums.ContractStatus
   rentFrequency?: Prisma.EnumRentFrequencyFilter<"Contract"> | $Enums.RentFrequency
   escalationType?: Prisma.EnumEscalationTypeFilter<"Contract"> | $Enums.EscalationType
@@ -805,7 +805,7 @@ export type ContractCreateWithoutSpaceInput = {
   startDate: Date | string
   endDate?: Date | string | null
   rentAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
-  securityDeposit: runtime.Decimal | runtime.DecimalJsLike | number | string
+  securityDeposit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.ContractStatus
   rentFrequency: $Enums.RentFrequency
   escalationType?: $Enums.EscalationType
@@ -823,7 +823,7 @@ export type ContractUncheckedCreateWithoutSpaceInput = {
   startDate: Date | string
   endDate?: Date | string | null
   rentAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
-  securityDeposit: runtime.Decimal | runtime.DecimalJsLike | number | string
+  securityDeposit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.ContractStatus
   rentFrequency: $Enums.RentFrequency
   escalationType?: $Enums.EscalationType
@@ -864,7 +864,7 @@ export type ContractCreateWithoutInvoicesInput = {
   startDate: Date | string
   endDate?: Date | string | null
   rentAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
-  securityDeposit: runtime.Decimal | runtime.DecimalJsLike | number | string
+  securityDeposit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.ContractStatus
   rentFrequency: $Enums.RentFrequency
   escalationType?: $Enums.EscalationType
@@ -883,7 +883,7 @@ export type ContractUncheckedCreateWithoutInvoicesInput = {
   startDate: Date | string
   endDate?: Date | string | null
   rentAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
-  securityDeposit: runtime.Decimal | runtime.DecimalJsLike | number | string
+  securityDeposit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.ContractStatus
   rentFrequency: $Enums.RentFrequency
   escalationType?: $Enums.EscalationType
@@ -913,7 +913,7 @@ export type ContractUpdateWithoutInvoicesInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rentAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  securityDeposit?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  securityDeposit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumContractStatusFieldUpdateOperationsInput | $Enums.ContractStatus
   rentFrequency?: Prisma.EnumRentFrequencyFieldUpdateOperationsInput | $Enums.RentFrequency
   escalationType?: Prisma.EnumEscalationTypeFieldUpdateOperationsInput | $Enums.EscalationType
@@ -932,7 +932,7 @@ export type ContractUncheckedUpdateWithoutInvoicesInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rentAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  securityDeposit?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  securityDeposit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumContractStatusFieldUpdateOperationsInput | $Enums.ContractStatus
   rentFrequency?: Prisma.EnumRentFrequencyFieldUpdateOperationsInput | $Enums.RentFrequency
   escalationType?: Prisma.EnumEscalationTypeFieldUpdateOperationsInput | $Enums.EscalationType
@@ -948,7 +948,7 @@ export type ContractCreateManyTenantInput = {
   startDate: Date | string
   endDate?: Date | string | null
   rentAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
-  securityDeposit: runtime.Decimal | runtime.DecimalJsLike | number | string
+  securityDeposit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.ContractStatus
   rentFrequency: $Enums.RentFrequency
   escalationType?: $Enums.EscalationType
@@ -962,7 +962,7 @@ export type ContractUpdateWithoutTenantInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rentAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  securityDeposit?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  securityDeposit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumContractStatusFieldUpdateOperationsInput | $Enums.ContractStatus
   rentFrequency?: Prisma.EnumRentFrequencyFieldUpdateOperationsInput | $Enums.RentFrequency
   escalationType?: Prisma.EnumEscalationTypeFieldUpdateOperationsInput | $Enums.EscalationType
@@ -980,7 +980,7 @@ export type ContractUncheckedUpdateWithoutTenantInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rentAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  securityDeposit?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  securityDeposit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumContractStatusFieldUpdateOperationsInput | $Enums.ContractStatus
   rentFrequency?: Prisma.EnumRentFrequencyFieldUpdateOperationsInput | $Enums.RentFrequency
   escalationType?: Prisma.EnumEscalationTypeFieldUpdateOperationsInput | $Enums.EscalationType
@@ -997,7 +997,7 @@ export type ContractUncheckedUpdateManyWithoutTenantInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rentAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  securityDeposit?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  securityDeposit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumContractStatusFieldUpdateOperationsInput | $Enums.ContractStatus
   rentFrequency?: Prisma.EnumRentFrequencyFieldUpdateOperationsInput | $Enums.RentFrequency
   escalationType?: Prisma.EnumEscalationTypeFieldUpdateOperationsInput | $Enums.EscalationType
@@ -1013,7 +1013,7 @@ export type ContractCreateManySpaceInput = {
   startDate: Date | string
   endDate?: Date | string | null
   rentAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
-  securityDeposit: runtime.Decimal | runtime.DecimalJsLike | number | string
+  securityDeposit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.ContractStatus
   rentFrequency: $Enums.RentFrequency
   escalationType?: $Enums.EscalationType
@@ -1027,7 +1027,7 @@ export type ContractUpdateWithoutSpaceInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rentAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  securityDeposit?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  securityDeposit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumContractStatusFieldUpdateOperationsInput | $Enums.ContractStatus
   rentFrequency?: Prisma.EnumRentFrequencyFieldUpdateOperationsInput | $Enums.RentFrequency
   escalationType?: Prisma.EnumEscalationTypeFieldUpdateOperationsInput | $Enums.EscalationType
@@ -1045,7 +1045,7 @@ export type ContractUncheckedUpdateWithoutSpaceInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rentAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  securityDeposit?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  securityDeposit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumContractStatusFieldUpdateOperationsInput | $Enums.ContractStatus
   rentFrequency?: Prisma.EnumRentFrequencyFieldUpdateOperationsInput | $Enums.RentFrequency
   escalationType?: Prisma.EnumEscalationTypeFieldUpdateOperationsInput | $Enums.EscalationType
@@ -1062,7 +1062,7 @@ export type ContractUncheckedUpdateManyWithoutSpaceInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rentAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  securityDeposit?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  securityDeposit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumContractStatusFieldUpdateOperationsInput | $Enums.ContractStatus
   rentFrequency?: Prisma.EnumRentFrequencyFieldUpdateOperationsInput | $Enums.RentFrequency
   escalationType?: Prisma.EnumEscalationTypeFieldUpdateOperationsInput | $Enums.EscalationType
@@ -1209,7 +1209,7 @@ export type $ContractPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     startDate: Date
     endDate: Date | null
     rentAmount: runtime.Decimal
-    securityDeposit: runtime.Decimal
+    securityDeposit: runtime.Decimal | null
     status: $Enums.ContractStatus
     rentFrequency: $Enums.RentFrequency
     escalationType: $Enums.EscalationType

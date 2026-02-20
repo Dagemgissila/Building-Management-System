@@ -19,6 +19,11 @@ export async function seedPermissions() {
         { name: "DELETE_TENANT" },
         { name: "UPDATE_TENANT" },
         { name: "VIEW_DASHBOARD" },
+        { name: "CREATE_CONTRACT" },
+        { name: "VIEW_CONTRACT" },
+        { name: "DELETE_CONTRACT" },
+        { name: "UPDATE_CONTRACT" },
+        
     ];
 
     for (const permission of permissions) {
