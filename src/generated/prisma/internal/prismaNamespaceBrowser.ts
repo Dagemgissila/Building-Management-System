@@ -62,7 +62,10 @@ export const ModelName = {
   Tenant: 'Tenant',
   TenantContact: 'TenantContact',
   Floor: 'Floor',
-  Space: 'Space'
+  Space: 'Space',
+  Contract: 'Contract',
+  Invoice: 'Invoice',
+  Payment: 'Payment'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -213,10 +216,66 @@ export const SpaceScalarFieldEnum = {
   spaceNumber: 'spaceNumber',
   areaSqm: 'areaSqm',
   baseRent: 'baseRent',
-  status: 'status'
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type SpaceScalarFieldEnum = (typeof SpaceScalarFieldEnum)[keyof typeof SpaceScalarFieldEnum]
+
+
+export const ContractScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  spaceId: 'spaceId',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  rentAmount: 'rentAmount',
+  securityDeposit: 'securityDeposit',
+  status: 'status',
+  rentFrequency: 'rentFrequency',
+  escalationType: 'escalationType',
+  escalationRate: 'escalationRate',
+  escalationFrequency: 'escalationFrequency',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ContractScalarFieldEnum = (typeof ContractScalarFieldEnum)[keyof typeof ContractScalarFieldEnum]
+
+
+export const InvoiceScalarFieldEnum = {
+  id: 'id',
+  contractId: 'contractId',
+  invoiceNumber: 'invoiceNumber',
+  type: 'type',
+  issueDate: 'issueDate',
+  dueDate: 'dueDate',
+  periodStart: 'periodStart',
+  periodEnd: 'periodEnd',
+  subtotal: 'subtotal',
+  lateFee: 'lateFee',
+  discount: 'discount',
+  totalAmount: 'totalAmount',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InvoiceScalarFieldEnum = (typeof InvoiceScalarFieldEnum)[keyof typeof InvoiceScalarFieldEnum]
+
+
+export const PaymentScalarFieldEnum = {
+  id: 'id',
+  invoiceId: 'invoiceId',
+  amount: 'amount',
+  paymentDate: 'paymentDate',
+  method: 'method',
+  referenceNumber: 'referenceNumber',
+  createdAt: 'createdAt'
+} as const
+
+export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
 
 
 export const SortOrder = {

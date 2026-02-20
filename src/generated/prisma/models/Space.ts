@@ -47,6 +47,8 @@ export type SpaceMinAggregateOutputType = {
   areaSqm: runtime.Decimal | null
   baseRent: runtime.Decimal | null
   status: $Enums.SpaceStatus | null
+  createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type SpaceMaxAggregateOutputType = {
@@ -56,6 +58,8 @@ export type SpaceMaxAggregateOutputType = {
   areaSqm: runtime.Decimal | null
   baseRent: runtime.Decimal | null
   status: $Enums.SpaceStatus | null
+  createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type SpaceCountAggregateOutputType = {
@@ -65,6 +69,8 @@ export type SpaceCountAggregateOutputType = {
   areaSqm: number
   baseRent: number
   status: number
+  createdAt: number
+  updatedAt: number
   _all: number
 }
 
@@ -90,6 +96,8 @@ export type SpaceMinAggregateInputType = {
   areaSqm?: true
   baseRent?: true
   status?: true
+  createdAt?: true
+  updatedAt?: true
 }
 
 export type SpaceMaxAggregateInputType = {
@@ -99,6 +107,8 @@ export type SpaceMaxAggregateInputType = {
   areaSqm?: true
   baseRent?: true
   status?: true
+  createdAt?: true
+  updatedAt?: true
 }
 
 export type SpaceCountAggregateInputType = {
@@ -108,6 +118,8 @@ export type SpaceCountAggregateInputType = {
   areaSqm?: true
   baseRent?: true
   status?: true
+  createdAt?: true
+  updatedAt?: true
   _all?: true
 }
 
@@ -204,6 +216,8 @@ export type SpaceGroupByOutputType = {
   areaSqm: runtime.Decimal | null
   baseRent: runtime.Decimal | null
   status: $Enums.SpaceStatus
+  createdAt: Date
+  updatedAt: Date
   _count: SpaceCountAggregateOutputType | null
   _avg: SpaceAvgAggregateOutputType | null
   _sum: SpaceSumAggregateOutputType | null
@@ -236,7 +250,10 @@ export type SpaceWhereInput = {
   areaSqm?: Prisma.DecimalNullableFilter<"Space"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   baseRent?: Prisma.DecimalNullableFilter<"Space"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumSpaceStatusFilter<"Space"> | $Enums.SpaceStatus
+  createdAt?: Prisma.DateTimeFilter<"Space"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Space"> | Date | string
   floor?: Prisma.XOR<Prisma.FloorScalarRelationFilter, Prisma.FloorWhereInput>
+  contracts?: Prisma.ContractListRelationFilter
 }
 
 export type SpaceOrderByWithRelationInput = {
@@ -246,7 +263,10 @@ export type SpaceOrderByWithRelationInput = {
   areaSqm?: Prisma.SortOrderInput | Prisma.SortOrder
   baseRent?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   floor?: Prisma.FloorOrderByWithRelationInput
+  contracts?: Prisma.ContractOrderByRelationAggregateInput
 }
 
 export type SpaceWhereUniqueInput = Prisma.AtLeast<{
@@ -259,7 +279,10 @@ export type SpaceWhereUniqueInput = Prisma.AtLeast<{
   areaSqm?: Prisma.DecimalNullableFilter<"Space"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   baseRent?: Prisma.DecimalNullableFilter<"Space"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumSpaceStatusFilter<"Space"> | $Enums.SpaceStatus
+  createdAt?: Prisma.DateTimeFilter<"Space"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Space"> | Date | string
   floor?: Prisma.XOR<Prisma.FloorScalarRelationFilter, Prisma.FloorWhereInput>
+  contracts?: Prisma.ContractListRelationFilter
 }, "id" | "spaceNumber">
 
 export type SpaceOrderByWithAggregationInput = {
@@ -269,6 +292,8 @@ export type SpaceOrderByWithAggregationInput = {
   areaSqm?: Prisma.SortOrderInput | Prisma.SortOrder
   baseRent?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _count?: Prisma.SpaceCountOrderByAggregateInput
   _avg?: Prisma.SpaceAvgOrderByAggregateInput
   _max?: Prisma.SpaceMaxOrderByAggregateInput
@@ -286,6 +311,8 @@ export type SpaceScalarWhereWithAggregatesInput = {
   areaSqm?: Prisma.DecimalNullableWithAggregatesFilter<"Space"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   baseRent?: Prisma.DecimalNullableWithAggregatesFilter<"Space"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumSpaceStatusWithAggregatesFilter<"Space"> | $Enums.SpaceStatus
+  createdAt?: Prisma.DateTimeWithAggregatesFilter<"Space"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Space"> | Date | string
 }
 
 export type SpaceCreateInput = {
@@ -293,7 +320,10 @@ export type SpaceCreateInput = {
   areaSqm?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   baseRent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.SpaceStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
   floor: Prisma.FloorCreateNestedOneWithoutSpacesInput
+  contracts?: Prisma.ContractCreateNestedManyWithoutSpaceInput
 }
 
 export type SpaceUncheckedCreateInput = {
@@ -303,6 +333,9 @@ export type SpaceUncheckedCreateInput = {
   areaSqm?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   baseRent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.SpaceStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  contracts?: Prisma.ContractUncheckedCreateNestedManyWithoutSpaceInput
 }
 
 export type SpaceUpdateInput = {
@@ -310,7 +343,10 @@ export type SpaceUpdateInput = {
   areaSqm?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   baseRent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumSpaceStatusFieldUpdateOperationsInput | $Enums.SpaceStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   floor?: Prisma.FloorUpdateOneRequiredWithoutSpacesNestedInput
+  contracts?: Prisma.ContractUpdateManyWithoutSpaceNestedInput
 }
 
 export type SpaceUncheckedUpdateInput = {
@@ -320,6 +356,9 @@ export type SpaceUncheckedUpdateInput = {
   areaSqm?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   baseRent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumSpaceStatusFieldUpdateOperationsInput | $Enums.SpaceStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  contracts?: Prisma.ContractUncheckedUpdateManyWithoutSpaceNestedInput
 }
 
 export type SpaceCreateManyInput = {
@@ -329,6 +368,8 @@ export type SpaceCreateManyInput = {
   areaSqm?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   baseRent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.SpaceStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type SpaceUpdateManyMutationInput = {
@@ -336,6 +377,8 @@ export type SpaceUpdateManyMutationInput = {
   areaSqm?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   baseRent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumSpaceStatusFieldUpdateOperationsInput | $Enums.SpaceStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SpaceUncheckedUpdateManyInput = {
@@ -345,6 +388,8 @@ export type SpaceUncheckedUpdateManyInput = {
   areaSqm?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   baseRent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumSpaceStatusFieldUpdateOperationsInput | $Enums.SpaceStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SpaceListRelationFilter = {
@@ -364,6 +409,8 @@ export type SpaceCountOrderByAggregateInput = {
   areaSqm?: Prisma.SortOrder
   baseRent?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type SpaceAvgOrderByAggregateInput = {
@@ -380,6 +427,8 @@ export type SpaceMaxOrderByAggregateInput = {
   areaSqm?: Prisma.SortOrder
   baseRent?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type SpaceMinOrderByAggregateInput = {
@@ -389,6 +438,8 @@ export type SpaceMinOrderByAggregateInput = {
   areaSqm?: Prisma.SortOrder
   baseRent?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type SpaceSumOrderByAggregateInput = {
@@ -396,6 +447,11 @@ export type SpaceSumOrderByAggregateInput = {
   floorId?: Prisma.SortOrder
   areaSqm?: Prisma.SortOrder
   baseRent?: Prisma.SortOrder
+}
+
+export type SpaceScalarRelationFilter = {
+  is?: Prisma.SpaceWhereInput
+  isNot?: Prisma.SpaceWhereInput
 }
 
 export type SpaceCreateNestedManyWithoutFloorInput = {
@@ -452,11 +508,28 @@ export type EnumSpaceStatusFieldUpdateOperationsInput = {
   set?: $Enums.SpaceStatus
 }
 
+export type SpaceCreateNestedOneWithoutContractsInput = {
+  create?: Prisma.XOR<Prisma.SpaceCreateWithoutContractsInput, Prisma.SpaceUncheckedCreateWithoutContractsInput>
+  connectOrCreate?: Prisma.SpaceCreateOrConnectWithoutContractsInput
+  connect?: Prisma.SpaceWhereUniqueInput
+}
+
+export type SpaceUpdateOneRequiredWithoutContractsNestedInput = {
+  create?: Prisma.XOR<Prisma.SpaceCreateWithoutContractsInput, Prisma.SpaceUncheckedCreateWithoutContractsInput>
+  connectOrCreate?: Prisma.SpaceCreateOrConnectWithoutContractsInput
+  upsert?: Prisma.SpaceUpsertWithoutContractsInput
+  connect?: Prisma.SpaceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SpaceUpdateToOneWithWhereWithoutContractsInput, Prisma.SpaceUpdateWithoutContractsInput>, Prisma.SpaceUncheckedUpdateWithoutContractsInput>
+}
+
 export type SpaceCreateWithoutFloorInput = {
   spaceNumber: string
   areaSqm?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   baseRent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.SpaceStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  contracts?: Prisma.ContractCreateNestedManyWithoutSpaceInput
 }
 
 export type SpaceUncheckedCreateWithoutFloorInput = {
@@ -465,6 +538,9 @@ export type SpaceUncheckedCreateWithoutFloorInput = {
   areaSqm?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   baseRent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.SpaceStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  contracts?: Prisma.ContractUncheckedCreateNestedManyWithoutSpaceInput
 }
 
 export type SpaceCreateOrConnectWithoutFloorInput = {
@@ -503,6 +579,66 @@ export type SpaceScalarWhereInput = {
   areaSqm?: Prisma.DecimalNullableFilter<"Space"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   baseRent?: Prisma.DecimalNullableFilter<"Space"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumSpaceStatusFilter<"Space"> | $Enums.SpaceStatus
+  createdAt?: Prisma.DateTimeFilter<"Space"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Space"> | Date | string
+}
+
+export type SpaceCreateWithoutContractsInput = {
+  spaceNumber: string
+  areaSqm?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  baseRent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: $Enums.SpaceStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  floor: Prisma.FloorCreateNestedOneWithoutSpacesInput
+}
+
+export type SpaceUncheckedCreateWithoutContractsInput = {
+  id?: number
+  floorId: number
+  spaceNumber: string
+  areaSqm?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  baseRent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: $Enums.SpaceStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type SpaceCreateOrConnectWithoutContractsInput = {
+  where: Prisma.SpaceWhereUniqueInput
+  create: Prisma.XOR<Prisma.SpaceCreateWithoutContractsInput, Prisma.SpaceUncheckedCreateWithoutContractsInput>
+}
+
+export type SpaceUpsertWithoutContractsInput = {
+  update: Prisma.XOR<Prisma.SpaceUpdateWithoutContractsInput, Prisma.SpaceUncheckedUpdateWithoutContractsInput>
+  create: Prisma.XOR<Prisma.SpaceCreateWithoutContractsInput, Prisma.SpaceUncheckedCreateWithoutContractsInput>
+  where?: Prisma.SpaceWhereInput
+}
+
+export type SpaceUpdateToOneWithWhereWithoutContractsInput = {
+  where?: Prisma.SpaceWhereInput
+  data: Prisma.XOR<Prisma.SpaceUpdateWithoutContractsInput, Prisma.SpaceUncheckedUpdateWithoutContractsInput>
+}
+
+export type SpaceUpdateWithoutContractsInput = {
+  spaceNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  areaSqm?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  baseRent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: Prisma.EnumSpaceStatusFieldUpdateOperationsInput | $Enums.SpaceStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  floor?: Prisma.FloorUpdateOneRequiredWithoutSpacesNestedInput
+}
+
+export type SpaceUncheckedUpdateWithoutContractsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  floorId?: Prisma.IntFieldUpdateOperationsInput | number
+  spaceNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  areaSqm?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  baseRent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: Prisma.EnumSpaceStatusFieldUpdateOperationsInput | $Enums.SpaceStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SpaceCreateManyFloorInput = {
@@ -511,6 +647,8 @@ export type SpaceCreateManyFloorInput = {
   areaSqm?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   baseRent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.SpaceStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type SpaceUpdateWithoutFloorInput = {
@@ -518,6 +656,9 @@ export type SpaceUpdateWithoutFloorInput = {
   areaSqm?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   baseRent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumSpaceStatusFieldUpdateOperationsInput | $Enums.SpaceStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  contracts?: Prisma.ContractUpdateManyWithoutSpaceNestedInput
 }
 
 export type SpaceUncheckedUpdateWithoutFloorInput = {
@@ -526,6 +667,9 @@ export type SpaceUncheckedUpdateWithoutFloorInput = {
   areaSqm?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   baseRent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumSpaceStatusFieldUpdateOperationsInput | $Enums.SpaceStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  contracts?: Prisma.ContractUncheckedUpdateManyWithoutSpaceNestedInput
 }
 
 export type SpaceUncheckedUpdateManyWithoutFloorInput = {
@@ -534,8 +678,39 @@ export type SpaceUncheckedUpdateManyWithoutFloorInput = {
   areaSqm?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   baseRent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumSpaceStatusFieldUpdateOperationsInput | $Enums.SpaceStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type SpaceCountOutputType
+ */
+
+export type SpaceCountOutputType = {
+  contracts: number
+}
+
+export type SpaceCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  contracts?: boolean | SpaceCountOutputTypeCountContractsArgs
+}
+
+/**
+ * SpaceCountOutputType without action
+ */
+export type SpaceCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SpaceCountOutputType
+   */
+  select?: Prisma.SpaceCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * SpaceCountOutputType without action
+ */
+export type SpaceCountOutputTypeCountContractsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ContractWhereInput
+}
 
 
 export type SpaceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -545,7 +720,11 @@ export type SpaceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   areaSqm?: boolean
   baseRent?: boolean
   status?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
   floor?: boolean | Prisma.FloorDefaultArgs<ExtArgs>
+  contracts?: boolean | Prisma.Space$contractsArgs<ExtArgs>
+  _count?: boolean | Prisma.SpaceCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["space"]>
 
 export type SpaceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -555,6 +734,8 @@ export type SpaceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   areaSqm?: boolean
   baseRent?: boolean
   status?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
   floor?: boolean | Prisma.FloorDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["space"]>
 
@@ -565,6 +746,8 @@ export type SpaceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   areaSqm?: boolean
   baseRent?: boolean
   status?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
   floor?: boolean | Prisma.FloorDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["space"]>
 
@@ -575,11 +758,15 @@ export type SpaceSelectScalar = {
   areaSqm?: boolean
   baseRent?: boolean
   status?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
 }
 
-export type SpaceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "floorId" | "spaceNumber" | "areaSqm" | "baseRent" | "status", ExtArgs["result"]["space"]>
+export type SpaceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "floorId" | "spaceNumber" | "areaSqm" | "baseRent" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["space"]>
 export type SpaceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   floor?: boolean | Prisma.FloorDefaultArgs<ExtArgs>
+  contracts?: boolean | Prisma.Space$contractsArgs<ExtArgs>
+  _count?: boolean | Prisma.SpaceCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SpaceIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   floor?: boolean | Prisma.FloorDefaultArgs<ExtArgs>
@@ -592,6 +779,7 @@ export type $SpacePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   name: "Space"
   objects: {
     floor: Prisma.$FloorPayload<ExtArgs>
+    contracts: Prisma.$ContractPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -600,6 +788,8 @@ export type $SpacePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     areaSqm: runtime.Decimal | null
     baseRent: runtime.Decimal | null
     status: $Enums.SpaceStatus
+    createdAt: Date
+    updatedAt: Date
   }, ExtArgs["result"]["space"]>
   composites: {}
 }
@@ -995,6 +1185,7 @@ readonly fields: SpaceFieldRefs;
 export interface Prisma__SpaceClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   floor<T extends Prisma.FloorDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FloorDefaultArgs<ExtArgs>>): Prisma.Prisma__FloorClient<runtime.Types.Result.GetResult<Prisma.$FloorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  contracts<T extends Prisma.Space$contractsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Space$contractsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ContractPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1030,6 +1221,8 @@ export interface SpaceFieldRefs {
   readonly areaSqm: Prisma.FieldRef<"Space", 'Decimal'>
   readonly baseRent: Prisma.FieldRef<"Space", 'Decimal'>
   readonly status: Prisma.FieldRef<"Space", 'SpaceStatus'>
+  readonly createdAt: Prisma.FieldRef<"Space", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"Space", 'DateTime'>
 }
     
 
@@ -1423,6 +1616,30 @@ export type SpaceDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Limit how many Spaces to delete.
    */
   limit?: number
+}
+
+/**
+ * Space.contracts
+ */
+export type Space$contractsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Contract
+   */
+  select?: Prisma.ContractSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Contract
+   */
+  omit?: Prisma.ContractOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContractInclude<ExtArgs> | null
+  where?: Prisma.ContractWhereInput
+  orderBy?: Prisma.ContractOrderByWithRelationInput | Prisma.ContractOrderByWithRelationInput[]
+  cursor?: Prisma.ContractWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ContractScalarFieldEnum | Prisma.ContractScalarFieldEnum[]
 }
 
 /**

@@ -286,6 +286,7 @@ export type TenantWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Tenant"> | Date | string
   industry?: Prisma.XOR<Prisma.IndustryScalarRelationFilter, Prisma.IndustryWhereInput>
   tenantContacts?: Prisma.TenantContactListRelationFilter
+  contracts?: Prisma.ContractListRelationFilter
 }
 
 export type TenantOrderByWithRelationInput = {
@@ -304,6 +305,7 @@ export type TenantOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   industry?: Prisma.IndustryOrderByWithRelationInput
   tenantContacts?: Prisma.TenantContactOrderByRelationAggregateInput
+  contracts?: Prisma.ContractOrderByRelationAggregateInput
 }
 
 export type TenantWhereUniqueInput = Prisma.AtLeast<{
@@ -325,6 +327,7 @@ export type TenantWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Tenant"> | Date | string
   industry?: Prisma.XOR<Prisma.IndustryScalarRelationFilter, Prisma.IndustryWhereInput>
   tenantContacts?: Prisma.TenantContactListRelationFilter
+  contracts?: Prisma.ContractListRelationFilter
 }, "id" | "phone">
 
 export type TenantOrderByWithAggregationInput = {
@@ -381,6 +384,7 @@ export type TenantCreateInput = {
   updatedAt?: Date | string
   industry: Prisma.IndustryCreateNestedOneWithoutTenantsInput
   tenantContacts?: Prisma.TenantContactCreateNestedManyWithoutTenantInput
+  contracts?: Prisma.ContractCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateInput = {
@@ -398,6 +402,7 @@ export type TenantUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   tenantContacts?: Prisma.TenantContactUncheckedCreateNestedManyWithoutTenantInput
+  contracts?: Prisma.ContractUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUpdateInput = {
@@ -414,6 +419,7 @@ export type TenantUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   industry?: Prisma.IndustryUpdateOneRequiredWithoutTenantsNestedInput
   tenantContacts?: Prisma.TenantContactUpdateManyWithoutTenantNestedInput
+  contracts?: Prisma.ContractUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateInput = {
@@ -431,6 +437,7 @@ export type TenantUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenantContacts?: Prisma.TenantContactUncheckedUpdateManyWithoutTenantNestedInput
+  contracts?: Prisma.ContractUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateManyInput = {
@@ -616,6 +623,20 @@ export type TenantUpdateOneRequiredWithoutTenantContactsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutTenantContactsInput, Prisma.TenantUpdateWithoutTenantContactsInput>, Prisma.TenantUncheckedUpdateWithoutTenantContactsInput>
 }
 
+export type TenantCreateNestedOneWithoutContractsInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutContractsInput, Prisma.TenantUncheckedCreateWithoutContractsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutContractsInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutContractsNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutContractsInput, Prisma.TenantUncheckedCreateWithoutContractsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutContractsInput
+  upsert?: Prisma.TenantUpsertWithoutContractsInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutContractsInput, Prisma.TenantUpdateWithoutContractsInput>, Prisma.TenantUncheckedUpdateWithoutContractsInput>
+}
+
 export type TenantCreateWithoutIndustryInput = {
   legalName: string
   tradeName?: string | null
@@ -629,6 +650,7 @@ export type TenantCreateWithoutIndustryInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   tenantContacts?: Prisma.TenantContactCreateNestedManyWithoutTenantInput
+  contracts?: Prisma.ContractCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutIndustryInput = {
@@ -645,6 +667,7 @@ export type TenantUncheckedCreateWithoutIndustryInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   tenantContacts?: Prisma.TenantContactUncheckedCreateNestedManyWithoutTenantInput
+  contracts?: Prisma.ContractUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutIndustryInput = {
@@ -705,6 +728,7 @@ export type TenantCreateWithoutTenantContactsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   industry: Prisma.IndustryCreateNestedOneWithoutTenantsInput
+  contracts?: Prisma.ContractCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutTenantContactsInput = {
@@ -721,6 +745,7 @@ export type TenantUncheckedCreateWithoutTenantContactsInput = {
   status?: $Enums.TenantStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  contracts?: Prisma.ContractUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutTenantContactsInput = {
@@ -752,6 +777,7 @@ export type TenantUpdateWithoutTenantContactsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   industry?: Prisma.IndustryUpdateOneRequiredWithoutTenantsNestedInput
+  contracts?: Prisma.ContractUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutTenantContactsInput = {
@@ -768,6 +794,89 @@ export type TenantUncheckedUpdateWithoutTenantContactsInput = {
   status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  contracts?: Prisma.ContractUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutContractsInput = {
+  legalName: string
+  tradeName?: string | null
+  registrationNo?: string | null
+  taxId?: string | null
+  phone?: string | null
+  email?: string | null
+  address?: string | null
+  tenantType: $Enums.TenantType
+  status?: $Enums.TenantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  industry: Prisma.IndustryCreateNestedOneWithoutTenantsInput
+  tenantContacts?: Prisma.TenantContactCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutContractsInput = {
+  id?: number
+  legalName: string
+  tradeName?: string | null
+  registrationNo?: string | null
+  taxId?: string | null
+  phone?: string | null
+  email?: string | null
+  address?: string | null
+  industryId: number
+  tenantType: $Enums.TenantType
+  status?: $Enums.TenantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenantContacts?: Prisma.TenantContactUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutContractsInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutContractsInput, Prisma.TenantUncheckedCreateWithoutContractsInput>
+}
+
+export type TenantUpsertWithoutContractsInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutContractsInput, Prisma.TenantUncheckedUpdateWithoutContractsInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutContractsInput, Prisma.TenantUncheckedCreateWithoutContractsInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutContractsInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutContractsInput, Prisma.TenantUncheckedUpdateWithoutContractsInput>
+}
+
+export type TenantUpdateWithoutContractsInput = {
+  legalName?: Prisma.StringFieldUpdateOperationsInput | string
+  tradeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registrationNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tenantType?: Prisma.EnumTenantTypeFieldUpdateOperationsInput | $Enums.TenantType
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  industry?: Prisma.IndustryUpdateOneRequiredWithoutTenantsNestedInput
+  tenantContacts?: Prisma.TenantContactUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutContractsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  legalName?: Prisma.StringFieldUpdateOperationsInput | string
+  tradeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registrationNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industryId?: Prisma.IntFieldUpdateOperationsInput | number
+  tenantType?: Prisma.EnumTenantTypeFieldUpdateOperationsInput | $Enums.TenantType
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenantContacts?: Prisma.TenantContactUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateManyIndustryInput = {
@@ -798,6 +907,7 @@ export type TenantUpdateWithoutIndustryInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenantContacts?: Prisma.TenantContactUpdateManyWithoutTenantNestedInput
+  contracts?: Prisma.ContractUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutIndustryInput = {
@@ -814,6 +924,7 @@ export type TenantUncheckedUpdateWithoutIndustryInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenantContacts?: Prisma.TenantContactUncheckedUpdateManyWithoutTenantNestedInput
+  contracts?: Prisma.ContractUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateManyWithoutIndustryInput = {
@@ -838,10 +949,12 @@ export type TenantUncheckedUpdateManyWithoutIndustryInput = {
 
 export type TenantCountOutputType = {
   tenantContacts: number
+  contracts: number
 }
 
 export type TenantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenantContacts?: boolean | TenantCountOutputTypeCountTenantContactsArgs
+  contracts?: boolean | TenantCountOutputTypeCountContractsArgs
 }
 
 /**
@@ -861,6 +974,13 @@ export type TenantCountOutputTypeCountTenantContactsArgs<ExtArgs extends runtime
   where?: Prisma.TenantContactWhereInput
 }
 
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountContractsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ContractWhereInput
+}
+
 
 export type TenantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -878,6 +998,7 @@ export type TenantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   updatedAt?: boolean
   industry?: boolean | Prisma.IndustryDefaultArgs<ExtArgs>
   tenantContacts?: boolean | Prisma.Tenant$tenantContactsArgs<ExtArgs>
+  contracts?: boolean | Prisma.Tenant$contractsArgs<ExtArgs>
   _count?: boolean | Prisma.TenantCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tenant"]>
 
@@ -935,6 +1056,7 @@ export type TenantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 export type TenantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   industry?: boolean | Prisma.IndustryDefaultArgs<ExtArgs>
   tenantContacts?: boolean | Prisma.Tenant$tenantContactsArgs<ExtArgs>
+  contracts?: boolean | Prisma.Tenant$contractsArgs<ExtArgs>
   _count?: boolean | Prisma.TenantCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TenantIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -949,6 +1071,7 @@ export type $TenantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   objects: {
     industry: Prisma.$IndustryPayload<ExtArgs>
     tenantContacts: Prisma.$TenantContactPayload<ExtArgs>[]
+    contracts: Prisma.$ContractPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1360,6 +1483,7 @@ export interface Prisma__TenantClient<T, Null = never, ExtArgs extends runtime.T
   readonly [Symbol.toStringTag]: "PrismaPromise"
   industry<T extends Prisma.IndustryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.IndustryDefaultArgs<ExtArgs>>): Prisma.Prisma__IndustryClient<runtime.Types.Result.GetResult<Prisma.$IndustryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   tenantContacts<T extends Prisma.Tenant$tenantContactsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$tenantContactsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TenantContactPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  contracts<T extends Prisma.Tenant$contractsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$contractsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ContractPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1819,6 +1943,30 @@ export type Tenant$tenantContactsArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.TenantContactScalarFieldEnum | Prisma.TenantContactScalarFieldEnum[]
+}
+
+/**
+ * Tenant.contracts
+ */
+export type Tenant$contractsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Contract
+   */
+  select?: Prisma.ContractSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Contract
+   */
+  omit?: Prisma.ContractOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContractInclude<ExtArgs> | null
+  where?: Prisma.ContractWhereInput
+  orderBy?: Prisma.ContractOrderByWithRelationInput | Prisma.ContractOrderByWithRelationInput[]
+  cursor?: Prisma.ContractWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ContractScalarFieldEnum | Prisma.ContractScalarFieldEnum[]
 }
 
 /**

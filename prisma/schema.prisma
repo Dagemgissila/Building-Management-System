@@ -109,12 +109,7 @@ enum TenantStatus {
   ACTIVE
   INACTIVE
   SUSPENDED
-  BLACKLISTED
-  EVICTED
-  BANKRUPT
 }
-
-
 
 enum TenantType {
   COMPANY
@@ -153,6 +148,7 @@ model Tenant {
   updatedAt DateTime @updatedAt
 
   tenantContacts TenantContact[]
+  contracts      Contract[]
 }
 
 enum TenantRole {
@@ -168,7 +164,7 @@ model TenantContact {
   id Int @id @default(autoincrement())
 
   tenantId Int
-  tenant   Tenant @relation(fields: [tenantId], references: [id],onDelete: Cascade)
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
   name      String
   role      TenantRole @default(MANAGER)
@@ -196,12 +192,131 @@ enum SpaceStatus {
 
 model Space {
   id          Int      @id @default(autoincrement())
-  floor       Floor    @relation(fields: [floorId], references: [id],onDelete: Cascade)
+  floor       Floor    @relation(fields: [floorId], references: [id], onDelete: Cascade)
   floorId     Int
   spaceNumber String   @unique
   areaSqm     Decimal? @db.Decimal(10, 2)
 
-  baseRent Decimal?    @db.Decimal(12, 2)
-  status   SpaceStatus @default(AVAILABLE)
+  baseRent  Decimal?    @db.Decimal(12, 2)
+  status    SpaceStatus @default(AVAILABLE)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  contracts Contract[]
+}
 
+enum ContractStatus {
+  ACTIVE
+  TERMINATED
+  EXPIRED
+  SUSPENDED
+  PENDING
+}
+
+enum RentFrequency {
+  MONTHLY
+  QUARTERLY
+  SEMI_ANNUAL
+  ANNUAL
+}
+
+enum EscalationType {
+  NONE
+  PERCENTAGE
+  FIXED_AMOUNT
+}
+
+model Contract {
+  id Int @id @default(autoincrement())
+
+  tenantId Int
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  spaceId Int
+  space   Space @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+
+  startDate DateTime
+  endDate   DateTime?
+
+  rentAmount      Decimal @db.Decimal(12, 2)
+  securityDeposit Decimal @db.Decimal(12, 2)
+
+  status ContractStatus @default(ACTIVE)
+
+  rentFrequency RentFrequency
+
+  escalationType      EscalationType @default(NONE)
+  escalationRate      Decimal?       @db.Decimal(5, 2)
+  escalationFrequency RentFrequency?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  invoices Invoice[]
+}
+
+enum InvoiceType {
+  RENT
+  SECURITY_DEPOSIT
+  UTILITY
+  MAINTENANCE
+  ESCALATION
+  OTHER
+}
+
+enum InvoiceStatus {
+  PENDING
+  PARTIALLY_PAID
+  PAID
+  OVERDUE
+  CANCELLED
+}
+
+model Invoice {
+  id Int @id @default(autoincrement())
+
+  contractId Int
+  contract   Contract @relation(fields: [contractId], references: [id], onDelete: Cascade)
+
+  invoiceNumber String @unique
+
+  type InvoiceType
+
+  issueDate DateTime @default(now())
+  dueDate   DateTime
+
+  periodStart DateTime
+  periodEnd   DateTime
+
+  subtotal    Decimal  @db.Decimal(12, 2)
+  lateFee     Decimal? @db.Decimal(12, 2)
+  discount    Decimal? @db.Decimal(12, 2)
+  totalAmount Decimal  @db.Decimal(12, 2)
+
+  status InvoiceStatus @default(PENDING)
+
+  payments Payment[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum PaymentMethod {
+  CASH
+  CBE
+}
+
+model Payment {
+  id Int @id @default(autoincrement())
+
+  invoiceId Int
+  invoice   Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  amount Decimal @db.Decimal(12, 2)
+
+  paymentDate DateTime      @default(now())
+  method      PaymentMethod
+
+  referenceNumber String?
+
+  createdAt DateTime @default(now())
 }

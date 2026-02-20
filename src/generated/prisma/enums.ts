@@ -21,10 +21,7 @@ export const TenantStatus = {
   PROSPECTIVE: 'PROSPECTIVE',
   ACTIVE: 'ACTIVE',
   INACTIVE: 'INACTIVE',
-  SUSPENDED: 'SUSPENDED',
-  BLACKLISTED: 'BLACKLISTED',
-  EVICTED: 'EVICTED',
-  BANKRUPT: 'BANKRUPT'
+  SUSPENDED: 'SUSPENDED'
 } as const
 
 export type TenantStatus = (typeof TenantStatus)[keyof typeof TenantStatus]
@@ -60,3 +57,64 @@ export const SpaceStatus = {
 } as const
 
 export type SpaceStatus = (typeof SpaceStatus)[keyof typeof SpaceStatus]
+
+
+export const ContractStatus = {
+  ACTIVE: 'ACTIVE',
+  TERMINATED: 'TERMINATED',
+  EXPIRED: 'EXPIRED',
+  SUSPENDED: 'SUSPENDED',
+  PENDING: 'PENDING'
+} as const
+
+export type ContractStatus = (typeof ContractStatus)[keyof typeof ContractStatus]
+
+
+export const RentFrequency = {
+  MONTHLY: 'MONTHLY',
+  QUARTERLY: 'QUARTERLY',
+  SEMI_ANNUAL: 'SEMI_ANNUAL',
+  ANNUAL: 'ANNUAL'
+} as const
+
+export type RentFrequency = (typeof RentFrequency)[keyof typeof RentFrequency]
+
+
+export const EscalationType = {
+  NONE: 'NONE',
+  PERCENTAGE: 'PERCENTAGE',
+  FIXED_AMOUNT: 'FIXED_AMOUNT'
+} as const
+
+export type EscalationType = (typeof EscalationType)[keyof typeof EscalationType]
+
+
+export const InvoiceType = {
+  RENT: 'RENT',
+  SECURITY_DEPOSIT: 'SECURITY_DEPOSIT',
+  UTILITY: 'UTILITY',
+  MAINTENANCE: 'MAINTENANCE',
+  ESCALATION: 'ESCALATION',
+  OTHER: 'OTHER'
+} as const
+
+export type InvoiceType = (typeof InvoiceType)[keyof typeof InvoiceType]
+
+
+export const InvoiceStatus = {
+  PENDING: 'PENDING',
+  PARTIALLY_PAID: 'PARTIALLY_PAID',
+  PAID: 'PAID',
+  OVERDUE: 'OVERDUE',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type InvoiceStatus = (typeof InvoiceStatus)[keyof typeof InvoiceStatus]
+
+
+export const PaymentMethod = {
+  CASH: 'CASH',
+  CBE: 'CBE'
+} as const
+
+export type PaymentMethod = (typeof PaymentMethod)[keyof typeof PaymentMethod]

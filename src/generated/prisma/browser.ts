@@ -77,3 +77,18 @@ export type Floor = Prisma.FloorModel
  * 
  */
 export type Space = Prisma.SpaceModel
+/**
+ * Model Contract
+ * 
+ */
+export type Contract = Prisma.ContractModel
+/**
+ * Model Invoice
+ * 
+ */
+export type Invoice = Prisma.InvoiceModel
+/**
+ * Model Payment
+ * 
+ */
+export type Payment = Prisma.PaymentModel
