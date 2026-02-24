@@ -16,13 +16,14 @@ const createRole = catchAsync(
     }
 );
 
-const getRoles = catchAsync(async (_: Request, res: Response, next: NextFunction) => {
-    const roles = await roleService.findAll();
+const getRoles = catchAsync(async (req: Request, res: Response, next: NextFunction) => {
+    const {data,meta} = await roleService.findAll(req.query);
 
     res.status(200).json({
         success: true,
         message: "Roles fetched successfully",
-        data: roles,
+        data,
+        meta
     });
 });
 

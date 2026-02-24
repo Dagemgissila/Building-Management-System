@@ -1,6 +1,7 @@
 import { prisma } from "@/config/database/db";
 import ApiError from "@/utils/apiError";
 import { SpaceDto, UpdateSpaceDto } from "../dtos/floorSpace.dto";
+import { paginate } from "@/constants/pagination";
 
 export const spaceService = {
     async create(data: SpaceDto) {
@@ -27,11 +28,14 @@ export const spaceService = {
         return prisma.space.create({ data });
     },
 
-    async findAll() {
-        return prisma.space.findMany({
-            include: {
-                floor: true,
-            },
+    async findAll(query:Record<string, any>={}) {
+        return paginate(prisma.space,query ,{
+                include: {
+                    floor: true,
+                },
+                allowedFilters:["status","floorId"],
+                searchFields:["spaceNumber"],
+                defaultSortField:"createdAt",
         });
     },
 

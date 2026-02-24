@@ -31,12 +31,12 @@ const getTenantById = catchAsync(
 
 const getTenants = catchAsync(
     async (req: Request, res: Response, next: NextFunction) => {
-        const tenants = await tenantService.findAll();
+        const tenants = await tenantService.findAll(req.query);
 
         res.status(200).json({
             success: true,
             message: "Tenants fetched successfully",
-            data: tenants,
+            ...tenants,
         });
     }
 );

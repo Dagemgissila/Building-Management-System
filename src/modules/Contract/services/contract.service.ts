@@ -2,6 +2,7 @@ import { prisma } from "@/config/database/db";
 import { CreateContractDto, UpdateContractDto } from "../dtos/contract.dtos";
 import ApiError from "@/utils/apiError";
 import { SpaceStatus } from "@/generated/prisma/enums";
+import { paginate } from "@/constants/pagination";
 
 export const contractService = {
 
@@ -36,8 +37,8 @@ export const contractService = {
 
 
 
-    async findAll() {
-        return prisma.contract.findMany({
+    async findAll(query: Record<string, any> = {}) {
+        return paginate(prisma.contract, query, {
             orderBy: { createdAt: "desc" },
             include: {
                 tenant: {
@@ -66,22 +67,12 @@ export const contractService = {
         const contract = await prisma.contract.findUnique({
             where: { id },
             include: {
-                tenant: {
-                    select: {
-                        id: true,
-                        legalName: true,
-                        tradeName: true,
-                        phone: true,
-                        status: true,
-                    },
-                },
-                space: {
-                    select: {
-                        id: true,
-                        spaceNumber: true,
-                        floor: { select: { id: true, name: true, level: true } },
-                    },
-                },
+                tenant:true,
+                space:{
+                    include:{   
+                        floor:true
+                    }
+                }
             },
         });
 

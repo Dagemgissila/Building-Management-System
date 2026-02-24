@@ -14,11 +14,11 @@ const createContract = catchAsync(async (req: Request<{}, {}, CreateContractDto>
 });
 
 const getContracts = catchAsync(async (req: Request, res: Response, next: NextFunction) => {
-    const contracts = await contractService.findAll();
+    const contracts = await contractService.findAll(req.query);
     res.status(200).json({
         success: true,
         message: "Contracts retrieved successfully",
-        data: contracts
+        ...contracts
     });
 });
 

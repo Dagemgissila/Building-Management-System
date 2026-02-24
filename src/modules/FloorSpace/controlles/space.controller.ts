@@ -16,13 +16,13 @@ const createSpace = catchAsync(
 );
 
 const getSpaces = catchAsync(
-    async (_req: Request, res: Response, next: NextFunction) => {
-        const spaces = await spaceService.findAll();
+    async (req: Request, res: Response, next: NextFunction) => {
+        const spaces = await spaceService.findAll(req.query);
 
         res.status(200).json({
             success: true,
             message: "Spaces fetched successfully",
-            data: spaces,
+            ...spaces,
         });
     }
 );

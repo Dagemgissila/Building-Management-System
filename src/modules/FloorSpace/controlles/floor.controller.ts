@@ -29,13 +29,13 @@ const getFloorById = catchAsync(
 );
 
 const getFloors = catchAsync(
-    async (_req: Request, res: Response, next: NextFunction) => {
-        const floors = await floorService.findAll();
+    async (req: Request, res: Response, next: NextFunction) => {
+        const floors = await floorService.findAll(req.query);
 
         res.status(200).json({
             success: true,
             message: "Floors fetched successfully",
-            data: floors,
+            ...floors,
         });
     }
 );

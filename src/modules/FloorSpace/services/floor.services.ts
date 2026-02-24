@@ -1,6 +1,7 @@
 import { prisma } from "@/config/database/db";
 import { FloorDto, UpdateFloorDto } from "../dtos/floorSpace.dto";
 import ApiError from "@/utils/apiError";
+import { paginate } from "@/constants/pagination";
 
 export const floorService = {
     async create(data: FloorDto) {
@@ -15,10 +16,11 @@ export const floorService = {
         return prisma.floor.create({ data });
     },
 
-    async findAll() {
-        return prisma.floor.findMany({
+    async findAll(query: Record<string, any> = {}) {
+        return paginate(prisma.floor,query,{
             orderBy: { level: "asc" },
-        });
+        })
+  
     },
 
     async findById(id: number) {

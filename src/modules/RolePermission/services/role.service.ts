@@ -1,6 +1,14 @@
 import { prisma } from "@/config/database/db";
 import ApiError from "@/utils/apiError";
 import { CreateRoleDto, UpdateRoleDto } from "../dtos/index.dtos";
+import { paginate } from "@/constants/pagination";
+import { Prisma } from "@/generated/prisma/client";
+
+type RoleWithPermissions = Prisma.RoleGetPayload<{
+    include: {
+        rolePermissions: { include: { permission: true } };
+    };
+}>;
 
 export const roleService = {
 
@@ -43,29 +51,37 @@ export const roleService = {
     },
 
 
-    async findAll() {
-        const roles = await prisma.role.findMany({
-            include: {
-                rolePermissions: {
-                    include: {
-                        permission: true
+    async findAll(query: Record<string, any>) {
+        const { data, meta } = await paginate<RoleWithPermissions>(
+            prisma.role as any,
+            query,
+            {
+                include: {
+                    rolePermissions: {
+                        include: {
+                            permission: true
+                        }
                     }
-                }
+                },
+                defaultSortField: "id"
             }
-        });
+        );
 
-
-        return roles.map(role => ({
+        const formattedData = data.map((role) => ({
             id: role.id,
             name: role.name,
             description: role.description,
-            permissions: role.rolePermissions.map(rp => ({
+            permissions: role.rolePermissions.map((rp) => ({
                 id: rp.permission.id,
                 name: rp.permission.name,
-                description: rp.permission.description
-
-            }))
+                description: rp.permission.description,
+            })),
         }));
+
+        return {
+            data: formattedData,
+            meta,
+        };
     },
 
     async findById(id: number) {

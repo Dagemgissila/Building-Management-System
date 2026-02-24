@@ -1,6 +1,7 @@
 import { prisma } from "@/config/database/db";
 import { CreateTenantDto, UpdateTenantDto } from "../dtos/tenant.dtos";
 import ApiError from "@/utils/apiError";
+import { paginate } from "@/constants/pagination";
 
 export const tenantService = {
     async create(data: CreateTenantDto) {
@@ -34,9 +35,10 @@ export const tenantService = {
         });
       },
 
-    async findAll() {
-        return await prisma.tenant.findMany({
+    async findAll(query:Record<string, any>) {
+        return paginate(prisma.tenant, query, {
             orderBy: { createdAt: "desc" },
+
         });
     },
 
