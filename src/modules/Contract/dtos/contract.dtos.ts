@@ -24,10 +24,6 @@ export const createContractSchema = z.object({
     .number( "Rent amount is required")
     .positive("Rent must be positive"),
 
-  securityDeposit: z
-    .number( "Security deposit is required")
-    .positive("Security deposit must be positive"),
-
   rentFrequency: z.nativeEnum(RentFrequency, "Rent frequency is required"),
 
   status: z.nativeEnum(ContractStatus).optional(),

@@ -319,3 +319,30 @@ model Payment {
 
   createdAt DateTime @default(now())
 }
+
+model AdminNotification {
+  id Int @id @default(autoincrement())
+
+  title   String
+  message String
+  isRead  Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  readAt    DateTime?
+}
+ model Expense{
+  id Int @id @default(autoincrement())
+
+ }
+
+ model Message{
+  id Int @id @default(autoincrement())
+
+  }
+
+  model Document{
+  id Int @id @default(autoincrement())
+  
+  }
+
+//document managemnt , exprense management
