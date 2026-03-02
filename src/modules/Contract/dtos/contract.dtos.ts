@@ -28,6 +28,8 @@ export const createContractSchema = z.object({
 
   status: z.nativeEnum(ContractStatus).optional(),
 
+  securityDeposit: z.number().nonnegative("Security deposit cannot be negative"),
+
   escalationType: z
     .nativeEnum(EscalationType)
     .optional(),

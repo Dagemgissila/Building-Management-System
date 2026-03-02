@@ -25,7 +25,7 @@ export const changePasswordSchema = z
 
 
 export const tokenSchema = z.object({
-    refreshToken: z.string("refresh token is required")
+    refreshToken: z.string("refresh token is required"),
 });
 
 export const resetPasswordSchema = z.object({

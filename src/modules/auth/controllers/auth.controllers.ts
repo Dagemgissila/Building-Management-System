@@ -4,6 +4,7 @@ import { AuthRequest, forgetPasswordDto, LoginDto, refreshDto, resetPasswordDto 
 import { authService } from "../services/auth.service";
 import { tokenService } from "../services/token.service";
 import { prisma } from "@/config/database/db";
+import { userService } from "@/modules/user/services/user.service";
 
 
 const login = catchAsync(async (req: Request<{}, {}, LoginDto>, res: Response) => {
@@ -41,11 +42,16 @@ const resetPassword = catchAsync(async (req: Request<{}, {}, resetPasswordDto>, 
     res.status(201).json({ message: "Password reset successful" })
 });
 
-const refreshToken = catchAsync(async (req: Request<{}, {}, refreshDto>, res: Response) => {
+const refreshToken = catchAsync(async (req: AuthRequest, res: Response) => {
     const { refreshToken } = req.body;
-    const tokens = await authService.refreshAuthToken({ refreshToken })
-    res.status(200).json({ tokens })
-});
+  
+    const data = await authService.refreshAuthToken({ refreshToken });
+  
+    const { password, ...rest } = data.user;
+    const userWithoutPassword = {...rest,phone_number: data.user.phone_number.toString(),};
+  
+    res.status(200).json({user: userWithoutPassword,tokens: data.tokens,permissions: data.permissions});
+  });
 
 const logout = catchAsync(async (req: AuthRequest, res: Response) => {
     await prisma.token.updateMany({
