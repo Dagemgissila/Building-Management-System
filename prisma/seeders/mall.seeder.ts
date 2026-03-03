@@ -43,9 +43,9 @@ export async function mallSeeder() {
 
     // 2️⃣ Floors
     const floors = [
-        { name: "Ground Floor", level: 0, totalSpace: 5 },
-        { name: "1st Floor", level: 1, totalSpace: 5 },
-        { name: "2nd Floor", level: 2, totalSpace: 12 },
+        { name: "Ground Floor", level: "1"},
+        { name: "1st Floor", level: "2"},
+        { name: "2nd Floor", level: "3"},
     ];
     const floorRecords = [];
     for (const floor of floors) {
@@ -59,7 +59,7 @@ export async function mallSeeder() {
     }
 
     for (const floor of floorRecords) {
-        for (let i = 1; i <= floor.totalSpace; i++) {
+        for (let i = 1; i <= 10; i++) {
             const spaceNumber = `${floor.level}${i.toString().padStart(2, "0")}`;
             await prisma.space.upsert({
                 where: { spaceNumber },

@@ -1,3 +1,4 @@
+import { SpaceStatus } from "@/generated/prisma/enums";
 import { z } from "zod";
 
 export const floorSchema = z.object({
@@ -6,14 +7,9 @@ export const floorSchema = z.object({
         .min(2, "Floor name must be at least 2 characters"),
 
     level: z
-        .number()
-        .int()
-        .min(-5, "Level can be basement (negative) or above ground"),
+        .string()
+        .min(1, "Level required"),
 
-    totalSpace: z
-        .number()
-        .int()
-        .positive("Total space must be a positive number"),
 });
 
 
@@ -37,3 +33,21 @@ export type FloorDto = z.infer<typeof floorSchema>;
 export type UpdateFloorDto = z.infer<typeof updateFloorSchema>;
 export type SpaceDto = z.infer<typeof spaceSchema>;
 export type UpdateSpaceDto = z.infer<typeof updateSpaceSchema>;
+
+
+export type FloorWithSpaces = {
+    id: number;
+    name: string;
+    level: string;
+    createdAt: Date;
+    updatedAt: Date;
+    spaces: {
+      id: number;
+      floorId: number;
+      spaceNumber: string;
+      status: SpaceStatus;
+      createdAt: Date;
+    updatedAt: Date;
+
+    }[];
+  };

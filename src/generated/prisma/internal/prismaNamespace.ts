@@ -1985,7 +1985,6 @@ export const FloorScalarFieldEnum = {
   id: 'id',
   name: 'name',
   level: 'level',
-  totalSpace: 'totalSpace',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

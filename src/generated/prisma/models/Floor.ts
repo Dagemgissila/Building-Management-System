@@ -28,21 +28,16 @@ export type AggregateFloor = {
 
 export type FloorAvgAggregateOutputType = {
   id: number | null
-  level: number | null
-  totalSpace: number | null
 }
 
 export type FloorSumAggregateOutputType = {
   id: number | null
-  level: number | null
-  totalSpace: number | null
 }
 
 export type FloorMinAggregateOutputType = {
   id: number | null
   name: string | null
-  level: number | null
-  totalSpace: number | null
+  level: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -50,8 +45,7 @@ export type FloorMinAggregateOutputType = {
 export type FloorMaxAggregateOutputType = {
   id: number | null
   name: string | null
-  level: number | null
-  totalSpace: number | null
+  level: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -60,7 +54,6 @@ export type FloorCountAggregateOutputType = {
   id: number
   name: number
   level: number
-  totalSpace: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -69,21 +62,16 @@ export type FloorCountAggregateOutputType = {
 
 export type FloorAvgAggregateInputType = {
   id?: true
-  level?: true
-  totalSpace?: true
 }
 
 export type FloorSumAggregateInputType = {
   id?: true
-  level?: true
-  totalSpace?: true
 }
 
 export type FloorMinAggregateInputType = {
   id?: true
   name?: true
   level?: true
-  totalSpace?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -92,7 +80,6 @@ export type FloorMaxAggregateInputType = {
   id?: true
   name?: true
   level?: true
-  totalSpace?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -101,7 +88,6 @@ export type FloorCountAggregateInputType = {
   id?: true
   name?: true
   level?: true
-  totalSpace?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -196,8 +182,7 @@ export type FloorGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type FloorGroupByOutputType = {
   id: number
   name: string
-  level: number
-  totalSpace: number
+  level: string
   createdAt: Date
   updatedAt: Date
   _count: FloorCountAggregateOutputType | null
@@ -228,8 +213,7 @@ export type FloorWhereInput = {
   NOT?: Prisma.FloorWhereInput | Prisma.FloorWhereInput[]
   id?: Prisma.IntFilter<"Floor"> | number
   name?: Prisma.StringFilter<"Floor"> | string
-  level?: Prisma.IntFilter<"Floor"> | number
-  totalSpace?: Prisma.IntFilter<"Floor"> | number
+  level?: Prisma.StringFilter<"Floor"> | string
   createdAt?: Prisma.DateTimeFilter<"Floor"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Floor"> | Date | string
   spaces?: Prisma.SpaceListRelationFilter
@@ -239,7 +223,6 @@ export type FloorOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   level?: Prisma.SortOrder
-  totalSpace?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   spaces?: Prisma.SpaceOrderByRelationAggregateInput
@@ -248,21 +231,19 @@ export type FloorOrderByWithRelationInput = {
 export type FloorWhereUniqueInput = Prisma.AtLeast<{
   id?: number
   name?: string
+  level?: string
   AND?: Prisma.FloorWhereInput | Prisma.FloorWhereInput[]
   OR?: Prisma.FloorWhereInput[]
   NOT?: Prisma.FloorWhereInput | Prisma.FloorWhereInput[]
-  level?: Prisma.IntFilter<"Floor"> | number
-  totalSpace?: Prisma.IntFilter<"Floor"> | number
   createdAt?: Prisma.DateTimeFilter<"Floor"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Floor"> | Date | string
   spaces?: Prisma.SpaceListRelationFilter
-}, "id" | "name">
+}, "id" | "name" | "level">
 
 export type FloorOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   level?: Prisma.SortOrder
-  totalSpace?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.FloorCountOrderByAggregateInput
@@ -278,16 +259,14 @@ export type FloorScalarWhereWithAggregatesInput = {
   NOT?: Prisma.FloorScalarWhereWithAggregatesInput | Prisma.FloorScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Floor"> | number
   name?: Prisma.StringWithAggregatesFilter<"Floor"> | string
-  level?: Prisma.IntWithAggregatesFilter<"Floor"> | number
-  totalSpace?: Prisma.IntWithAggregatesFilter<"Floor"> | number
+  level?: Prisma.StringWithAggregatesFilter<"Floor"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Floor"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Floor"> | Date | string
 }
 
 export type FloorCreateInput = {
   name: string
-  level: number
-  totalSpace: number
+  level: string
   createdAt?: Date | string
   updatedAt?: Date | string
   spaces?: Prisma.SpaceCreateNestedManyWithoutFloorInput
@@ -296,8 +275,7 @@ export type FloorCreateInput = {
 export type FloorUncheckedCreateInput = {
   id?: number
   name: string
-  level: number
-  totalSpace: number
+  level: string
   createdAt?: Date | string
   updatedAt?: Date | string
   spaces?: Prisma.SpaceUncheckedCreateNestedManyWithoutFloorInput
@@ -305,8 +283,7 @@ export type FloorUncheckedCreateInput = {
 
 export type FloorUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  level?: Prisma.IntFieldUpdateOperationsInput | number
-  totalSpace?: Prisma.IntFieldUpdateOperationsInput | number
+  level?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   spaces?: Prisma.SpaceUpdateManyWithoutFloorNestedInput
@@ -315,8 +292,7 @@ export type FloorUpdateInput = {
 export type FloorUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  level?: Prisma.IntFieldUpdateOperationsInput | number
-  totalSpace?: Prisma.IntFieldUpdateOperationsInput | number
+  level?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   spaces?: Prisma.SpaceUncheckedUpdateManyWithoutFloorNestedInput
@@ -325,16 +301,14 @@ export type FloorUncheckedUpdateInput = {
 export type FloorCreateManyInput = {
   id?: number
   name: string
-  level: number
-  totalSpace: number
+  level: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type FloorUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  level?: Prisma.IntFieldUpdateOperationsInput | number
-  totalSpace?: Prisma.IntFieldUpdateOperationsInput | number
+  level?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -342,8 +316,7 @@ export type FloorUpdateManyMutationInput = {
 export type FloorUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  level?: Prisma.IntFieldUpdateOperationsInput | number
-  totalSpace?: Prisma.IntFieldUpdateOperationsInput | number
+  level?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -352,22 +325,18 @@ export type FloorCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   level?: Prisma.SortOrder
-  totalSpace?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type FloorAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  level?: Prisma.SortOrder
-  totalSpace?: Prisma.SortOrder
 }
 
 export type FloorMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   level?: Prisma.SortOrder
-  totalSpace?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -376,15 +345,12 @@ export type FloorMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   level?: Prisma.SortOrder
-  totalSpace?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type FloorSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  level?: Prisma.SortOrder
-  totalSpace?: Prisma.SortOrder
 }
 
 export type FloorScalarRelationFilter = {
@@ -408,8 +374,7 @@ export type FloorUpdateOneRequiredWithoutSpacesNestedInput = {
 
 export type FloorCreateWithoutSpacesInput = {
   name: string
-  level: number
-  totalSpace: number
+  level: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -417,8 +382,7 @@ export type FloorCreateWithoutSpacesInput = {
 export type FloorUncheckedCreateWithoutSpacesInput = {
   id?: number
   name: string
-  level: number
-  totalSpace: number
+  level: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -441,8 +405,7 @@ export type FloorUpdateToOneWithWhereWithoutSpacesInput = {
 
 export type FloorUpdateWithoutSpacesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  level?: Prisma.IntFieldUpdateOperationsInput | number
-  totalSpace?: Prisma.IntFieldUpdateOperationsInput | number
+  level?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -450,8 +413,7 @@ export type FloorUpdateWithoutSpacesInput = {
 export type FloorUncheckedUpdateWithoutSpacesInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  level?: Prisma.IntFieldUpdateOperationsInput | number
-  totalSpace?: Prisma.IntFieldUpdateOperationsInput | number
+  level?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -491,7 +453,6 @@ export type FloorSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   id?: boolean
   name?: boolean
   level?: boolean
-  totalSpace?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   spaces?: boolean | Prisma.Floor$spacesArgs<ExtArgs>
@@ -502,7 +463,6 @@ export type FloorSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   id?: boolean
   name?: boolean
   level?: boolean
-  totalSpace?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["floor"]>
@@ -511,7 +471,6 @@ export type FloorSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   id?: boolean
   name?: boolean
   level?: boolean
-  totalSpace?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["floor"]>
@@ -520,12 +479,11 @@ export type FloorSelectScalar = {
   id?: boolean
   name?: boolean
   level?: boolean
-  totalSpace?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type FloorOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "level" | "totalSpace" | "createdAt" | "updatedAt", ExtArgs["result"]["floor"]>
+export type FloorOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "level" | "createdAt" | "updatedAt", ExtArgs["result"]["floor"]>
 export type FloorInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   spaces?: boolean | Prisma.Floor$spacesArgs<ExtArgs>
   _count?: boolean | Prisma.FloorCountOutputTypeDefaultArgs<ExtArgs>
@@ -541,8 +499,7 @@ export type $FloorPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     name: string
-    level: number
-    totalSpace: number
+    level: string
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["floor"]>
@@ -971,8 +928,7 @@ export interface Prisma__FloorClient<T, Null = never, ExtArgs extends runtime.Ty
 export interface FloorFieldRefs {
   readonly id: Prisma.FieldRef<"Floor", 'Int'>
   readonly name: Prisma.FieldRef<"Floor", 'String'>
-  readonly level: Prisma.FieldRef<"Floor", 'Int'>
-  readonly totalSpace: Prisma.FieldRef<"Floor", 'Int'>
+  readonly level: Prisma.FieldRef<"Floor", 'String'>
   readonly createdAt: Prisma.FieldRef<"Floor", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Floor", 'DateTime'>
 }

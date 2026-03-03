@@ -1,7 +1,8 @@
 import { prisma } from "@/config/database/db";
-import { FloorDto, UpdateFloorDto } from "../dtos/floorSpace.dto";
+import { FloorDto, FloorWithSpaces, UpdateFloorDto } from "../dtos/floorSpace.dto";
 import ApiError from "@/utils/apiError";
 import { paginate } from "@/constants/pagination";
+import { SpaceStatus } from "@/generated/prisma/enums";
 
 export const floorService = {
     async create(data: FloorDto) {
@@ -15,14 +16,47 @@ export const floorService = {
 
         return prisma.floor.create({ data });
     },
-
+    
     async findAll(query: Record<string, any> = {}) {
-        return paginate(prisma.floor,query,{
-            orderBy: { level: "asc" },
-        })
-  
-    },
-
+        const result = await paginate<any>(prisma.floor , query, {
+            select: {
+                id: true,
+                name: true,
+                level: true,
+                createdAt: true,
+                updatedAt: true,
+                spaces: {
+                  select: {
+                    status: true,
+                  }
+                }
+              },
+          searchFields:["name"],
+          defaultSortField:"createdAt",
+        });
+      
+        const floorSummaries = result.data.map((floor :FloorWithSpaces)=> {
+          const totalSpaces = floor.spaces.length;
+          const occupied = floor.spaces.filter(s => s.status === SpaceStatus.OCCUPIED).length;
+          const available = floor.spaces.filter(s => s.status === SpaceStatus.AVAILABLE).length;
+      
+          return {
+            id: floor.id,
+            name: floor.name,
+            level: floor.level,
+            totalSpaces,
+            occupied,
+            available,
+            createdAt: floor.createdAt,
+            updatedAt: floor.updatedAt,
+          };
+        });
+      
+        return {
+          ...result,
+          data: floorSummaries,
+        };
+      },
     async findById(id: number) {
         const floor = await prisma.floor.findUnique({ where: { id } });
 
