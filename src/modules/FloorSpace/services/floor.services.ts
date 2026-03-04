@@ -10,8 +10,10 @@ export const floorService = {
             where: { name: data.name },
         });
 
+        let message="Floor name already exists";
+
         if (exists) {
-            throw new ApiError(409, "Floor name already exists");
+            throw new ApiError(409,"Validation failed",[{field:"name",message:"Floor name already exists"}])
         }
 
         return prisma.floor.create({ data });

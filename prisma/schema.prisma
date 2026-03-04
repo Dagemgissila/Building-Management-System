@@ -176,7 +176,7 @@ model TenantContact {
 model Floor {
   id         Int      @id @default(autoincrement())
   name       String   @unique // e.g. "Ground Floor", "1st Floor"
-  level      String      @unique
+  level      Int      @unique 
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
   spaces     Space[]

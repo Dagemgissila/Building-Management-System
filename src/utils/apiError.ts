@@ -1,8 +1,9 @@
 class ApiError extends Error {
     statusCode: number;
     isOperational: boolean;
+    errors?: { field: string; message: string }[];
 
-    constructor(statusCode: number, message: string, isOperational = true, stack = '') {
+    constructor(statusCode: number, message: string,errors?: { field: string; message: string }[], isOperational = true, stack = '') {
         super(message);
         if (stack) {
             this.stack = stack;
@@ -11,6 +12,7 @@ class ApiError extends Error {
         }
         this.statusCode = statusCode;
         this.isOperational = isOperational;
+        this.errors=errors;
     }
 }
 

@@ -5,10 +5,12 @@ import ApiError from "@/utils/apiError";
 const errorHandler = (err: Error, req: Request, res: Response, next: NextFunction) => {
     let statusCode = 500;
     let message = "Internal Server Error";
+    let errors=undefined;
 
     if (err instanceof ApiError) {
         statusCode = err.statusCode;
         message = err.message;
+        errors=err.errors;
     }
     res.locals.errorMessage = message;
 
@@ -16,6 +18,7 @@ const errorHandler = (err: Error, req: Request, res: Response, next: NextFunctio
         success: false,
         status: statusCode,
         message,
+        ...(errors && { errors }),
         ...(env.nodeEnv === "development" && { stack: err.stack }),
     };
 
